@@ -32,7 +32,7 @@
 </head>
 <body class="antialiased text-slate-800 flex flex-col min-h-screen">
 
-    <!-- TOP NAVIGATION BAR (Static on mobile so it doesn't crowd charts; sticky on desktop) -->
+    <!-- TOP NAVIGATION BAR (Static on mobile; sticky on desktop) -->
     <nav class="md:sticky top-0 z-50 bg-slate-950/95 backdrop-blur border-b-4 border-orange-500 text-white shadow-lg">
         <div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center justify-between py-2.5 md:py-3 gap-2.5">
             <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('tab1')">
@@ -92,7 +92,7 @@
                 </p>
             </div>
 
-            <!-- Mobile Collapsible Quadrant Guide (keeps chart near the top on phones) -->
+            <!-- Mobile Collapsible Quadrant Guide -->
             <details class="md:hidden mt-3 pt-3 border-t border-slate-100">
                 <summary class="text-xs font-extrabold uppercase tracking-wider text-orange-700 cursor-pointer select-none">
                     How to Read the 4 Quadrants ▾
@@ -155,7 +155,6 @@
             <!-- Interactive Controls: Per Game / Per 100 + Highlight Big Ten + Find a Team -->
             <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-amber-50/70 px-4 py-3 rounded-xl border border-amber-200/80 mb-4">
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <!-- Pace Normalization Toggle -->
                     <div class="inline-flex bg-slate-200 p-0.5 rounded-lg border border-slate-300">
                         <button id="metric-per-game" onclick="setMetricMode('per_game')" class="px-3 py-1.5 rounded-md text-xs font-extrabold bg-orange-500 text-white shadow-sm transition-all">
                             Per Game
@@ -169,30 +168,27 @@
                         Highlight Big Ten: OFF
                     </button>
 
-                    <div class="relative flex items-center">
+                    <div class="relative flex items-center w-full sm:w-auto">
                         <input type="text" id="team-search-input" list="season-teams-list" placeholder="Find a team (e.g., Iowa, UCLA)..." oninput="onTeamSearch(this.value)"
-                               class="px-3.5 py-2 text-xs font-semibold border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-orange-500 w-52 sm:w-60">
+                               class="px-3.5 py-2 text-xs font-semibold border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-orange-500 w-full sm:w-60">
                         <datalist id="season-teams-list"></datalist>
-                        <button id="clear-search-btn" onclick="clearTeamSearch()" class="hidden ml-1.5 px-2.5 py-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 bg-slate-200 rounded-md">✕</button>
+                        <button id="clear-search-btn" onclick="clearTeamSearch()" class="hidden ml-1.5 px-2.5 py-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 bg-slate-200 rounded-md shrink-0">✕</button>
                     </div>
                 </div>
-                <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 font-semibold">
-                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>Best Margin</span>
-                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span>Most Streaky</span>
-                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-600 inline-block"></span>Least Streaky</span>
-                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span>Worst Margin</span>
+                <div class="text-[11px] text-slate-600 font-semibold">
+                    Logos mark quadrant extremes (or all 18 Big Ten schools when toggled). Click any team to scout.
                 </div>
             </div>
 
             <!-- Dynamic Team Scouting Card (appears on search or dot click) -->
             <div id="scouting-card" class="hidden mb-4 p-4 md:p-5 rounded-xl bg-slate-900 text-white border-l-4 border-amber-400 shadow-md"></div>
 
-            <div id="quadrant-plot" class="w-full h-[420px] md:h-[540px]"></div>
+            <div id="quadrant-plot" class="w-full h-[430px] md:h-[550px]"></div>
 
             <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
                 <span class="px-2 py-0.5 rounded bg-orange-500 text-white text-[11px] font-extrabold uppercase tracking-wider shrink-0 mt-0.5">Takeaway</span>
                 <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
-                    The best teams separate themselves into the top-right corner. National champions regularly average more than <b>1.10 Kill Shots per game</b> while giving up fewer than <b>0.25</b>. Use the <b>Per 100 Poss</b> toggle above to adjust for game pace, or click any dot to inspect that team's season summary.
+                    The best teams separate themselves into the top-right corner. National champions regularly average more than <b>1.10 Kill Shots per game</b> while giving up fewer than <b>0.25</b>. Use the <b>Per 100 Poss</b> toggle above to adjust for game pace, or click any team to inspect its full season numbers.
                 </p>
             </div>
         </div>
@@ -261,13 +257,13 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-5 md:p-6 flex flex-col justify-between">
                 <div>
-                    <h3 class="font-display text-2xl font-bold uppercase text-slate-800">WBB vs. MBB Win Rate Benchmarks</h3>
-                    <p class="text-sm text-slate-500 mb-4">2020-2026 NCAA WBB (<span id="total-games-span"></span> team-games) compared to Men's Basketball benchmarks.</p>
+                    <h3 class="font-display text-2xl font-bold uppercase text-slate-800">The WBB vs. MBB Win Rate Gap</h3>
+                    <p class="text-sm text-slate-500 mb-4">Connected gap chart: 2020-2026 NCAA WBB (<span id="total-games-span"></span> team-games) vs. MBB benchmarks.</p>
                     <div id="wbb-mbb-chart" class="w-full h-[350px]"></div>
                 </div>
                 <div class="mt-3 pt-3 border-t border-slate-100 space-y-2">
                     <div class="p-3 rounded-lg bg-orange-50/70 border border-orange-200/70 text-xs text-slate-700">
-                        <b class="text-orange-800">Takeaway:</b> Across all five milestones, WBB win rates beat MBB by <b>4 to 8 percentage points</b>. Once a team breaks through quarter stoppages for 10+ straight points, the gap is usually pretty hard to overcome.
+                        <b class="text-orange-800">Takeaway:</b> Across all five milestones, WBB win rates beat MBB by <b>5.0 to 7.2 percentage points</b>. Once a team breaks through quarter stoppages for 10+ straight points, the gap is usually pretty hard to overcome.
                     </div>
                     <p class="text-xs text-slate-500">
                         <b>MBB Source:</b> Evan Miyakawa, <i><a href="https://blog.evanmiya.com/p/the-power-of-the-10-0-run" target="_blank" class="text-orange-600 underline hover:text-orange-800">"The Power of The 10-0 Run"</a></i> (EvanMiya.com Blog, March 15, 2023).
@@ -385,6 +381,30 @@
                     </div>
                     <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/183.png" class="w-12 h-12 object-contain opacity-80" onerror="this.style.display='none'">
                 </div>
+            </div>
+        </div>
+
+        <!-- Visual Centerpiece: Anatomy of the 31-0 W-Husky Run -->
+        <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-5 md:p-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-4">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 text-[11px] font-extrabold uppercase tracking-wider mb-1.5">
+                        Play-by-Play Visual Anatomy
+                    </span>
+                    <h3 class="font-display text-2xl md:text-3xl font-bold uppercase text-slate-900">
+                        Anatomy of the 31-0 W-Husky: UConn vs. Syracuse (First Half)
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-0.5">
+                        UConn's lead across the first 20 minutes (March 23, 2026). Hover over any point on the line to see the exact clock time, score, and basket.
+                    </p>
+                </div>
+                <div class="text-xs font-bold text-orange-700 bg-orange-50 border border-orange-200 px-3 py-1.5 rounded-lg shrink-0">
+                    13 straight UConn buckets • 9:49 of game clock
+                </div>
+            </div>
+            <div id="whusky-anatomy-chart" class="w-full h-[360px] md:h-[400px]"></div>
+            <div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-600 leading-relaxed">
+                <b class="text-slate-900">Why this stretch stands out:</b> Syracuse scored at Q1 3:18 to make it 22-8, then went nearly ten full minutes without a point. Even the Q1-to-Q2 quarter break (dashed line) did not slow UConn down, as they opened the second quarter with 20 straight points before Syracuse finally scored again at Q2 2:52.
             </div>
         </div>
 
@@ -578,8 +598,8 @@
         </div>
     </footer>
 
-    <!-- EXTERNAL DATA PAYLOAD -->
-    <script src="data.js"></script>
+    <!-- EXTERNAL DATA PAYLOAD (cache-busted) -->
+    <script src="data.js?v=2"></script>
 
     <script>
         const {
@@ -616,12 +636,16 @@
                 else { Plotly.Plots.resize('wbb-mbb-chart'); Plotly.Plots.resize('season-reg-chart'); }
             } else if (tab === 'tab3') {
                 if (!tab3Rendered) { renderTab3(); tab3Rendered = true; }
-                else { Plotly.Plots.resize('whusky-quarter-chart'); Plotly.Plots.resize('whusky-year-chart'); }
+                else {
+                    Plotly.Plots.resize('whusky-anatomy-chart');
+                    Plotly.Plots.resize('whusky-quarter-chart');
+                    Plotly.Plots.resize('whusky-year-chart');
+                }
             }
         }
 
         // ======================================================================
-        // TAB 1 LOGIC (PER-GAME / PER-100 TOGGLE + FLIPPED Y-AXIS + SCOUTING CARD)
+        // TAB 1 LOGIC (REAL TEAM LOGOS + PER-100 TOGGLE + FLIPPED Y-AXIS)
         // ======================================================================
         let currentIndex = defaultYearIdx;
         let highlightBigTen = false;
@@ -758,7 +782,7 @@
             const curMedFor = is100 ? data.medFor100 : data.medFor;
             const curMedAg  = is100 ? data.medAgainst100 : data.medAgainst;
             const unitTxt = is100 ? '/100 poss' : '/gm';
-            const hoverTemp = `<b>%{hovertext}</b><br><br>Kill Shots Scored: <b>%{x:.2f}${unitTxt}</b><br>Kill Shots Conceded: <b>%{y:.2f}${unitTxt}</b><br>Overall Win %: <b>%{customdata:.1%}</b><extra></extra>`;
+            const hoverTemp = `<b>%{hovertext}</b><br><br>Kill Shots Scored: <b>%{x:.2f}${unitTxt}</b><br>Kill Shots Conceded: <b>%{y:.2f}${unitTxt}</b><br>Kill Shot Margin: <b>%{customdata[1]:+.2f}${unitTxt}</b><br>Overall Win %: <b>%{customdata[0]:.1%}</b><extra></extra>`;
 
             const exactMatch = searchQuery ? allTeams.find(d => d.short_name.toLowerCase() === searchQuery) : null;
             const searchedTeams = searchQuery
@@ -769,6 +793,21 @@
             renderScoutingCard(searchedTeams.length === 1 ? searchedTeams[0] : null, year);
 
             const traces = [];
+            const logoImages = [];
+
+            // Helper to add a team logo at exact (x, y) data coordinates
+            function pushLogo(teamObj, scale) {
+                logoImages.push({
+                    source: `https://a.espncdn.com/i/teamlogos/ncaa/500/${teamObj.team_id}.png`,
+                    xref: 'x', yref: 'y',
+                    x: getFor(teamObj), y: getAg(teamObj),
+                    sizex: curMaxX * scale,
+                    sizey: curMaxY * (scale * 1.15),
+                    xanchor: 'center', yanchor: 'middle',
+                    sizing: 'contain',
+                    layer: 'above'
+                });
+            }
 
             if (highlightBigTen) {
                 const nonB1G = allTeams.filter(d => !d.is_big_ten && !searchedIds.has(d.team_id));
@@ -778,23 +817,23 @@
                     x: nonB1G.map(getFor), y: nonB1G.map(getAg),
                     ids: nonB1G.map(d => d.team_id),
                     hovertext: nonB1G.map(d => d.label),
-                    customdata: nonB1G.map(d => d.win_pct),
+                    customdata: nonB1G.map(d => [d.win_pct, getMar(d)]),
                     mode: 'markers', type: 'scatter', name: 'Other D1 Teams',
                     hoverlabel: { bgcolor: '#0f172a', font: { color: 'white' } },
-                    marker: { size: 8, color: '#cbd5e1', opacity: 0.35, line: { width: 0.5, color: '#ffffff' } },
+                    marker: { size: 7, color: '#cbd5e1', opacity: 0.35, line: { width: 0.5, color: '#ffffff' } },
                     hovertemplate: hoverTemp
                 });
 
+                // Big Ten logos + subtle halo markers underneath for crisp hover/click
+                b1gTeams.forEach(t => pushLogo(t, 0.052));
                 traces.push({
                     x: b1gTeams.map(getFor), y: b1gTeams.map(getAg),
                     ids: b1gTeams.map(d => d.team_id),
-                    text: b1gTeams.map(d => "<b>" + d.short_name + "</b>"),
                     hovertext: b1gTeams.map(d => d.label + " (Big Ten)"),
-                    customdata: b1gTeams.map(d => d.win_pct),
-                    mode: 'markers+text', type: 'scatter', name: 'Big Ten',
-                    textposition: 'top center', textfont: { color: '#0369a1', size: 10 },
+                    customdata: b1gTeams.map(d => [d.win_pct, getMar(d)]),
+                    mode: 'markers', type: 'scatter', name: 'Big Ten',
                     hoverlabel: { bgcolor: '#0369a1', font: { color: 'white' } },
-                    marker: { size: 13, color: '#0088ce', opacity: 0.95, line: { width: 2, color: '#ffffff' } },
+                    marker: { size: 22, color: 'rgba(255,255,255,0.85)', line: { width: 2, color: '#0284c7' } },
                     hovertemplate: hoverTemp
                 });
             } else {
@@ -805,10 +844,10 @@
                     x: mainPack.map(getFor), y: mainPack.map(getAg),
                     ids: mainPack.map(d => d.team_id),
                     hovertext: mainPack.map(d => d.label),
-                    customdata: mainPack.map(d => d.win_pct),
+                    customdata: mainPack.map(d => [d.win_pct, getMar(d)]),
                     mode: 'markers', type: 'scatter', name: 'D1 Teams',
                     hoverlabel: { bgcolor: '#0f172a', font: { color: 'white' } },
-                    marker: { size: 9, color: '#fb923c', opacity: searchQuery ? 0.25 : 0.45, line: { width: 1, color: '#ffffff' } },
+                    marker: { size: 8, color: '#fb923c', opacity: searchQuery ? 0.22 : 0.42, line: { width: 1, color: '#ffffff' } },
                     hovertemplate: hoverTemp
                 });
 
@@ -818,7 +857,6 @@
                     'Least Streaky': '#475569',
                     'Worst Margin (Suspect)': '#e11d48'
                 };
-                // Positioned for the flipped Y-axis (Strong=Top-Right, Suspect=Bottom-Left)
                 const rolePos = {
                     'Best Margin (Strong)': 'bottom left',
                     'Most Streaky': 'top left',
@@ -826,37 +864,38 @@
                     'Worst Margin (Suspect)': 'top right'
                 };
 
+                highlights.forEach(t => pushLogo(t, 0.064));
                 traces.push({
                     x: highlights.map(getFor), y: highlights.map(getAg),
                     ids: highlights.map(d => d.team_id),
                     text: highlights.map(d => "<b>" + d.short_name + "</b>"),
                     hovertext: highlights.map(d => d.label + " (" + getHlRole(d) + ")"),
-                    customdata: highlights.map(d => d.win_pct),
+                    customdata: highlights.map(d => [d.win_pct, getMar(d)]),
                     mode: 'markers+text', type: 'scatter', name: 'Quadrant Leaders',
                     textposition: highlights.map(d => rolePos[getHlRole(d)] || 'top right'),
                     textfont: { color: '#0f172a', size: 12 },
                     hoverlabel: { bgcolor: '#0f172a', font: { color: '#ffffff' } },
                     marker: {
-                        size: 16,
-                        color: highlights.map(d => roleColors[getHlRole(d)] || '#1e3a8a'),
-                        opacity: 1.0,
-                        line: { width: 2.5, color: '#ffffff' }
+                        size: 28,
+                        color: 'rgba(255,255,255,0.92)',
+                        line: { width: 2.5, color: highlights.map(d => roleColors[getHlRole(d)] || '#1e3a8a') }
                     },
                     hovertemplate: hoverTemp
                 });
             }
 
             if (searchedTeams.length > 0) {
+                searchedTeams.forEach(t => pushLogo(t, 0.072));
                 traces.push({
                     x: searchedTeams.map(getFor), y: searchedTeams.map(getAg),
                     ids: searchedTeams.map(d => d.team_id),
                     text: searchedTeams.map(d => "<b>" + d.short_name + "</b>"),
                     hovertext: searchedTeams.map(d => d.label + " (" + getQuad(d) + ")"),
-                    customdata: searchedTeams.map(d => d.win_pct),
+                    customdata: searchedTeams.map(d => [d.win_pct, getMar(d)]),
                     mode: 'markers+text', type: 'scatter', name: 'Searched Team',
                     textposition: 'top center', textfont: { color: '#0f172a', size: 13 },
                     hoverlabel: { bgcolor: '#0f172a', font: { color: '#facc15' } },
-                    marker: { size: 19, symbol: 'star', color: '#facc15', line: { width: 2, color: '#0f172a' } },
+                    marker: { size: 32, color: '#fef08a', line: { width: 3, color: '#0f172a' } },
                     hovertemplate: hoverTemp
                 });
             }
@@ -864,18 +903,18 @@
             const axisUnit = is100 ? 'Per 100 Possessions' : 'Per Game';
             const layout = {
                 hovermode: 'closest', showlegend: false, font: { family: 'Inter, system-ui, sans-serif' },
-                xaxis: { title: `<b>Kill Shots FOR ${axisUnit}</b>`, range: [-0.1, curMaxX], gridcolor: '#e2e8f0', zeroline: false },
-                // REVERSED Y-AXIS: 0 at top so STRONG sits in Top-Right
-                yaxis: { title: `<b>Kill Shots CONCEDED ${axisUnit} (Fewer = Better ↑)</b>`, range: [curMaxY, -0.15], gridcolor: '#e2e8f0', zeroline: false },
+                xaxis: { title: `<b>Kill Shots FOR ${axisUnit}</b>`, range: [-0.12, curMaxX], gridcolor: '#e2e8f0', zeroline: false },
+                yaxis: { title: `<b>Kill Shots CONCEDED ${axisUnit} (Fewer = Better ↑)</b>`, range: [curMaxY, -0.18], gridcolor: '#e2e8f0', zeroline: false },
+                images: logoImages,
                 shapes: [
-                    { type: 'line', x0: curMedFor, x1: curMedFor, y0: -0.15, y1: curMaxY, line: { color: '#94a3b8', dash: 'dash', width: 2 } },
-                    { type: 'line', x0: -0.1, x1: curMaxX, y0: curMedAg, y1: curMedAg, line: { color: '#94a3b8', dash: 'dash', width: 2 } }
+                    { type: 'line', x0: curMedFor, x1: curMedFor, y0: -0.18, y1: curMaxY, line: { color: '#64748b', dash: 'dash', width: 2 } },
+                    { type: 'line', x0: -0.12, x1: curMaxX, y0: curMedAg, y1: curMedAg, line: { color: '#64748b', dash: 'dash', width: 2 } }
                 ],
                 annotations: [
-                    { x: curMaxX * 0.96, y: 0.04, text: '<b>STRONG</b>', showarrow: false, font: { color: '#15803d', size: 14 }, xanchor: 'right' },
-                    { x: curMaxX * 0.96, y: curMaxY * 0.94, text: '<b>STREAKY</b>', showarrow: false, font: { color: '#c2410c', size: 14 }, xanchor: 'right' },
-                    { x: 0.04, y: 0.04, text: '<b>LEAST STREAKY</b>', showarrow: false, font: { color: '#475569', size: 14 }, xanchor: 'left' },
-                    { x: 0.04, y: curMaxY * 0.94, text: '<b>SUSPECT</b>', showarrow: false, font: { color: '#b91c1c', size: 14 }, xanchor: 'left' }
+                    { x: curMaxX * 0.97, y: 0.02, text: '<b>STRONG</b>', showarrow: false, font: { color: '#15803d', size: 14 }, xanchor: 'right' },
+                    { x: curMaxX * 0.97, y: curMaxY * 0.95, text: '<b>STREAKY</b>', showarrow: false, font: { color: '#c2410c', size: 14 }, xanchor: 'right' },
+                    { x: 0.02, y: 0.02, text: '<b>LEAST STREAKY</b>', showarrow: false, font: { color: '#475569', size: 14 }, xanchor: 'left' },
+                    { x: 0.02, y: curMaxY * 0.95, text: '<b>SUSPECT</b>', showarrow: false, font: { color: '#b91c1c', size: 14 }, xanchor: 'left' }
                 ],
                 margin: { t: 20, b: 55, l: 65, r: 20 }
             };
@@ -979,7 +1018,7 @@
         renderTables('2026');
 
         // ======================================================================
-        // TAB 2 LOGIC (PREDICTED SUCCESS WITH BOUNDED SIGMOID CURVE)
+        // TAB 2 LOGIC (DUMBBELL GAP CHART + BOUNDED SIGMOID CURVE)
         // ======================================================================
         function renderTab2() {
             const sm = tab2.seasonModel;
@@ -1000,22 +1039,67 @@
             const b1Sign = b1 >= 0 ? '+' : '-';
             document.getElementById('sig-eq').innerText = `Win % = 1 / (1 + e^-(${b0Sign}${Math.abs(b0).toFixed(2)} ${b1Sign} ${Math.abs(b1).toFixed(2)} × Margin))`;
 
-            const traceWBB = {
-                x: tab2.benchmarks.labels, y: tab2.benchmarks.wbb, name: 'NCAA WBB (2020-2026)',
-                type: 'bar', text: tab2.benchmarks.wbb.map(v => v.toFixed(1) + '%'),
-                textposition: 'outside', marker: { color: '#f97316' }
-            };
-            const traceMBB = {
-                x: tab2.benchmarks.labels, y: tab2.benchmarks.mbb, name: 'NCAA MBB (EvanMiya)',
-                type: 'bar', text: tab2.benchmarks.mbb.map(v => v.toFixed(1) + '%'),
-                textposition: 'outside', marker: { color: '#0f172a' }
-            };
-            Plotly.newPlot('wbb-mbb-chart', [traceWBB, traceMBB], {
-                barmode: 'group',
-                yaxis: { title: 'Win Probability (%)', range: [0, 110], gridcolor: '#e2e8f0' },
-                xaxis: { tickangle: -15 },
+            // Editorial Dumbbell Chart (WBB vs. MBB Gap)
+            const bLabels = [...tab2.benchmarks.labels];
+            const bWbb = [...tab2.benchmarks.wbb];
+            const bMbb = [...tab2.benchmarks.mbb];
+
+            const lineX = [], lineY = [];
+            const gapAnnotations = [];
+            bLabels.forEach((lbl, idx) => {
+                lineX.push(bMbb[idx], bWbb[idx], null);
+                lineY.push(lbl, lbl, null);
+                const diff = (bWbb[idx] - bMbb[idx]).toFixed(1);
+                gapAnnotations.push({
+                    x: (bMbb[idx] + bWbb[idx]) / 2,
+                    y: lbl,
+                    yshift: 16,
+                    text: `<b>+${diff} pts</b>`,
+                    showarrow: false,
+                    font: { size: 11, color: '#c2410c' }
+                });
+            });
+
+            Plotly.newPlot('wbb-mbb-chart', [
+                {
+                    x: lineX, y: lineY, mode: 'lines', type: 'scatter',
+                    showlegend: false, hoverinfo: 'skip',
+                    line: { color: '#fdba74', width: 5 }
+                },
+                {
+                    x: bMbb, y: bLabels, name: 'NCAA MBB (EvanMiya)',
+                    mode: 'markers+text', type: 'scatter',
+                    text: bMbb.map(v => v.toFixed(1) + '%'),
+                    textposition: 'middle left',
+                    textfont: { color: '#0f172a', size: 11, family: 'Inter, sans-serif' },
+                    marker: { size: 13, color: '#0f172a', line: { width: 2, color: '#ffffff' } },
+                    hovertemplate: '<b>%{y}</b><br>NCAA MBB: <b>%{x:.1f}%</b><extra></extra>'
+                },
+                {
+                    x: bWbb, y: bLabels, name: 'NCAA WBB (2020-2026)',
+                    mode: 'markers+text', type: 'scatter',
+                    text: bWbb.map(v => '<b>' + v.toFixed(1) + '%</b>'),
+                    textposition: 'middle right',
+                    textfont: { color: '#ea580c', size: 11, family: 'Inter, sans-serif' },
+                    marker: { size: 14, color: '#f97316', line: { width: 2, color: '#ffffff' } },
+                    hovertemplate: '<b>%{y}</b><br>NCAA WBB: <b>%{x:.1f}%</b><extra></extra>'
+                }
+            ], {
+                xaxis: {
+                    title: '<b>Win Probability (%)</b>',
+                    range: [50, 108],
+                    ticksuffix: '%',
+                    gridcolor: '#e2e8f0',
+                    zeroline: false
+                },
+                yaxis: { autorange: 'reversed', gridcolor: '#f1f5f9' },
+                shapes: [{
+                    type: 'line', x0: 50, x1: 50, y0: -0.5, y1: 4.5,
+                    line: { color: '#94a3b8', dash: 'dot', width: 1.5 }
+                }],
+                annotations: gapAnnotations,
                 legend: { orientation: 'h', y: 1.13, x: 0.5, xanchor: 'center' },
-                margin: { t: 40, b: 60, l: 50, r: 20 },
+                margin: { t: 40, b: 50, l: 135, r: 20 },
                 font: { family: 'Inter, system-ui, sans-serif' }
             }, { responsive: true, displayModeBar: false });
 
@@ -1054,8 +1138,7 @@
             const minM = Math.min(...pts.map(p => p.margin));
             const maxM = Math.max(...pts.map(p => p.margin));
             const steps = 80;
-            const curveX = [];
-            const curveY = [];
+            const curveX = [], curveY = [];
             for (let i = 0; i <= steps; i++) {
                 const x = minM + (maxM - minM) * (i / steps);
                 curveX.push(x);
@@ -1128,7 +1211,6 @@
             }
 
             const maxR = parseInt(maxRunInput.value);
-
             document.getElementById('val-ks-for').innerText = ksFor;
             document.getElementById('val-ks-ag').innerText = ksAg;
             document.getElementById('val-max-run').innerText = maxR;
@@ -1154,9 +1236,121 @@
         }
 
         // ======================================================================
-        // TAB 3 LOGIC (THE W-HUSKY)
+        // TAB 3 LOGIC (W-HUSKY ANATOMY TIMELINE + CHARTS + HALL OF FAME)
         // ======================================================================
+        function renderWHuskyAnatomy() {
+            // Exact verified scoring plays from UConn vs. Syracuse (Game 401856551, Q1-Q2)
+            const plays = [
+                { t: 0.00,  clock: 'Q1 10:00', uconn: 0,  syr: 0,  note: 'Opening Tip', run: false },
+                { t: 0.68,  clock: 'Q1 9:19',  uconn: 2,  syr: 0,  note: 'Sarah Strong jumper (UConn)', run: false },
+                { t: 1.13,  clock: 'Q1 8:52',  uconn: 4,  syr: 0,  note: 'Ashlynn Shade layup (UConn)', run: false },
+                { t: 1.93,  clock: 'Q1 8:04',  uconn: 4,  syr: 2,  note: 'Journey Thompson layup (Syracuse)', run: false },
+                { t: 2.12,  clock: 'Q1 7:53',  uconn: 6,  syr: 2,  note: 'Sarah Strong jumper (UConn)', run: false },
+                { t: 2.72,  clock: 'Q1 7:17',  uconn: 9,  syr: 2,  note: 'Sarah Strong 3PT (UConn)', run: false },
+                { t: 3.23,  clock: 'Q1 6:46',  uconn: 11, syr: 2,  note: 'Azzi Fudd layup (UConn)', run: false },
+                { t: 3.62,  clock: 'Q1 6:23',  uconn: 11, syr: 4,  note: 'Uche Izoje jumper (Syracuse)', run: false },
+                { t: 3.82,  clock: 'Q1 6:11',  uconn: 14, syr: 4,  note: 'Azzi Fudd 3PT (UConn)', run: false },
+                { t: 4.10,  clock: 'Q1 5:54',  uconn: 14, syr: 6,  note: 'Uche Izoje jumper (Syracuse)', run: false },
+                { t: 4.90,  clock: 'Q1 5:06',  uconn: 16, syr: 6,  note: 'Ashlynn Shade jumper (UConn)', run: false },
+                { t: 5.37,  clock: 'Q1 4:38',  uconn: 18, syr: 6,  note: 'Azzi Fudd layup (UConn)', run: false },
+                { t: 5.83,  clock: 'Q1 4:10',  uconn: 20, syr: 6,  note: 'Sarah Strong jumper (UConn)', run: false },
+                { t: 6.17,  clock: 'Q1 3:50',  uconn: 22, syr: 6,  note: 'Blanca Quiñonez layup (UConn)', run: false },
+                { t: 6.70,  clock: 'Q1 3:18',  uconn: 22, syr: 8,  note: 'Angelica Velez layup (Last Syracuse score before run)', run: true },
+                { t: 7.02,  clock: 'Q1 2:59',  uconn: 24, syr: 8,  note: 'Kayleigh Heckel jumper (2-0 run)', run: true },
+                { t: 7.62,  clock: 'Q1 2:23',  uconn: 26, syr: 8,  note: 'Blanca Quiñonez layup (4-0 run)', run: true },
+                { t: 8.15,  clock: 'Q1 1:51',  uconn: 28, syr: 8,  note: 'Azzi Fudd jumper (6-0 run)', run: true },
+                { t: 9.00,  clock: 'Q1 1:00',  uconn: 31, syr: 8,  note: 'Azzi Fudd 3PT (9-0 run)', run: true },
+                { t: 9.70,  clock: 'Q1 0:18',  uconn: 33, syr: 8,  note: 'Ashlynn Shade jumper (11-0 run)', run: true },
+                { t: 11.28, clock: 'Q2 8:43',  uconn: 36, syr: 8,  note: 'Azzi Fudd 3PT (14-0 run)', run: true },
+                { t: 11.80, clock: 'Q2 8:12',  uconn: 38, syr: 8,  note: 'Sarah Strong layup (16-0 run)', run: true },
+                { t: 13.23, clock: 'Q2 6:46',  uconn: 40, syr: 8,  note: 'Serah Williams layup (18-0 run)', run: true },
+                { t: 14.25, clock: 'Q2 5:45',  uconn: 42, syr: 8,  note: 'Blanca Quiñonez layup (20-0 Avalanche!)', run: true },
+                { t: 14.82, clock: 'Q2 5:11',  uconn: 45, syr: 8,  note: 'Sarah Strong 3PT (23-0 run)', run: true },
+                { t: 16.02, clock: 'Q2 3:59',  uconn: 47, syr: 8,  note: 'Blanca Quiñonez floater (25-0 run)', run: true },
+                { t: 16.52, clock: 'Q2 3:29',  uconn: 50, syr: 8,  note: 'Blanca Quiñonez 3PT (28-0 run)', run: true },
+                { t: 16.83, clock: 'Q2 3:10',  uconn: 53, syr: 8,  note: 'Azzi Fudd 3PT (31-0 W-HUSKY!)', run: true },
+                { t: 17.13, clock: 'Q2 2:52',  uconn: 53, syr: 10, note: 'Angelica Velez jumper (Ends Syracuse drought)', run: false },
+                { t: 17.40, clock: 'Q2 2:36',  uconn: 56, syr: 10, note: 'Azzi Fudd 3PT (UConn)', run: false },
+                { t: 17.85, clock: 'Q2 2:09',  uconn: 56, syr: 12, note: 'Keira Scott jumper (Syracuse)', run: false },
+                { t: 18.15, clock: 'Q2 1:51',  uconn: 58, syr: 12, note: 'Azzi Fudd jumper (UConn)', run: false },
+                { t: 18.63, clock: 'Q2 1:22',  uconn: 60, syr: 12, note: 'Blanca Quiñonez layup (UConn)', run: false },
+                { t: 19.08, clock: 'Q2 0:55',  uconn: 63, syr: 12, note: 'Azzi Fudd 3PT (UConn)', run: false },
+                { t: 19.57, clock: 'Q2 0:26',  uconn: 65, syr: 12, note: 'Kayleigh Heckel 2 FTs (UConn)', run: false },
+                { t: 20.00, clock: 'Halftime', uconn: 65, syr: 12, note: 'Halftime: UConn 65, Syracuse 12', run: false }
+            ];
+
+            const runPlays = plays.filter(p => p.run);
+
+            Plotly.newPlot('whusky-anatomy-chart', [
+                {
+                    x: plays.map(p => p.t),
+                    y: plays.map(p => p.uconn - p.syr),
+                    customdata: plays.map(p => [p.clock, `${p.uconn}-${p.syr}`, p.note]),
+                    mode: 'lines', type: 'scatter', name: 'First-Half Margin',
+                    line: { shape: 'hv', color: '#0f172a', width: 2.5 },
+                    hovertemplate: '<b>%{customdata[0]}</b> | UConn %{customdata[1]} Syracuse<br>Margin: <b>+%{y}</b><br>%{customdata[2]}<extra></extra>'
+                },
+                {
+                    x: runPlays.map(p => p.t),
+                    y: runPlays.map(p => p.uconn - p.syr),
+                    customdata: runPlays.map(p => [p.clock, `${p.uconn}-${p.syr}`, p.note]),
+                    mode: 'lines+markers', type: 'scatter', name: '31-0 W-Husky Stretch',
+                    line: { shape: 'hv', color: '#ea580c', width: 4 },
+                    marker: { size: 7, color: '#f97316', line: { width: 1.5, color: '#ffffff' } },
+                    hovertemplate: '<b>%{customdata[0]}</b> | UConn %{customdata[1]} Syracuse<br>Margin: <b>+%{y}</b><br>%{customdata[2]}<extra></extra>'
+                }
+            ], {
+                xaxis: {
+                    title: '<b>Elapsed First-Half Game Clock</b>',
+                    range: [0, 20.3],
+                    tickvals: [0, 5, 10, 15, 20],
+                    ticktext: ['Q1 10:00', 'Q1 5:00', 'End Q1 / Start Q2', 'Q2 5:00', 'Halftime'],
+                    gridcolor: '#e2e8f0'
+                },
+                yaxis: {
+                    title: '<b>UConn Scoring Margin (Pts)</b>',
+                    range: [0, 62],
+                    ticksuffix: '',
+                    tickprefix: '+',
+                    gridcolor: '#e2e8f0'
+                },
+                shapes: [
+                    {
+                        type: 'rect', xref: 'x', yref: 'paper',
+                        x0: 6.70, x1: 16.83, y0: 0, y1: 1,
+                        fillcolor: 'rgba(249, 115, 22, 0.12)', line: { width: 0 }, layer: 'below'
+                    },
+                    {
+                        type: 'line', xref: 'x', yref: 'paper',
+                        x0: 10, x1: 10, y0: 0, y1: 1,
+                        line: { color: '#64748b', dash: 'dash', width: 1.8 }
+                    }
+                ],
+                annotations: [
+                    {
+                        x: 10, y: 59, text: '<b>Q1 Break</b>', showarrow: false,
+                        font: { size: 11, color: '#475569' }, bgcolor: 'rgba(255,255,255,0.85)', borderpad: 3
+                    },
+                    {
+                        x: 7.02, y: 16, text: '<b>Run Starts (Q1 2:59)</b><br>22-8 → 24-8',
+                        showarrow: true, arrowhead: 2, ax: -55, ay: -35,
+                        font: { size: 11, color: '#c2410c' }, arrowcolor: '#ea580c'
+                    },
+                    {
+                        x: 16.83, y: 45, text: '<b>31-0 Peak (Q2 3:10)</b><br>Azzi Fudd 3PT (53-8)',
+                        showarrow: true, arrowhead: 2, ax: -70, ay: -35,
+                        font: { size: 11, color: '#c2410c' }, arrowcolor: '#ea580c'
+                    }
+                ],
+                legend: { orientation: 'h', y: 1.12, x: 0 },
+                margin: { t: 35, b: 50, l: 60, r: 20 },
+                font: { family: 'Inter, system-ui, sans-serif' }
+            }, { responsive: true, displayModeBar: false });
+        }
+
         function renderTab3() {
+            renderWHuskyAnatomy();
+
             const tierColors = [
                 'border-amber-200 bg-white',
                 'border-orange-200 bg-orange-50/50',
