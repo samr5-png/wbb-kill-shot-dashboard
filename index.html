@@ -1,295 +1,1157 @@
-import json
-import numpy as np
-import pandas as pd
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import roc_auc_score, accuracy_score
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Power of the Kill Shot | NCAA WBB Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f7f3ec;
+            background-image: repeating-linear-gradient(
+                90deg,
+                rgba(180, 130, 70, 0.035) 0px,
+                rgba(180, 130, 70, 0.035) 38px,
+                transparent 38px,
+                transparent 40px
+            );
+        }
+        .font-display {
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 0.02em;
+        }
+        .table-heat-orange { background-color: rgba(249, 115, 22, var(--tw-bg-opacity)); }
+        .table-heat-blue { background-color: rgba(147, 197, 253, var(--tw-bg-opacity)); }
+        .scoreboard-num { font-variant-numeric: tabular-nums; }
+    </style>
+</head>
+<body class="antialiased text-slate-800 flex flex-col min-h-screen">
 
-# ==============================================================================
-# 1. BASE DATA PREPARATION (2020-2026 Complete Play-by-Play Era)
-# ==============================================================================
-clean_teams = team_season_summary[
-    (team_season_summary["games_played"] >= 15) &
-    (team_season_summary["season"] >= 2020)
-].copy()
+    <!-- STICKY BASKETBALL-THEMED TOP NAVIGATION BAR -->
+    <nav class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur border-b-4 border-orange-500 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center justify-between py-3 gap-3">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('tab1')">
+                <svg class="w-9 h-9 text-orange-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" fill="#ea580c" stroke="#fed7aa" stroke-width="1.4"/>
+                    <path d="M2 12h20" stroke="#1e293b" stroke-width="1.5"/>
+                    <path d="M12 2v20" stroke="#1e293b" stroke-width="1.5"/>
+                    <path d="M4.93 4.93c3.9 3.9 3.9 10.24 0 14.14" stroke="#1e293b" stroke-width="1.5"/>
+                    <path d="M19.07 4.93c-3.9 3.9-3.9 10.24 0 14.14" stroke="#1e293b" stroke-width="1.5"/>
+                </svg>
+                <div>
+                    <div class="font-display font-bold text-xl uppercase leading-none">The Power of the Kill Shot</div>
+                    <div class="text-[11px] text-orange-300/90 uppercase tracking-widest mt-0.5 font-semibold">2027 Big Ten Data Viz • NCAA WBB (2020–2026)</div>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-1.5">
+                <button id="nav-tab1" onclick="switchTab('tab1')" class="px-4 py-2 text-sm font-bold rounded-lg bg-orange-500 text-white shadow-sm transition-all">
+                    The Kill Shot
+                </button>
+                <button id="nav-tab2" onclick="switchTab('tab2')" class="px-4 py-2 text-sm font-bold rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+                    Predicted Success
+                </button>
+                <button id="nav-tab3" onclick="switchTab('tab3')" class="px-4 py-2 text-sm font-bold rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+                    The W-Husky (31-0+)
+                </button>
+                <button id="nav-tab4" onclick="switchTab('tab4')" class="px-4 py-2 text-sm font-bold rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+                    Data & Methodology
+                </button>
+            </div>
+        </div>
+    </nav>
 
-games_modern = team_game_summary[
-    (team_game_summary["season"] >= 2020) &
-    (team_game_summary["won_game"].notna())
-].copy()
+    <main class="p-4 md:p-8 flex-grow">
 
-name_col = next((c for c in ["team_short_display_name", "team_name", "team_abbreviation"] if c in clean_teams.columns), "team_id")
+    <!-- ================================================================== -->
+    <!-- TAB 1: THE KILL SHOT                                               -->
+    <!-- ================================================================== -->
+    <div id="tab1-content" class="max-w-7xl mx-auto space-y-8">
 
-clean_teams["kill_shot_margin_per_game"] = clean_teams["kill_shots_for_per_game"] - clean_teams["kill_shots_against_per_game"]
-clean_teams["season_med_for"] = clean_teams.groupby("season")["kill_shots_for_per_game"].transform("median")
-clean_teams["season_med_against"] = clean_teams.groupby("season")["kill_shots_against_per_game"].transform("median")
+        <!-- Editorial Home Hero / Intro -->
+        <div class="bg-white rounded-2xl shadow-sm border border-amber-200/80 p-6 md:p-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-orange-500 via-amber-500 to-slate-900"></div>
+            <div class="max-w-4xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold uppercase tracking-wider mb-3">
+                    Measuring "Spurtability" in Women's College Basketball
+                </span>
+                <h1 class="font-display text-3xl md:text-5xl font-bold uppercase text-slate-900 mb-3">
+                    What is a Kill Shot—and Why Does It Win Games?
+                </h1>
+                <p class="text-slate-600 text-base leading-relaxed mb-4">
+                    In basketball, few moments shift momentum faster than an unanswered scoring spree. Inspired by analyst
+                    <a href="https://blog.evanmiya.com/p/the-power-of-the-10-0-run" target="_blank" class="text-orange-600 font-semibold underline hover:text-orange-800">Evan Miyakawa's "Kill Shot" framework (EvanMiya.com)</a>,
+                    a <b>Kill Shot</b> is defined as any <b>10–0 (or larger) unanswered scoring run</b>. Teams that frequently generate Kill Shots can erase deficits in minutes, while teams that prevent them protect leads and avoid upsets.
+                </p>
+                <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                    This dashboard adapts Miyakawa's Men's Basketball framework to <b>NCAA Women's Basketball (2020–2026)</b> across 76,000+ team-game performances. Scrub the timeline below, toggle <b>Highlight Big Ten</b>, or search/click any school to open its live scouting report.
+                </p>
+            </div>
 
-def assign_quadrant_season(row):
-    high_for = row["kill_shots_for_per_game"] >= row["season_med_for"]
-    low_against = row["kill_shots_against_per_game"] <= row["season_med_against"]
-    if high_for and low_against: return "Strong"
-    elif high_for and not low_against: return "Streaky"
-    elif not high_for and low_against: return "Least Streaky"
-    else: return "Suspect"
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-slate-100">
+                <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                    <div class="font-display text-sm font-bold uppercase text-emerald-800">Strong (Bottom-Right)</div>
+                    <p class="text-xs text-slate-600 mt-1">Scores lots of 10–0 runs while rarely giving them up. Home of title contenders.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-orange-50 border border-orange-200">
+                    <div class="font-display text-sm font-bold uppercase text-orange-800">Streaky (Top-Right)</div>
+                    <p class="text-xs text-slate-600 mt-1">High-volatility teams that trade big runs both ways. Dangerous underdogs.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200">
+                    <div class="font-display text-sm font-bold uppercase text-slate-700">Least Streaky (Bottom-Left)</div>
+                    <p class="text-xs text-slate-600 mt-1">Low-run, methodical games. Reliable with a lead, but hard to mount quick comebacks.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+                    <div class="font-display text-sm font-bold uppercase text-rose-800">Suspect (Top-Left)</div>
+                    <p class="text-xs text-slate-600 mt-1">Prone to giving up big runs without the firepower to answer back.</p>
+                </div>
+            </div>
+        </div>
 
-clean_teams["quadrant"] = clean_teams.apply(assign_quadrant_season, axis=1)
-clean_teams["Team_Season"] = clean_teams["season"].astype(int).astype(str) + " " + clean_teams[name_col].astype(str)
+        <!-- Scrollable Quadrant Chart + Scouting Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-amber-200/80 overflow-hidden p-6">
+            <div class="flex flex-col md:flex-row items-center justify-between bg-slate-900 text-white p-5 rounded-xl mb-4">
+                <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Season Selected:</span>
+                    <span id="yearLabel" class="font-display text-4xl font-bold text-orange-400 scoreboard-num w-24"></span>
+                </div>
+                <div class="w-full md:w-2/3 flex items-center space-x-4">
+                    <span class="text-sm font-bold text-slate-400" id="minYearLabel"></span>
+                    <input type="range" id="yearSlider" step="1" class="w-full h-3 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-orange-500" oninput="onSeasonChange(this.value)">
+                    <span class="text-sm font-bold text-slate-400" id="maxYearLabel"></span>
+                </div>
+            </div>
 
-b1g_regex = r"^(Illinois|Indiana|Iowa|Maryland|Michigan|Michigan St\.?|Michigan State|Minnesota|Nebraska|Northwestern|Ohio St\.?|Ohio State|Oregon|Penn St\.?|Penn State|Purdue|Rutgers|UCLA|USC|Washington|Wisconsin)$"
-clean_teams["is_big_ten"] = clean_teams[name_col].astype(str).str.strip().str.match(b1g_regex, case=False)
+            <!-- Interactive Controls: Highlight Big Ten + Find a Team -->
+            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-amber-50/70 px-4 py-3 rounded-xl border border-amber-200/80 mb-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="b1g-toggle-btn" onclick="toggleBigTen()" class="px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider border border-sky-600 text-sky-700 bg-white hover:bg-sky-50 transition-all">
+                        Highlight Big Ten: OFF
+                    </button>
+                    <div class="relative flex items-center">
+                        <input type="text" id="team-search-input" list="season-teams-list" placeholder="Find a team (e.g., Iowa, UCLA)..." oninput="onTeamSearch(this.value)"
+                               class="px-3.5 py-2 text-xs font-semibold border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-orange-500 w-60">
+                        <datalist id="season-teams-list"></datalist>
+                        <button id="clear-search-btn" onclick="clearTeamSearch()" class="hidden ml-1.5 px-2.5 py-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 bg-slate-200 rounded-md">✕</button>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 font-semibold">
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>Best Margin</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span>Most Streaky</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-600 inline-block"></span>Least Streaky</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span>Worst Margin</span>
+                </div>
+            </div>
 
-# ==============================================================================
-# 2. TAB 1 PAYLOADS (Quadrant Timeline & Leaderboards)
-# ==============================================================================
-df_2026 = clean_teams[clean_teams["season"] == 2026].copy()
+            <!-- Dynamic Team Scouting Card (appears on search or dot click) -->
+            <div id="scouting-card" class="hidden mb-4 p-4 md:p-5 rounded-xl bg-slate-900 text-white border-l-4 border-amber-400 shadow-md"></div>
 
-ap_top_10 = ["UCLA", "South Carolina", "Connecticut", "Texas", "Duke", "TCU", "Michigan", "LSU", "Notre Dame", "Vanderbilt"]
-regex_2026 = r"^(UCLA|South Carolina|UConn|Connecticut|Texas|Duke|TCU|Texas Christian|Michigan|LSU|Louisiana State|Notre Dame|Vanderbilt)$"
-strong_2026 = df_2026[df_2026[name_col].astype(str).str.contains(regex_2026, case=False, regex=True)].copy()
-strong_2026["AP_Rank"] = strong_2026[name_col].apply(
-    lambda x: next((i + 1 for i, team in enumerate(ap_top_10) if team.lower() in x.lower() or x.lower() in team.lower()), 99)
-)
-strong_2026 = strong_2026.sort_values("AP_Rank")
+            <div id="quadrant-plot" class="w-full h-[540px]"></div>
 
-streaky_2026 = df_2026[df_2026["quadrant"] == "Streaky"].nlargest(10, "kill_shots_for_per_game")
-least_streaky_2026 = df_2026[df_2026["quadrant"] == "Least Streaky"].nsmallest(10, "kill_shots_against_per_game")
-suspect_2026 = df_2026[df_2026["quadrant"] == "Suspect"].nsmallest(10, "kill_shot_margin_per_game")
+            <!-- So What? Takeaway Box -->
+            <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                <span class="px-2 py-0.5 rounded bg-orange-500 text-white text-[11px] font-extrabold uppercase tracking-wider shrink-0 mt-0.5">Key Takeaway</span>
+                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
+                    Elite programs separate themselves horizontally <b>and</b> vertically: national champions routinely score more than <b>1.10 Kill Shots per game</b> while conceding fewer than <b>0.25</b>. Click any dot on the chart above to inspect that school's full scouting card.
+                </p>
+            </div>
+        </div>
 
-champions_list = [
-    (2026, "UCLA"), (2025, "Connecticut|UConn"), (2024, "South Carolina"),
-    (2023, "LSU|Louisiana State"), (2022, "South Carolina"), (2021, "Stanford")
-]
-champ_rows = []
-for year, team_regex in champions_list:
-    match = clean_teams[(clean_teams["season"] == year) & (clean_teams[name_col].astype(str).str.contains(f"^({team_regex})$", case=False, regex=True))]
-    if not match.empty:
-        champ_rows.append(match.iloc[0:1].copy())
-champs_all_time = pd.concat(champ_rows) if champ_rows else pd.DataFrame()
+        <!-- Quadrant Leaderboards -->
+        <div>
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-6">
+                <h2 class="font-display text-3xl font-bold uppercase text-slate-900">Quadrant Leaderboards</h2>
+                <div class="flex space-x-2 mt-4 sm:mt-0 bg-slate-200 p-1 rounded-lg">
+                    <button id="btn-2026" onclick="renderTables('2026')" class="px-4 py-2 bg-orange-500 text-white rounded-md shadow-sm font-bold text-sm transition-all">2026 Season</button>
+                    <button id="btn-all_time" onclick="renderTables('all_time')" class="px-4 py-2 rounded-md font-bold text-slate-600 text-sm hover:text-slate-900 transition-all">All-Time (2020–2026)</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div id="box-strong"></div>
+                <div id="box-streaky"></div>
+                <div id="box-least"></div>
+                <div id="box-suspect"></div>
+            </div>
+        </div>
 
-streaky_all_time = clean_teams[clean_teams["quadrant"] == "Streaky"].nlargest(10, "kill_shots_for_per_game")
-least_streaky_all_time = clean_teams[clean_teams["quadrant"] == "Least Streaky"].nsmallest(10, "kill_shots_against_per_game")
-suspect_all_time = clean_teams[clean_teams["quadrant"] == "Suspect"].nsmallest(10, "kill_shot_margin_per_game")
+        <!-- Guided Story Arc Footer CTA -->
+        <div class="flex justify-end pt-2">
+            <button onclick="switchTab('tab2')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-orange-500 text-white font-bold text-sm shadow-md transition-all">
+                <span>Next: Do Kill Shots Predict Winning?</span>
+                <span>→</span>
+            </button>
+        </div>
+    </div>
 
-def df_to_table_dict(d, label_col=name_col):
-    if d.empty: return []
-    cols = ["team_id", label_col, "kill_shots_for_per_game", "kill_shots_against_per_game", "kill_shot_margin_per_game", "total_kill_shots_for", "total_kill_shots_against"]
-    return d[cols].rename(columns={label_col: "label"}).to_dict(orient="records")
+    <!-- ================================================================== -->
+    <!-- TAB 2: PREDICTED SUCCESS                                           -->
+    <!-- ================================================================== -->
+    <div id="tab2-content" class="max-w-7xl mx-auto hidden space-y-8">
 
-tables_data = {
-    "2026": {
-        "strong": df_to_table_dict(strong_2026),
-        "streaky": df_to_table_dict(streaky_2026),
-        "least_streaky": df_to_table_dict(least_streaky_2026),
-        "suspect": df_to_table_dict(suspect_2026)
-    },
-    "all_time": {
-        "strong": df_to_table_dict(champs_all_time, label_col="Team_Season"),
-        "streaky": df_to_table_dict(streaky_all_time, label_col="Team_Season"),
-        "least_streaky": df_to_table_dict(least_streaky_all_time, label_col="Team_Season"),
-        "suspect": df_to_table_dict(suspect_all_time, label_col="Team_Season")
-    }
-}
+        <div class="bg-white rounded-2xl shadow-sm border border-amber-200/80 p-6 md:p-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-orange-500 via-amber-500 to-slate-900"></div>
+            <span class="inline-block px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold uppercase tracking-wider mb-3">
+                Predicting Game & Season Outcomes
+            </span>
+            <h2 class="font-display text-3xl md:text-4xl font-bold uppercase text-slate-900 mb-3">
+                Quarters vs. Halves: How Game Format Shapes the Kill Shot
+            </h2>
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed max-w-4xl">
+                One of the biggest structural differences between NCAA Women's and Men's Basketball is the clock: the women's game is played in <b>four 10-minute quarters</b> (with built-in quarter breaks and team fouls resetting every 10 minutes), while the men's game is played in <b>two 20-minute halves</b>. Those extra quarter breaks act as natural momentum stoppers—giving opposing coaches free timeouts to draw up a play and halt a scoring drought. Yet as the data below reveals, when a WBB team <i>does</i> break through those stoppages to post a 10–0 Kill Shot, it is an <b>even stronger predictor of victory</b> than in the men's game—outperforming Evan Miyakawa's MBB benchmarks across every single run tier.
+            </p>
+        </div>
 
-max_x = float(clean_teams["kill_shots_for_per_game"].max() + 0.3)
-max_y = float(clean_teams["kill_shots_against_per_game"].max() + 0.3)
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-slate-900 text-white p-6 rounded-2xl border-b-4 border-orange-500 shadow-sm">
+                <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">WBB vs. MBB Benchmark</div>
+                <div class="font-display text-4xl font-bold text-orange-400 scoreboard-num mb-1" id="kpi-wbb-10"></div>
+                <p class="text-sm text-slate-300">Win rate for WBB teams scoring at least one 10–0 Kill Shot (vs. 71.0% in MBB per EvanMiya).</p>
+            </div>
+            <div class="bg-slate-900 text-white p-6 rounded-2xl border-b-4 border-orange-500 shadow-sm">
+                <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Defense vs. Offense</div>
+                <div class="font-display text-4xl font-bold text-amber-400 scoreboard-num mb-1" id="kpi-coef-ratio"></div>
+                <p class="text-sm text-slate-300">Conceding a Kill Shot hurts win probability more than scoring one helps it.</p>
+            </div>
+            <div class="bg-slate-900 text-white p-6 rounded-2xl border-b-4 border-orange-500 shadow-sm">
+                <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Season-Long Signal</div>
+                <div class="font-display text-4xl font-bold text-emerald-400 scoreboard-num mb-1" id="kpi-r2"></div>
+                <p class="text-sm text-slate-300">Share of season-long win percentage variance explained by Kill Shot Margin/Gm alone.</p>
+            </div>
+        </div>
 
-seasonal_data = {}
-valid_seasons = sorted([int(s) for s in clean_teams["season"].dropna().unique()])
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-display text-2xl font-bold uppercase text-slate-800">WBB vs. MBB Win Rate Benchmarks</h3>
+                    <p class="text-sm text-slate-500 mb-4">2020–2026 NCAA WBB (<span id="total-games-span"></span> team-games) vs. Men's Basketball benchmarks.</p>
+                    <div id="wbb-mbb-chart" class="w-full h-[350px]"></div>
+                </div>
+                <div class="mt-3 pt-3 border-t border-slate-100 space-y-2">
+                    <div class="p-3 rounded-lg bg-orange-50/70 border border-orange-200/70 text-xs text-slate-700">
+                        <b class="text-orange-800">So What?</b> Across all five milestones, WBB win rates beat MBB by <b>4–8 percentage points</b>—suggesting that once a team overcomes quarter stoppages to string together 10+ straight points, the talent or momentum gap is decisive.
+                    </div>
+                    <p class="text-xs text-slate-500">
+                        <b>MBB Source:</b> Evan Miyakawa, <i><a href="https://blog.evanmiya.com/p/the-power-of-the-10-0-run" target="_blank" class="text-orange-600 underline hover:text-orange-800">"The Power of The 10-0 Run"</a></i> (EvanMiya.com Blog, March 15, 2023).
+                    </p>
+                </div>
+            </div>
 
-for s in valid_seasons:
-    sdf = clean_teams[clean_teams["season"] == s].copy()
-    if len(sdf) == 0: continue
+            <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-display text-2xl font-bold uppercase text-slate-800">In-Game Win Probability Matrix</h3>
+                    <p class="text-sm text-slate-500 mb-4">Historical WBB win % by Kill Shots Scored (columns) vs. Conceded (rows).</p>
+                </div>
+                <div id="win-matrix-container" class="overflow-x-auto my-auto"></div>
+                <div class="mt-4 space-y-2">
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                        <b class="text-slate-900">So What?</b> Winning the Kill Shot battle by even <b>1–0</b> lifts win probability to over <b>81%</b>; falling behind <b>0–2</b> drops survival odds below <b>3%</b>.
+                    </div>
+                    <p class="text-xs text-slate-400">Sample size (n) shown below each win percentage. Diagonal equals 50.0% by symmetry; "—" indicates no games recorded.</p>
+                </div>
+            </div>
+        </div>
 
-    sdf["total_ks_activity"] = sdf["kill_shots_for_per_game"] + sdf["kill_shots_against_per_game"]
-    hl_strong  = sdf[sdf["quadrant"] == "Strong"].nlargest(1, "kill_shot_margin_per_game").assign(hl_role="Best Margin (Strong)")
-    hl_streaky = sdf[sdf["quadrant"] == "Streaky"].nlargest(1, "total_ks_activity").assign(hl_role="Most Streaky")
-    hl_least   = sdf[sdf["quadrant"] == "Least Streaky"].nsmallest(1, "total_ks_activity").assign(hl_role="Least Streaky")
-    hl_suspect = sdf[sdf["quadrant"] == "Suspect"].nsmallest(1, "kill_shot_margin_per_game").assign(hl_role="Worst Margin (Suspect)")
+        <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6 md:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
+                <div>
+                    <h3 class="font-display text-2xl font-bold uppercase text-slate-800">Interactive Game Win Probability Simulator</h3>
+                    <p class="text-sm text-slate-500">Logistic regression trained on 2020–2026 WBB games (ROC-AUC: <span id="sim-auc" class="font-bold text-slate-700"></span> | Accuracy: <span id="sim-acc" class="font-bold text-slate-700"></span>%).</p>
+                </div>
+                <span id="sim-badge" class="mt-3 md:mt-0 inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider"></span>
+            </div>
 
-    highlights_df = pd.concat([hl_strong, hl_streaky, hl_least, hl_suspect]).drop_duplicates(subset=["team_id"])
-    role_map = dict(zip(highlights_df["team_id"], highlights_df["hl_role"]))
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                <div class="lg:col-span-2 space-y-5">
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-1">
+                            <span>Kill Shots Scored (10–0 Runs For)</span>
+                            <span id="val-ks-for" class="text-orange-600 text-lg scoreboard-num">1</span>
+                        </div>
+                        <input type="range" id="sim-ks-for" min="0" max="5" step="1" value="1" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-orange-500" oninput="updateSimulator()">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-1">
+                            <span>Kill Shots Conceded (10–0 Runs Against)</span>
+                            <span id="val-ks-ag" class="text-rose-600 text-lg scoreboard-num">0</span>
+                        </div>
+                        <input type="range" id="sim-ks-ag" min="0" max="5" step="1" value="0" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-600" oninput="updateSimulator()">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-1">
+                            <span>Longest Unanswered Scoring Run (Points)</span>
+                            <span id="val-max-run" class="text-slate-700 text-lg scoreboard-num">12</span>
+                        </div>
+                        <input type="range" id="sim-max-run" min="0" max="30" step="1" value="12" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-800" oninput="updateSimulator()">
+                    </div>
+                </div>
 
-    sdf["is_highlight"] = sdf["team_id"].isin(highlights_df["team_id"])
-    sdf["hl_role"] = sdf["team_id"].map(role_map).fillna("")
+                <div class="bg-slate-950 text-white rounded-2xl p-6 text-center flex flex-col items-center justify-center border-2 border-orange-500/80 shadow-inner">
+                    <div class="text-[11px] font-bold uppercase tracking-widest text-orange-400 mb-2">Arena Win Probability</div>
+                    <div id="sim-prob" class="font-display text-6xl font-bold text-amber-400 scoreboard-num mb-3">--%</div>
+                    <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden">
+                        <div id="sim-bar" class="h-full bg-gradient-to-r from-orange-500 to-amber-400 transition-all duration-300" style="width: 50%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    export_df = sdf[[
-        "team_id", name_col, "Team_Season", "games_played",
-        "kill_shots_for_per_game", "kill_shots_against_per_game", "kill_shot_margin_per_game",
-        "total_kill_shots_for", "total_kill_shots_against",
-        "win_pct", "is_highlight", "quadrant", "hl_role", "is_big_ten"
-    ]].rename(columns={name_col: "short_name", "Team_Season": "label"})
+        <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6">
+            <div class="mb-4">
+                <h3 class="font-display text-2xl font-bold uppercase text-slate-800">Season-Level Predictor: Kill Shot Margin vs. Win %</h3>
+                <p class="text-sm text-slate-500">All D1 team-seasons (2020–2026, min. 15 games). Formula: <span id="lin-eq" class="font-mono text-slate-700 font-semibold"></span></p>
+            </div>
+            <div id="season-reg-chart" class="w-full h-[400px] mb-6"></div>
 
-    seasonal_data[s] = {
-        "teams": export_df.to_dict(orient="records"),
-        "medFor": float(sdf["season_med_for"].iloc[0]),
-        "medAgainst": float(sdf["season_med_against"].iloc[0])
-    }
+            <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-5 mb-5">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-orange-800 mb-1">What This Trend Means in Practice</div>
+                <p id="season-plain-english" class="text-sm text-slate-700 leading-relaxed"></p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="quad-win-cards"></div>
+        </div>
 
-# ==============================================================================
-# 3. TAB 2 PAYLOADS (Predicted Success)
-# ==============================================================================
-benchmark_labels = ["1+ Kill Shot (10-0)", "More KS than Opp", "2+ Kill Shots", "15-0 Run", "20-0 Avalanche"]
-wbb_rates = [
-    round(float(games_modern[games_modern["kill_shots_for"] >= 1]["won_game"].mean() * 100), 1),
-    round(float(games_modern[games_modern["kill_shots_for"] > games_modern["kill_shots_against"]]["won_game"].mean() * 100), 1),
-    round(float(games_modern[games_modern["kill_shots_for"] >= 2]["won_game"].mean() * 100), 1),
-    round(float(games_modern[games_modern["max_run_for"] >= 15]["won_game"].mean() * 100), 1),
-    round(float(games_modern[games_modern["max_run_for"] >= 20]["won_game"].mean() * 100), 1),
-]
-mbb_rates = [71.0, 81.0, 88.0, 86.0, 91.0]
+        <!-- Guided Story Arc Footer CTA -->
+        <div class="flex justify-between pt-2">
+            <button onclick="switchTab('tab1')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm transition-all">
+                <span>←</span><span>Back: The Kill Shot</span>
+            </button>
+            <button onclick="switchTab('tab3')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-orange-500 text-white font-bold text-sm shadow-md transition-all">
+                <span>Next: Explore The W-Husky (31–0+)</span><span>→</span>
+            </button>
+        </div>
+    </div>
 
-games_modern["ks_for_bin"] = games_modern["kill_shots_for"].clip(upper=3).astype(int)
-games_modern["ks_ag_bin"]  = games_modern["kill_shots_against"].clip(upper=3).astype(int)
+    <!-- ================================================================== -->
+    <!-- TAB 3: THE W-HUSKY (31-0+ RUNS)                                    -->
+    <!-- ================================================================== -->
+    <div id="tab3-content" class="max-w-7xl mx-auto hidden space-y-8">
+        <div id="whusky-hero" class="bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-md border-b-4 border-orange-500"></div>
 
-win_mat = (games_modern.pivot_table(index="ks_ag_bin", columns="ks_for_bin", values="won_game", aggfunc="mean") * 100).round(1)
-cnt_mat = games_modern.pivot_table(index="ks_ag_bin", columns="ks_for_bin", values="won_game", aggfunc="count").fillna(0).astype(int)
+        <!-- Featured ESPN Highlight Video -->
+        <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h3 class="font-display text-xl font-bold uppercase text-slate-800">Watch the Namesake W-Husky: UConn's 31–0 Run vs. Syracuse</h3>
+                    <p class="text-xs text-slate-500">Official ESPN game highlight clip</p>
+                </div>
+                <a href="https://www.espn.com/video/clip/_/id/48291299" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center px-3.5 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition-colors shrink-0">
+                    Watch on ESPN.com ↗
+                </a>
+            </div>
+            <div class="relative w-full bg-slate-950" style="padding-top: 56.25%;">
+                <iframe
+                    src="https://www.espn.com/core/video/iframe/_/id/48291299/endcard/false"
+                    class="absolute inset-0 w-full h-full border-0"
+                    allowfullscreen
+                    allow="autoplay; encrypted-media; picture-in-picture">
+                </iframe>
+            </div>
+        </div>
 
-matrix_rows = []
-for ag in [0, 1, 2, 3]:
-    row_cells = []
-    for f in [0, 1, 2, 3]:
-        n_val = int(cnt_mat.loc[ag, f]) if (ag in cnt_mat.index and f in cnt_mat.columns) else 0
-        w_val = float(win_mat.loc[ag, f]) if (n_val > 0 and ag in win_mat.index and f in win_mat.columns and pd.notna(win_mat.loc[ag, f])) else None
-        row_cells.append({"win_pct": w_val, "n": n_val})
-    matrix_rows.append(row_cells)
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="rarity-pyramid"></div>
 
-X = games_modern[["kill_shots_for", "kill_shots_against", "max_run_for"]]
-y = games_modern["won_game"]
-clf = LogisticRegression()
-clf.fit(X, y)
-probs = clf.predict_proba(X)[:, 1]
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-display text-2xl font-bold uppercase text-slate-800">When Do W-Huskies Strike?</h3>
+                    <p class="text-sm text-slate-500 mb-4">Distribution of 31–0+ runs by starting quarter (2020–2026).</p>
+                    <div id="whusky-quarter-chart" class="w-full h-[320px]"></div>
+                </div>
+                <div class="mt-3 p-3 rounded-lg bg-orange-50/70 border border-orange-200/70 text-xs text-slate-700">
+                    <b class="text-orange-800">So What?</b> The vast majority of 31–0+ runs ignite in the <b>1st Quarter</b>—reflecting early-game mismatches before benches empty and pace slows down.
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-display text-2xl font-bold uppercase text-slate-800">W-Huskies by Season</h3>
+                    <p class="text-sm text-slate-500 mb-4">Total 31–0+ unanswered runs recorded across NCAA WBB each year.</p>
+                    <div id="whusky-year-chart" class="w-full h-[320px]"></div>
+                </div>
+                <div class="mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                    <b class="text-slate-900">So What?</b> W-Huskies have risen sharply since 2024 as offensive tempo, 3-point volume, and top-end talent concentration have accelerated across Division 1.
+                </div>
+            </div>
+        </div>
 
-slope, intercept = np.polyfit(clean_teams["kill_shot_margin_per_game"], clean_teams["win_pct"], 1)
-r_val = float(np.corrcoef(clean_teams["kill_shot_margin_per_game"], clean_teams["win_pct"])[0, 1])
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-slate-200 bg-slate-50">
+                    <h3 class="font-display text-2xl font-bold uppercase text-slate-800">Repeat Offenders</h3>
+                    <p class="text-sm text-slate-500 mt-1">Programs with the most 31–0+ runs (2020–2026).</p>
+                </div>
+                <div id="whusky-repeats-box" class="divide-y divide-slate-100"></div>
+            </div>
 
-tab2_data = {
-    "benchmarks": {"labels": benchmark_labels, "wbb": wbb_rates, "mbb": mbb_rates},
-    "matrix": matrix_rows,
-    "logreg": {
-        "intercept": float(clf.intercept_[0]),
-        "b_for": float(clf.coef_[0][0]),
-        "b_against": float(clf.coef_[0][1]),
-        "b_maxrun": float(clf.coef_[0][2]),
-        "auc": round(float(roc_auc_score(y, probs)), 3),
-        "accuracy": round(float(accuracy_score(y, clf.predict(X)) * 100), 1),
-        "total_games": int(len(games_modern))
-    },
-    "seasonModel": {
-        "slope": float(slope),
-        "intercept": float(intercept),
-        "r2": round(r_val ** 2, 3),
-        "r": round(r_val, 2),
-        "quadRates": (clean_teams.groupby("quadrant")["win_pct"].mean() * 100).round(1).to_dict(),
-        "points": clean_teams[["Team_Season", "kill_shot_margin_per_game", "win_pct", "quadrant"]].rename(
-            columns={"Team_Season": "label", "kill_shot_margin_per_game": "margin"}
-        ).to_dict(orient="records")
-    }
-}
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-amber-200/80 shadow-sm overflow-hidden flex flex-col">
+                <div class="p-6 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-display text-2xl font-bold uppercase text-slate-800">The W-Husky Hall of Fame</h3>
+                        <p class="text-sm text-slate-500 mt-1">Every 31–0+ unanswered run in modern WBB play-by-play history.</p>
+                    </div>
+                    <input type="text" id="hof-search" placeholder="Filter team or year..." oninput="filterHOF(this.value)"
+                           class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 w-full sm:w-52">
+                </div>
+                <div class="overflow-x-auto max-h-[520px] overflow-y-auto">
+                    <table class="w-full text-left text-sm whitespace-nowrap">
+                        <thead class="bg-slate-100 text-slate-600 font-semibold text-xs uppercase tracking-wider sticky top-0 z-10">
+                            <tr>
+                                <th class="py-3 px-4">Season</th>
+                                <th class="py-3 px-4">Team</th>
+                                <th class="py-3 px-4">Opponent</th>
+                                <th class="py-3 px-4 text-center">Run</th>
+                                <th class="py-3 px-4 text-center">Span</th>
+                                <th class="py-3 px-4 text-center">Final</th>
+                            </tr>
+                        </thead>
+                        <tbody id="whusky-hof-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
 
-# ==============================================================================
-# 4. TAB 3 PAYLOADS (The W-Husky: 31-0+ Unanswered Runs)
-# ==============================================================================
-r_df = runs_df.copy()
-tb_df = team_box_df.copy()
+        <!-- Guided Story Arc Footer CTA -->
+        <div class="flex justify-between pt-2">
+            <button onclick="switchTab('tab2')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm transition-all">
+                <span>←</span><span>Back: Predicted Success</span>
+            </button>
+            <button onclick="switchTab('tab4')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-orange-500 text-white font-bold text-sm shadow-md transition-all">
+                <span>Next: Data & Methodology</span><span>→</span>
+            </button>
+        </div>
+    </div>
 
-for col in ["game_id", "team_id"]:
-    r_df[col] = r_df[col].astype(str).str.replace(r'\.0$', '', regex=True)
-    tb_df[col] = tb_df[col].astype(str).str.replace(r'\.0$', '', regex=True)
+    <!-- ================================================================== -->
+    <!-- TAB 4: DATA & METHODOLOGY                                          -->
+    <!-- ================================================================== -->
+    <div id="tab4-content" class="max-w-5xl mx-auto hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6 md:p-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-orange-500 via-amber-500 to-slate-900"></div>
+            <h2 class="font-display text-3xl font-bold uppercase text-slate-900 mb-2">Data & Methodology</h2>
+            <p class="text-slate-600 text-sm leading-relaxed">
+                This project was built for the <b>2027 Big Ten Academic Alliance Data Viz Championship</b>. Below is a full breakdown of our data sources, cleaning pipeline, run-extraction algorithm, and statistical models.
+            </p>
+        </div>
 
-tb_name_col = next((c for c in ["team_short_display_name", "team_name", "team_abbreviation"] if c in tb_df.columns), "team_id")
-score_col = next((c for c in ["points_scored", "team_score", "points", "pts"] if c in tb_df.columns), None)
-opp_score_col = next((c for c in ["points_allowed", "opponent_team_score", "opponent_points"] if c in tb_df.columns), None)
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6">
+                <h3 class="font-display text-xl font-bold uppercase text-slate-800 mb-3">1. Data Sources & Citations</h3>
+                <ul class="space-y-3 text-sm text-slate-600 list-disc pl-5">
+                    <li><b>NCAA WBB Play-by-Play & Team Box Scores:</b> Sourced from the official competition dataset via the <b>SportsDataverse / wehoop</b> pipeline (derived from ESPN JSON feeds).</li>
+                    <li><b>Kill Shot Framework & MBB Benchmarks:</b> Inspired by Evan Miyakawa's <a href="https://blog.evanmiya.com/p/the-power-of-the-10-0-run" target="_blank" class="text-orange-600 underline">"The Power of The 10-0 Run"</a> (EvanMiya.com, March 15, 2023).</li>
+                    <li><b>2026 Final AP Top 10:</b> Sourced from <a href="https://www.sports-reference.com/cbb/seasons/women/2026-polls.html" target="_blank" class="text-orange-600 underline">College Basketball at Sports Reference</a>.</li>
+                    <li><b>Team Logos:</b> Dynamically loaded via ESPN's public NCAA team logo CDN using SportsDataverse team IDs.</li>
+                </ul>
+            </div>
 
-keep_tb_cols = ["game_id", "team_id", "season", tb_name_col] + ([score_col, opp_score_col] if score_col and opp_score_col else [])
-if "game_date" in tb_df.columns:
-    keep_tb_cols.append("game_date")
+            <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6">
+                <h3 class="font-display text-xl font-bold uppercase text-slate-800 mb-3">2. Why 2020–2026?</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                    While the raw dataset extends back to 2006, an audit of play-by-play completeness revealed a sharp coverage threshold starting in the <b>2019–2020 season</b>:
+                </p>
+                <ul class="space-y-1.5 text-sm text-slate-600 list-disc pl-5">
+                    <li><b>2017–2019:</b> Only ~1,540–1,578 games/season had granular play-by-play events logged (~515k events/yr).</li>
+                    <li><b>2020–2026:</b> Coverage expanded to <b>4,947–6,011 games/season</b> (1.65M–2.82M events/yr).</li>
+                    <li>Filtering to <b>2020–2026</b> and requiring a minimum of <b>15 games played</b> ensures unbiased season medians and accurate quadrant classifications.</li>
+                </ul>
+            </div>
+        </div>
 
-team_lookup = tb_df[keep_tb_cols].drop_duplicates(subset=["game_id", "team_id"])
-opp_lookup = team_lookup[["game_id", "team_id", tb_name_col]].rename(columns={"team_id": "opp_team_id", tb_name_col: "opponent_name"})
+        <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6">
+            <h3 class="font-display text-xl font-bold uppercase text-slate-800 mb-3">3. Scoreboard-Delta Run Extraction</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                Raw play-by-play logs occasionally contain missed shots with non-zero <code>score_value</code> fields, string-sorted sequence numbers, or misattributed <code>team_id</code> values. To guarantee 100% accurate scoring runs, our pipeline uses a <b>scoreboard-delta method</b>:
+            </p>
+            <ol class="space-y-2 text-sm text-slate-600 list-decimal pl-5">
+                <li>Sort every game's events chronologically by <code>period_number</code>, cumulative <code>home_score + away_score</code>, and numeric play sequence.</li>
+                <li>Compute exact row-to-row increments in <code>home_score</code> and <code>away_score</code>, keeping only valid basketball scoring increments (1–4 points where exactly one team's score increases).</li>
+                <li>Group consecutive scoring plays by the same team into unanswered runs and classify milestones: <b>Kill Shot (10–0+)</b>, <b>Avalanche (20–0+)</b>, <b>Husky (30–0+)</b>, and <b>W-Husky (31–0+)</b>.</li>
+            </ol>
+        </div>
 
-game_meta = pd.merge(team_lookup, opp_lookup, on="game_id", how="left")
-game_meta = game_meta[game_meta["team_id"] != game_meta["opp_team_id"]].drop_duplicates(subset=["game_id", "team_id"])
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6">
+                <h3 class="font-display text-xl font-bold uppercase text-slate-800 mb-3">4. Quadrant Definitions</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Each team-season is classified relative to its <b>specific season's D1 median</b> for Kill Shots Scored per game and Kill Shots Conceded per game (dashed lines on the scatterplot):
+                </p>
+                <ul class="space-y-1.5 text-sm text-slate-600 list-disc pl-5 mt-2">
+                    <li><b>Strong:</b> Above-median For, Below-median Conceded.</li>
+                    <li><b>Streaky:</b> Above-median For, Above-median Conceded.</li>
+                    <li><b>Least Streaky:</b> Below-median For, Below-median Conceded.</li>
+                    <li><b>Suspect:</b> Below-median For, Above-median Conceded.</li>
+                </ul>
+            </div>
 
-if score_col and opp_score_col:
-    game_meta["won_game"] = (game_meta[score_col] > game_meta[opp_score_col]).astype(int)
-    game_meta["final_score"] = game_meta[score_col].astype(int).astype(str) + "-" + game_meta[opp_score_col].astype(int).astype(str)
-else:
-    game_meta["won_game"] = 1
-    game_meta["final_score"] = ""
+            <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6">
+                <h3 class="font-display text-xl font-bold uppercase text-slate-800 mb-3">5. Predictive Models</h3>
+                <ul class="space-y-2.5 text-sm text-slate-600 list-disc pl-5">
+                    <li><b>In-Game Win Probability (Logistic Regression):</b> Fit via <code>scikit-learn</code> on all 2020–2026 team-games using three features: <code>kill_shots_for</code>, <code>kill_shots_against</code>, and <code>max_run_for</code>.</li>
+                    <li><b>Season-Long Predictor (Linear Regression):</b> Ordinary least squares regression predicting overall season Win % from season-long Kill Shot Margin per game (<code>Kill Shots For/Gm − Kill Shots Conceded/Gm</code>).</li>
+                </ul>
+            </div>
+        </div>
 
-runs_modern = pd.merge(r_df, game_meta, on=["game_id", "team_id"], how="inner")
-runs_modern = runs_modern[runs_modern["season"] >= 2020].copy()
+        <!-- Guided Story Arc Footer CTA -->
+        <div class="flex justify-start pt-2">
+            <button onclick="switchTab('tab1')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-orange-500 text-white font-bold text-sm shadow-md transition-all">
+                <span>←</span><span>Return to The Kill Shot</span>
+            </button>
+        </div>
+    </div>
 
-tier_defs = [
-    ("Kill Shot (10-0+)", 10, "Common momentum swing"),
-    ("Avalanche (20-0+)", 20, "Game-breaking surge"),
-    ("Husky (30-0+)", 30, "EvanMiya MBB benchmark"),
-    ("W-Husky (31-0+)", 31, "Named for UConn vs. Syracuse")
-]
-rarity_tiers = []
-for t_name, thresh, subtitle in tier_defs:
-    sub = runs_modern[runs_modern["run_points"] >= thresh]
-    rarity_tiers.append({
-        "name": t_name,
-        "subtitle": subtitle,
-        "count": int(len(sub)),
-        "win_pct": round(float(sub["won_game"].mean() * 100), 1) if len(sub) > 0 else 0.0
-    })
+    </main>
 
-w_huskies = runs_modern[runs_modern["run_points"] >= 31].sort_values(["run_points", "season"], ascending=[False, False]).copy()
+    <!-- AUTHOR FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div>
+                Created by <span class="text-white font-bold">Sam Rhodes</span> • 2027 Big Ten Academic Alliance Data Viz Championship
+            </div>
+            <div class="flex items-center space-x-4">
+                <span>Built with Python, Plotly & Tailwind CSS</span>
+                <span>•</span>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="text-orange-400 hover:text-orange-300 font-semibold underline">GitHub</a>
+            </div>
+        </div>
+    </footer>
 
-repeat_df = w_huskies.groupby(["team_id", tb_name_col]).agg(
-    count=("run_points", "count"),
-    max_run=("run_points", "max")
-).reset_index().sort_values(["count", "max_run"], ascending=[False, False]).head(10)
+    <!-- EXTERNAL DATA PAYLOAD -->
+    <script src="data.js"></script>
 
-hof_rows = []
-for _, r in w_huskies.iterrows():
-    is_namesake = (
-        ("uconn" in str(r[tb_name_col]).lower() or "connecticut" in str(r[tb_name_col]).lower()) and
-        ("syracuse" in str(r["opponent_name"]).lower()) and
-        int(r["season"]) == 2026
-    )
-    hof_rows.append({
-        "season": int(r["season"]),
-        "date": str(r["game_date"])[:10] if "game_date" in r and pd.notna(r["game_date"]) else "",
-        "team_id": str(r["team_id"]),
-        "team": str(r[tb_name_col]),
-        "opp_id": str(r["opp_team_id"]),
-        "opponent": str(r["opponent_name"]),
-        "run_points": int(r["run_points"]),
-        "start_period": int(r["start_period"]) if pd.notna(r["start_period"]) else 1,
-        "start_clock": str(r["start_clock"]) if pd.notna(r["start_clock"]) else "",
-        "end_period": int(r["end_period"]) if pd.notna(r["end_period"]) else int(r["start_period"]),
-        "end_clock": str(r["end_clock"]) if pd.notna(r["end_clock"]) else "",
-        "final_score": str(r["final_score"]),
-        "won": int(r["won_game"]),
-        "is_namesake": bool(is_namesake)
-    })
+    <script>
+        const { seasonalData, availableYears, maxX, maxY, defaultYearIdx, tablesData, tab2, tab3 } = window.DASHBOARD_DATA;
 
-tab3_data = {
-    "tiers": rarity_tiers,
-    "quarters": {"labels": ["Q1", "Q2", "Q3", "Q4"], "counts": [int((w_huskies["start_period"] == q).sum()) for q in [1, 2, 3, 4]]},
-    "yearly": {"labels": [str(y) for y in valid_seasons], "counts": [int((w_huskies["season"] == y).sum()) for y in valid_seasons]},
-    "repeats": repeat_df.rename(columns={tb_name_col: "team"}).to_dict(orient="records"),
-    "namesake": next((x for x in hof_rows if x["is_namesake"]), hof_rows[0] if hof_rows else None),
-    "hof": hof_rows
-}
+        // ======================================================================
+        // TAB SWITCHING
+        // ======================================================================
+        let tab2Rendered = false;
+        let tab3Rendered = false;
 
-# ==============================================================================
-# 5. WRITE STANDALONE data.js
-# ==============================================================================
-dashboard_payload = {
-    "seasonalData": seasonal_data,
-    "availableYears": valid_seasons,
-    "maxX": max_x,
-    "maxY": max_y,
-    "defaultYearIdx": valid_seasons.index(2026) if 2026 in valid_seasons else len(valid_seasons) - 1,
-    "tablesData": tables_data,
-    "tab2": tab2_data,
-    "tab3": tab3_data
-}
+        function switchTab(tab) {
+            ['tab1', 'tab2', 'tab3', 'tab4'].forEach(t => {
+                const content = document.getElementById(t + '-content');
+                const btn = document.getElementById('nav-' + t);
+                if (t === tab) {
+                    content.classList.remove('hidden');
+                    btn.className = 'px-4 py-2 text-sm font-bold rounded-lg bg-orange-500 text-white shadow-sm transition-all';
+                } else {
+                    content.classList.add('hidden');
+                    btn.className = 'px-4 py-2 text-sm font-bold rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all';
+                }
+            });
 
-with open("data.js", "w") as f:
-    f.write("window.DASHBOARD_DATA = " + json.dumps(dashboard_payload) + ";\n")
+            window.scrollTo({ top: 0, behavior: 'smooth' });
 
-print("Exported data.js successfully! Upload both data.js and index.html to GitHub.")
+            if (tab === 'tab1') {
+                Plotly.Plots.resize('quadrant-plot');
+            } else if (tab === 'tab2') {
+                if (!tab2Rendered) { renderTab2(); tab2Rendered = true; }
+                else { Plotly.Plots.resize('wbb-mbb-chart'); Plotly.Plots.resize('season-reg-chart'); }
+            } else if (tab === 'tab3') {
+                if (!tab3Rendered) { renderTab3(); tab3Rendered = true; }
+                else { Plotly.Plots.resize('whusky-quarter-chart'); Plotly.Plots.resize('whusky-year-chart'); }
+            }
+        }
+
+        // ======================================================================
+        // TAB 1 LOGIC (BIG TEN TOGGLE + TEAM SEARCH + SCOUTING CARD)
+        // ======================================================================
+        let currentIndex = defaultYearIdx;
+        let highlightBigTen = false;
+        let searchQuery = '';
+        let plotClickBound = false;
+
+        const slider = document.getElementById('yearSlider');
+        slider.min = 0;
+        slider.max = availableYears.length - 1;
+        slider.value = currentIndex;
+        document.getElementById('minYearLabel').innerText = availableYears[0];
+        document.getElementById('maxYearLabel').innerText = availableYears[availableYears.length - 1];
+
+        const hoverTemp = "<b>%{hovertext}</b><br><br>Kill Shots Scored: <b>%{x:.2f}/gm</b><br>Kill Shots Conceded: <b>%{y:.2f}/gm</b><br>Overall Win %: <b>%{customdata:.1%}</b><extra></extra>";
+
+        function populateTeamDatalist(teams) {
+            const dl = document.getElementById('season-teams-list');
+            const names = [...new Set(teams.map(t => t.short_name))].sort();
+            dl.innerHTML = names.map(n => `<option value="${n}">`).join('');
+        }
+
+        function onSeasonChange(idx) {
+            currentIndex = parseInt(idx);
+            renderChart(currentIndex);
+        }
+
+        function toggleBigTen() {
+            highlightBigTen = !highlightBigTen;
+            const btn = document.getElementById('b1g-toggle-btn');
+            if (highlightBigTen) {
+                btn.innerText = 'Highlight Big Ten: ON';
+                btn.className = 'px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-sky-600 text-white shadow-sm hover:bg-sky-700 transition-all';
+            } else {
+                btn.innerText = 'Highlight Big Ten: OFF';
+                btn.className = 'px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider border border-sky-600 text-sky-700 bg-white hover:bg-sky-50 transition-all';
+            }
+            renderChart(currentIndex);
+        }
+
+        function onTeamSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            document.getElementById('clear-search-btn').classList.toggle('hidden', !searchQuery);
+            renderChart(currentIndex);
+        }
+
+        function clearTeamSearch() {
+            document.getElementById('team-search-input').value = '';
+            searchQuery = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            document.getElementById('scouting-card').classList.add('hidden');
+            renderChart(currentIndex);
+        }
+
+        function renderScoutingCard(teamObj, year) {
+            const card = document.getElementById('scouting-card');
+            if (!teamObj) {
+                card.classList.add('hidden');
+                return;
+            }
+            const quadBadge = {
+                'Strong': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+                'Streaky': 'bg-orange-500/20 text-orange-300 border-orange-500/40',
+                'Least Streaky': 'bg-slate-500/20 text-slate-300 border-slate-500/40',
+                'Suspect': 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+            }[teamObj.quadrant] || 'bg-slate-700 text-white';
+
+            const marginSign = teamObj.kill_shot_margin_per_game >= 0 ? '+' : '';
+            card.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex items-center space-x-4">
+                        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${teamObj.team_id}.png" class="w-12 h-12 object-contain bg-white/10 p-1.5 rounded-xl" onerror="this.style.display='none'">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-display text-2xl font-bold uppercase tracking-wide">${year} ${teamObj.short_name}</span>
+                                <span class="px-2.5 py-0.5 text-[11px] font-extrabold uppercase rounded-full border ${quadBadge}">${teamObj.quadrant}</span>
+                                ${teamObj.is_big_ten ? '<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40">Big Ten</span>' : ''}
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-300 mt-1">
+                                Averaged <b>${teamObj.kill_shots_for_per_game.toFixed(2)} Kill Shots/gm</b> (${Math.round(teamObj.total_kill_shots_for)} total) while conceding <b>${teamObj.kill_shots_against_per_game.toFixed(2)}/gm</b> (${Math.round(teamObj.total_kill_shots_against)} total) across ${teamObj.games_played} games.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 shrink-0">
+                        <div class="text-center px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+                            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">KS Margin</div>
+                            <div class="font-display text-xl font-bold text-amber-400 scoreboard-num">${marginSign}${teamObj.kill_shot_margin_per_game.toFixed(2)}</div>
+                        </div>
+                        <div class="text-center px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+                            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Win %</div>
+                            <div class="font-display text-xl font-bold text-emerald-400 scoreboard-num">${(teamObj.win_pct * 100).toFixed(1)}%</div>
+                        </div>
+                        <button onclick="clearTeamSearch()" class="text-slate-400 hover:text-white text-sm font-bold px-2">✕</button>
+                    </div>
+                </div>`;
+            card.classList.remove('hidden');
+        }
+
+        function renderChart(index) {
+            const year = availableYears[index];
+            document.getElementById("yearLabel").innerText = year;
+            const data = seasonalData[year];
+            const allTeams = data.teams;
+            populateTeamDatalist(allTeams);
+
+            const exactMatch = searchQuery ? allTeams.find(d => d.short_name.toLowerCase() === searchQuery) : null;
+            const searchedTeams = searchQuery
+                ? (exactMatch ? [exactMatch] : allTeams.filter(d => d.short_name.toLowerCase().includes(searchQuery)))
+                : [];
+            const searchedIds = new Set(searchedTeams.map(d => d.team_id));
+
+            renderScoutingCard(searchedTeams.length === 1 ? searchedTeams[0] : null, year);
+
+            const traces = [];
+
+            if (highlightBigTen) {
+                const nonB1G = allTeams.filter(d => !d.is_big_ten && !searchedIds.has(d.team_id));
+                const b1gTeams = allTeams.filter(d => d.is_big_ten && !searchedIds.has(d.team_id));
+
+                traces.push({
+                    x: nonB1G.map(d => d.kill_shots_for_per_game),
+                    y: nonB1G.map(d => d.kill_shots_against_per_game),
+                    ids: nonB1G.map(d => d.team_id),
+                    hovertext: nonB1G.map(d => d.label),
+                    customdata: nonB1G.map(d => d.win_pct),
+                    mode: 'markers', type: 'scatter', name: 'Other D1 Teams',
+                    hoverlabel: { bgcolor: '#0f172a', font: { color: 'white' } },
+                    marker: { size: 8, color: '#cbd5e1', opacity: 0.35, line: { width: 0.5, color: '#ffffff' } },
+                    hovertemplate: hoverTemp
+                });
+
+                traces.push({
+                    x: b1gTeams.map(d => d.kill_shots_for_per_game),
+                    y: b1gTeams.map(d => d.kill_shots_against_per_game),
+                    ids: b1gTeams.map(d => d.team_id),
+                    text: b1gTeams.map(d => "<b>" + d.short_name + "</b>"),
+                    hovertext: b1gTeams.map(d => d.label + " (Big Ten)"),
+                    customdata: b1gTeams.map(d => d.win_pct),
+                    mode: 'markers+text', type: 'scatter', name: 'Big Ten',
+                    textposition: 'top center', textfont: { color: '#0369a1', size: 10 },
+                    hoverlabel: { bgcolor: '#0369a1', font: { color: 'white' } },
+                    marker: { size: 13, color: '#0088ce', opacity: 0.95, line: { width: 2, color: '#ffffff' } },
+                    hovertemplate: hoverTemp
+                });
+            } else {
+                const mainPack = allTeams.filter(d => !d.is_highlight && !searchedIds.has(d.team_id));
+                const highlights = allTeams.filter(d => d.is_highlight && !searchedIds.has(d.team_id));
+
+                traces.push({
+                    x: mainPack.map(d => d.kill_shots_for_per_game),
+                    y: mainPack.map(d => d.kill_shots_against_per_game),
+                    ids: mainPack.map(d => d.team_id),
+                    hovertext: mainPack.map(d => d.label),
+                    customdata: mainPack.map(d => d.win_pct),
+                    mode: 'markers', type: 'scatter', name: 'D1 Teams',
+                    hoverlabel: { bgcolor: '#0f172a', font: { color: 'white' } },
+                    marker: { size: 9, color: '#fb923c', opacity: searchQuery ? 0.25 : 0.45, line: { width: 1, color: '#ffffff' } },
+                    hovertemplate: hoverTemp
+                });
+
+                const roleColors = {
+                    'Best Margin (Strong)': '#059669',
+                    'Most Streaky': '#ea580c',
+                    'Least Streaky': '#475569',
+                    'Worst Margin (Suspect)': '#e11d48'
+                };
+                const rolePos = {
+                    'Best Margin (Strong)': 'top left',
+                    'Most Streaky': 'top left',
+                    'Least Streaky': 'bottom right',
+                    'Worst Margin (Suspect)': 'middle right'
+                };
+
+                traces.push({
+                    x: highlights.map(d => d.kill_shots_for_per_game),
+                    y: highlights.map(d => d.kill_shots_against_per_game),
+                    ids: highlights.map(d => d.team_id),
+                    text: highlights.map(d => "<b>" + d.short_name + "</b>"),
+                    hovertext: highlights.map(d => d.label + " — " + d.hl_role),
+                    customdata: highlights.map(d => d.win_pct),
+                    mode: 'markers+text', type: 'scatter', name: 'Quadrant Leaders',
+                    textposition: highlights.map(d => rolePos[d.hl_role] || 'top right'),
+                    textfont: { color: '#0f172a', size: 12 },
+                    hoverlabel: { bgcolor: '#0f172a', font: { color: '#ffffff' } },
+                    marker: {
+                        size: 16,
+                        color: highlights.map(d => roleColors[d.hl_role] || '#1e3a8a'),
+                        opacity: 1.0,
+                        line: { width: 2.5, color: '#ffffff' }
+                    },
+                    hovertemplate: hoverTemp
+                });
+            }
+
+            if (searchedTeams.length > 0) {
+                traces.push({
+                    x: searchedTeams.map(d => d.kill_shots_for_per_game),
+                    y: searchedTeams.map(d => d.kill_shots_against_per_game),
+                    ids: searchedTeams.map(d => d.team_id),
+                    text: searchedTeams.map(d => "<b>★ " + d.short_name + "</b>"),
+                    hovertext: searchedTeams.map(d => d.label + " (" + d.quadrant + ")"),
+                    customdata: searchedTeams.map(d => d.win_pct),
+                    mode: 'markers+text', type: 'scatter', name: 'Searched Team',
+                    textposition: 'top center', textfont: { color: '#0f172a', size: 13 },
+                    hoverlabel: { bgcolor: '#0f172a', font: { color: '#facc15' } },
+                    marker: { size: 19, symbol: 'star', color: '#facc15', line: { width: 2, color: '#0f172a' } },
+                    hovertemplate: hoverTemp
+                });
+            }
+
+            const layout = {
+                hovermode: 'closest', showlegend: false, font: { family: 'Inter, system-ui, sans-serif' },
+                xaxis: { title: '<b>Kill Shots FOR Per Game</b>', range: [-0.1, maxX], gridcolor: '#e2e8f0', zeroline: false },
+                yaxis: { title: '<b>Kill Shots CONCEDED Per Game (Lower is Better)</b>', range: [-0.15, maxY], gridcolor: '#e2e8f0', zeroline: false },
+                shapes: [
+                    { type: 'line', x0: data.medFor, x1: data.medFor, y0: -0.15, y1: maxY, line: { color: '#94a3b8', dash: 'dash', width: 2 } },
+                    { type: 'line', x0: -0.1, x1: maxX, y0: data.medAgainst, y1: data.medAgainst, line: { color: '#94a3b8', dash: 'dash', width: 2 } }
+                ],
+                annotations: [
+                    { x: maxX * 0.96, y: 0.05, text: '<b>STRONG</b>', showarrow: false, font: { color: '#15803d', size: 14 }, xanchor: 'right' },
+                    { x: maxX * 0.96, y: maxY * 0.94, text: '<b>STREAKY</b>', showarrow: false, font: { color: '#c2410c', size: 14 }, xanchor: 'right' },
+                    { x: 0.05, y: 0.05, text: '<b>LEAST STREAKY</b>', showarrow: false, font: { color: '#475569', size: 14 }, xanchor: 'left' },
+                    { x: 0.05, y: maxY * 0.94, text: '<b>SUSPECT</b>', showarrow: false, font: { color: '#b91c1c', size: 14 }, xanchor: 'left' }
+                ],
+                margin: { t: 20, b: 55, l: 65, r: 25 }
+            };
+
+            Plotly.react('quadrant-plot', traces, layout, { responsive: true, displayModeBar: false });
+
+            if (!plotClickBound) {
+                document.getElementById('quadrant-plot').on('plotly_click', function(ev) {
+                    if (!ev.points || !ev.points.length) return;
+                    const clickedId = ev.points[0].id;
+                    const yr = availableYears[currentIndex];
+                    const found = seasonalData[yr].teams.find(t => String(t.team_id) === String(clickedId));
+                    if (found) {
+                        document.getElementById('team-search-input').value = found.short_name;
+                        onTeamSearch(found.short_name);
+                    }
+                });
+                plotClickBound = true;
+            }
+        }
+        renderChart(currentIndex);
+
+        function getHeatOpacity(val, min, max, invert=false) {
+            if (max === min) return 0;
+            let ratio = (val - min) / (max - min);
+            if (invert) ratio = 1 - ratio;
+            return Math.min(Math.max(ratio * 0.8, 0), 0.8).toFixed(2);
+        }
+
+        function createHTMLTable(title, description, dataArray) {
+            if(!dataArray || dataArray.length === 0) return `<div class="bg-white p-6 rounded-2xl border border-amber-200/80 shadow-sm"><h3 class="font-bold text-lg mb-1">${title}</h3><p class="text-sm text-slate-500">No data available.</p></div>`;
+            const forMin = Math.min(...dataArray.map(d => d.kill_shots_for_per_game));
+            const forMax = Math.max(...dataArray.map(d => d.kill_shots_for_per_game));
+            const agMin = Math.min(...dataArray.map(d => d.kill_shots_against_per_game));
+            const agMax = Math.max(...dataArray.map(d => d.kill_shots_against_per_game));
+            const marMin = Math.min(...dataArray.map(d => d.kill_shot_margin_per_game));
+            const marMax = Math.max(...dataArray.map(d => d.kill_shot_margin_per_game));
+
+            let rowsHTML = dataArray.map(row => {
+                let forOp = getHeatOpacity(row.kill_shots_for_per_game, forMin, forMax);
+                let agOp = getHeatOpacity(row.kill_shots_against_per_game, agMin, agMax, true);
+                let marOp = getHeatOpacity(row.kill_shot_margin_per_game, marMin, marMax);
+                let marClass = row.kill_shot_margin_per_game >= 0 ? 'table-heat-orange' : 'table-heat-blue';
+                let marOpAbs = row.kill_shot_margin_per_game < 0 ? getHeatOpacity(row.kill_shot_margin_per_game, marMin, 0, true) : marOp;
+
+                return `
+                <tr class="border-b border-slate-100 hover:bg-amber-50/40 transition-colors">
+                    <td class="py-3 px-4 font-semibold text-slate-800 flex items-center space-x-3">
+                        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${row.team_id}.png" class="w-6 h-6 object-contain" onerror="this.style.display='none'">
+                        <span>${row.label}</span>
+                    </td>
+                    <td class="py-3 px-4 text-center font-medium table-heat-orange scoreboard-num" style="--tw-bg-opacity: ${forOp}">${row.kill_shots_for_per_game.toFixed(2)}</td>
+                    <td class="py-3 px-4 text-center font-medium table-heat-orange scoreboard-num" style="--tw-bg-opacity: ${agOp}">${row.kill_shots_against_per_game.toFixed(2)}</td>
+                    <td class="py-3 px-4 text-center font-bold ${marClass} scoreboard-num" style="--tw-bg-opacity: ${marOpAbs}">${row.kill_shot_margin_per_game.toFixed(2)}</td>
+                    <td class="py-3 px-4 text-center text-slate-500 scoreboard-num">${Math.round(row.total_kill_shots_for)}</td>
+                    <td class="py-3 px-4 text-center text-slate-500 scoreboard-num">${Math.round(row.total_kill_shots_against)}</td>
+                </tr>`;
+            }).join('');
+
+            return `
+            <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm overflow-hidden flex flex-col h-full">
+                <div class="p-6 border-b border-slate-200 bg-slate-50">
+                    <h3 class="font-display text-2xl font-bold uppercase text-slate-800">${title}</h3>
+                    <p class="text-sm text-slate-500 mt-1">${description}</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm whitespace-nowrap">
+                        <thead class="bg-slate-100 text-slate-600 font-semibold text-xs uppercase tracking-wider">
+                            <tr>
+                                <th class="py-3 px-4">Team</th>
+                                <th class="py-3 px-4 text-center">Kill Shots/Gm</th>
+                                <th class="py-3 px-4 text-center">Conceded/Gm</th>
+                                <th class="py-3 px-4 text-center">Margin</th>
+                                <th class="py-3 px-4 text-center">Total For</th>
+                                <th class="py-3 px-4 text-center">Total Against</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rowsHTML}</tbody>
+                    </table>
+                </div>
+            </div>`;
+        }
+
+        function renderTables(mode) {
+            document.getElementById('btn-2026').className = mode === '2026' ? 'px-4 py-2 bg-orange-500 text-white rounded-md shadow-sm font-bold text-sm transition-all' : 'px-4 py-2 rounded-md font-bold text-slate-600 text-sm hover:text-slate-900 transition-all';
+            document.getElementById('btn-all_time').className = mode === 'all_time' ? 'px-4 py-2 bg-orange-500 text-white rounded-md shadow-sm font-bold text-sm transition-all' : 'px-4 py-2 rounded-md font-bold text-slate-600 text-sm hover:text-slate-900 transition-all';
+            const d = tablesData[mode];
+            const isAllTime = mode === 'all_time';
+            document.getElementById('box-strong').innerHTML = createHTMLTable("The Kill Shot: Strong Teams", isAllTime ? "National Champions (2020–2026) showcasing elite differential." : "Final 2026 AP Top 10 showcasing elite differential.", d.strong);
+            document.getElementById('box-streaky').innerHTML = createHTMLTable("The Kill Shot: Streaky Teams", "These teams have lots of runs for and against.", d.streaky);
+            document.getElementById('box-least').innerHTML = createHTMLTable("The Kill Shot: Least Streaky Teams", "Very few runs in games with these teams.", d.least_streaky);
+            document.getElementById('box-suspect').innerHTML = createHTMLTable("The Kill Shot: Suspect Teams", "These teams give up lots of runs and don't go on many.", d.suspect);
+        }
+        renderTables('2026');
+
+        // ======================================================================
+        // TAB 2 LOGIC (PREDICTED SUCCESS)
+        // ======================================================================
+        function renderTab2() {
+            document.getElementById('kpi-wbb-10').innerText = tab2.benchmarks.wbb[0].toFixed(1) + "% Win Rate";
+            const ratio = (Math.abs(tab2.logreg.b_against) / Math.max(Math.abs(tab2.logreg.b_for), 0.001)).toFixed(2);
+            document.getElementById('kpi-coef-ratio').innerText = ratio + "x Weight";
+            document.getElementById('kpi-r2').innerText = "R² = " + tab2.seasonModel.r2.toFixed(3);
+            document.getElementById('total-games-span').innerText = tab2.logreg.total_games.toLocaleString();
+            document.getElementById('sim-auc').innerText = tab2.logreg.auc.toFixed(3);
+            document.getElementById('sim-acc').innerText = tab2.logreg.accuracy.toFixed(1);
+            document.getElementById('lin-eq').innerText = `Win % = ${tab2.seasonModel.slope.toFixed(3)} × (KS Margin/Gm) + ${tab2.seasonModel.intercept.toFixed(3)}`;
+
+            const traceWBB = {
+                x: tab2.benchmarks.labels, y: tab2.benchmarks.wbb, name: 'NCAA WBB (2020–2026)',
+                type: 'bar', text: tab2.benchmarks.wbb.map(v => v.toFixed(1) + '%'),
+                textposition: 'outside', marker: { color: '#f97316' }
+            };
+            const traceMBB = {
+                x: tab2.benchmarks.labels, y: tab2.benchmarks.mbb, name: 'NCAA MBB (EvanMiya)',
+                type: 'bar', text: tab2.benchmarks.mbb.map(v => v.toFixed(1) + '%'),
+                textposition: 'outside', marker: { color: '#0f172a' }
+            };
+            Plotly.newPlot('wbb-mbb-chart', [traceWBB, traceMBB], {
+                barmode: 'group',
+                yaxis: { title: 'Win Probability (%)', range: [0, 114], gridcolor: '#e2e8f0' },
+                xaxis: { tickangle: -15 },
+                legend: { orientation: 'h', y: 1.13, x: 0.5, xanchor: 'center' },
+                annotations: [{
+                    x: '20-0 Avalanche', y: tab2.benchmarks.wbb[4] + 2,
+                    text: '<b>WBB beats MBB in every tier</b>',
+                    showarrow: true, arrowhead: 2, ax: -70, ay: -25,
+                    font: { size: 11, color: '#c2410c' }, arrowcolor: '#ea580c'
+                }],
+                margin: { t: 40, b: 60, l: 50, r: 20 },
+                font: { family: 'Inter, system-ui, sans-serif' }
+            }, { responsive: true, displayModeBar: false });
+
+            const headers = ['0 For', '1 For', '2 For', '3+ For'];
+            const rowLabels = ['0 Conceded', '1 Conceded', '2 Conceded', '3+ Conceded'];
+            let matHTML = `<table class="w-full text-center text-sm border-collapse">
+                <thead><tr class="bg-slate-100 text-slate-600 text-xs uppercase">
+                    <th class="p-3 text-left">Conceded \\ Scored</th>
+                    ${headers.map(h => `<th class="p-3">${h}</th>`).join('')}
+                </tr></thead><tbody>`;
+
+            tab2.matrix.forEach((row, rIdx) => {
+                matHTML += `<tr class="border-b border-slate-100"><td class="p-3 text-left font-bold text-slate-700 bg-slate-50">${rowLabels[rIdx]}</td>`;
+                row.forEach(cell => {
+                    if (cell.win_pct === null || cell.n === 0) {
+                        matHTML += `<td class="p-3 bg-slate-50 text-slate-400"><div class="font-bold">—</div><div class="text-[11px]">n=0</div></td>`;
+                    } else {
+                        const diff = cell.win_pct - 50;
+                        const cls = diff >= 0 ? 'table-heat-orange' : 'table-heat-blue';
+                        const op = Math.min(Math.abs(diff) / 45 * 0.85, 0.85).toFixed(2);
+                        matHTML += `<td class="p-3 ${cls} scoreboard-num" style="--tw-bg-opacity: ${op}">
+                            <div class="font-extrabold text-slate-900">${cell.win_pct.toFixed(1)}%</div>
+                            <div class="text-[11px] text-slate-600">n=${cell.n.toLocaleString()}</div>
+                        </td>`;
+                    }
+                });
+                matHTML += `</tr>`;
+            });
+            matHTML += `</tbody></table>`;
+            document.getElementById('win-matrix-container').innerHTML = matHTML;
+
+            updateSimulator();
+
+            const pts = tab2.seasonModel.points;
+            const minM = Math.min(...pts.map(p => p.margin));
+            const maxM = Math.max(...pts.map(p => p.margin));
+            const regX = [minM, maxM];
+            const regY = regX.map(x => tab2.seasonModel.slope * x + tab2.seasonModel.intercept);
+
+            Plotly.newPlot('season-reg-chart', [
+                {
+                    x: pts.map(p => p.margin), y: pts.map(p => p.win_pct), text: pts.map(p => p.label),
+                    mode: 'markers', type: 'scatter', name: 'Team-Seasons',
+                    marker: { size: 7, color: '#fb923c', opacity: 0.45, line: { width: 0.5, color: 'white' } },
+                    hovertemplate: '<b>%{text}</b><br>KS Margin/Gm: %{x:.2f}<br>Win %: %{y:.1%}<extra></extra>'
+                },
+                {
+                    x: regX, y: regY, mode: 'lines', type: 'scatter',
+                    name: `Trend (R = ${tab2.seasonModel.r})`, line: { color: '#0f172a', width: 3 }
+                }
+            ], {
+                xaxis: { title: '<b>Kill Shot Margin Per Game (For - Conceded)</b>', gridcolor: '#e2e8f0' },
+                yaxis: { title: '<b>Overall Season Win %</b>', tickformat: '.0%', range: [0, 1.05], gridcolor: '#e2e8f0' },
+                legend: { orientation: 'h', y: 1.08, x: 0 },
+                margin: { t: 30, b: 50, l: 60, r: 20 },
+                font: { family: 'Inter, system-ui, sans-serif' }
+            }, { responsive: true, displayModeBar: false });
+
+            const extraWinPct = (tab2.seasonModel.slope * 0.5 * 100).toFixed(1);
+            const extraWins30 = (tab2.seasonModel.slope * 0.5 * 30).toFixed(1);
+            document.getElementById('season-plain-english').innerHTML =
+                `Every <b>+0.50 improvement</b> in Kill Shot Margin per game (e.g., going from 0.0 to +0.50) corresponds to a <b>+${extraWinPct}% jump in season win percentage</b>—roughly <b>+${extraWins30} extra wins</b> over a standard 30-game season. Here is how each quadrant from The Kill Shot tab translates into actual season records:`;
+
+            const quadMeta = [
+                { key: 'Strong', desc: 'High runs for, low conceded', color: 'text-emerald-800 bg-emerald-50 border-emerald-200' },
+                { key: 'Least Streaky', desc: 'Low runs for, low conceded', color: 'text-slate-800 bg-slate-100 border-slate-200' },
+                { key: 'Streaky', desc: 'High runs for, high conceded', color: 'text-orange-800 bg-orange-50 border-orange-200' },
+                { key: 'Suspect', desc: 'Low runs for, high conceded', color: 'text-rose-800 bg-rose-50 border-rose-200' }
+            ];
+            document.getElementById('quad-win-cards').innerHTML = quadMeta.map(q => {
+                const pct = tab2.seasonModel.quadRates[q.key] || 0;
+                const wins30 = (pct / 100 * 30).toFixed(1);
+                return `
+                <div class="p-4 rounded-xl border ${q.color}">
+                    <div class="text-xs font-extrabold uppercase tracking-wider">${q.key} Teams</div>
+                    <div class="font-display text-3xl font-bold mt-1 scoreboard-num">~${wins30} Wins <span class="font-sans text-xs font-semibold opacity-75">/ 30 gms</span></div>
+                    <div class="text-xs font-bold mt-0.5">${pct.toFixed(1)}% Avg Win Rate</div>
+                    <div class="text-[11px] opacity-75 mt-1">${q.desc}</div>
+                </div>`;
+            }).join('');
+        }
+
+        function updateSimulator() {
+            const ksFor = parseInt(document.getElementById('sim-ks-for').value);
+            const ksAg  = parseInt(document.getElementById('sim-ks-ag').value);
+            const maxR  = parseInt(document.getElementById('sim-max-run').value);
+
+            document.getElementById('val-ks-for').innerText = ksFor;
+            document.getElementById('val-ks-ag').innerText = ksAg;
+            document.getElementById('val-max-run').innerText = maxR;
+
+            const m = tab2.logreg;
+            const z = m.intercept + (m.b_for * ksFor) + (m.b_against * ksAg) + (m.b_maxrun * maxR);
+            const prob = (1 / (1 + Math.exp(-z))) * 100;
+
+            document.getElementById('sim-prob').innerText = prob.toFixed(1) + '%';
+            document.getElementById('sim-bar').style.width = prob.toFixed(1) + '%';
+
+            const badge = document.getElementById('sim-badge');
+            if (prob >= 70) {
+                badge.innerText = 'Strong Favorite';
+                badge.className = 'mt-3 md:mt-0 inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800';
+            } else if (prob >= 45) {
+                badge.innerText = 'Competitive / Toss-Up';
+                badge.className = 'mt-3 md:mt-0 inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-orange-100 text-orange-800';
+            } else {
+                badge.innerText = 'Underdog';
+                badge.className = 'mt-3 md:mt-0 inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-100 text-rose-800';
+            }
+        }
+
+        // ======================================================================
+        // TAB 3 LOGIC (THE W-HUSKY)
+        // ======================================================================
+        function renderTab3() {
+            const ns = tab3.namesake;
+            if (ns) {
+                document.getElementById('whusky-hero').innerHTML = `
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-extrabold uppercase tracking-widest mb-3">
+                            Defining The W-Husky • 31–0 Unanswered Run
+                        </span>
+                        <h2 class="font-display text-3xl md:text-4xl font-bold uppercase mb-2">
+                            Modeled on EvanMiya's 30–0 "Husky"—Raised by One for Women's Hoops
+                        </h2>
+                        <p class="text-slate-300 max-w-2xl text-sm md:text-base">
+                            Just as UConn Men's 30–0 run against Illinois inspired the "Husky," the <b>W-Husky (31–0+)</b> honors
+                            <b>${ns.team}'s ${ns.run_points}–0 avalanche against ${ns.opponent}</b> (${ns.date}, Final: ${ns.final_score}),
+                            spanning from <b>Q${ns.start_period} ${ns.start_clock}</b> to <b>Q${ns.end_period} ${ns.end_clock}</b>.
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-5 bg-white/10 backdrop-blur px-6 py-4 rounded-2xl border border-orange-500/40 shrink-0">
+                        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${ns.team_id}.png" class="w-14 h-14 object-contain" onerror="this.style.display='none'">
+                        <div class="text-center">
+                            <div class="font-display text-4xl font-bold text-orange-400 scoreboard-num">${ns.run_points}-0</div>
+                            <div class="text-xs uppercase tracking-wider text-slate-300 font-bold">vs ${ns.opponent}</div>
+                        </div>
+                        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${ns.opp_id}.png" class="w-12 h-12 object-contain opacity-80" onerror="this.style.display='none'">
+                    </div>
+                </div>`;
+            }
+
+            const tierColors = [
+                'border-amber-200 bg-white',
+                'border-orange-200 bg-orange-50/50',
+                'border-slate-300 bg-slate-100/70',
+                'border-orange-500 bg-orange-50 ring-2 ring-orange-500/20'
+            ];
+            document.getElementById('rarity-pyramid').innerHTML = tab3.tiers.map((t, idx) => `
+                <div class="p-5 rounded-2xl border ${tierColors[idx]} shadow-sm">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">${t.name}</div>
+                    <div class="font-display text-4xl font-bold text-slate-900 mt-1 scoreboard-num">${t.count.toLocaleString()}</div>
+                    <div class="text-sm font-bold text-emerald-700 mt-1">${t.win_pct.toFixed(1)}% Win Rate</div>
+                    <div class="text-xs text-slate-500 mt-1">${t.subtitle}</div>
+                </div>
+            `).join('');
+
+            const qMax = Math.max(...tab3.quarters.counts);
+            Plotly.newPlot('whusky-quarter-chart', [{
+                x: tab3.quarters.labels, y: tab3.quarters.counts, type: 'bar',
+                text: tab3.quarters.counts, textposition: 'outside',
+                marker: { color: ['#ea580c', '#f97316', '#fb923c', '#fdba74'] }
+            }], {
+                yaxis: { title: 'Number of W-Huskies', range: [0, qMax * 1.2], gridcolor: '#e2e8f0' },
+                xaxis: { title: 'Starting Quarter' },
+                annotations: [{
+                    x: 'Q1', y: tab3.quarters.counts[0],
+                    text: '<b>Opening-tip blowouts dominate</b>',
+                    showarrow: true, arrowhead: 2, ax: 85, ay: -20,
+                    font: { size: 11, color: '#c2410c' }, arrowcolor: '#ea580c'
+                }],
+                margin: { t: 25, b: 45, l: 50, r: 20 },
+                font: { family: 'Inter, system-ui, sans-serif' }
+            }, { responsive: true, displayModeBar: false });
+
+            const yMax = Math.max(...tab3.yearly.counts);
+            Plotly.newPlot('whusky-year-chart', [{
+                x: tab3.yearly.labels, y: tab3.yearly.counts, type: 'bar',
+                text: tab3.yearly.counts, textposition: 'outside',
+                marker: { color: '#0f172a' }
+            }], {
+                yaxis: { title: 'W-Huskies Recorded', range: [0, yMax * 1.2], gridcolor: '#e2e8f0' },
+                xaxis: { title: 'Season' },
+                margin: { t: 25, b: 45, l: 50, r: 20 },
+                font: { family: 'Inter, system-ui, sans-serif' }
+            }, { responsive: true, displayModeBar: false });
+
+            document.getElementById('whusky-repeats-box').innerHTML = tab3.repeats.map((r, i) => `
+                <div class="flex items-center justify-between px-6 py-3.5 hover:bg-amber-50/40">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-xs font-bold text-slate-400 w-5">#${i + 1}</span>
+                        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${r.team_id}.png" class="w-6 h-6 object-contain" onerror="this.style.display='none'">
+                        <span class="font-bold text-slate-800 text-sm">${r.team}</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="px-2.5 py-1 rounded-full bg-orange-100 text-orange-900 font-extrabold text-xs">${r.count} W-Huskies</span>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Best: ${r.max_run}-0</div>
+                    </div>
+                </div>
+            `).join('');
+
+            renderHOFRows(tab3.hof);
+        }
+
+        function renderHOFRows(rows) {
+            document.getElementById('whusky-hof-body').innerHTML = rows.map(r => `
+                <tr class="border-b border-slate-100 ${r.is_namesake ? 'bg-orange-50' : 'hover:bg-amber-50/40'} transition-colors">
+                    <td class="py-3 px-4 font-semibold text-slate-600 scoreboard-num">${r.season}</td>
+                    <td class="py-3 px-4 font-bold text-slate-900">
+                        <div class="flex items-center space-x-2">
+                            <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${r.team_id}.png" class="w-5 h-5 object-contain" onerror="this.style.display='none'">
+                            <span>${r.team}</span>
+                            ${r.is_namesake ? '<span class="ml-1 px-2 py-0.5 text-[10px] font-extrabold uppercase bg-orange-600 text-white rounded-full">Namesake</span>' : ''}
+                        </div>
+                    </td>
+                    <td class="py-3 px-4 text-slate-600">
+                        <div class="flex items-center space-x-2">
+                            <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${r.opp_id}.png" class="w-5 h-5 object-contain" onerror="this.style.display='none'">
+                            <span>${r.opponent}</span>
+                        </div>
+                    </td>
+                    <td class="py-3 px-4 text-center">
+                        <span class="px-2.5 py-1 rounded-md bg-orange-100 text-orange-800 font-extrabold scoreboard-num">${r.run_points}-0</span>
+                    </td>
+                    <td class="py-3 px-4 text-center text-xs text-slate-500 scoreboard-num">Q${r.start_period} ${r.start_clock} → Q${r.end_period} ${r.end_clock}</td>
+                    <td class="py-3 px-4 text-center font-semibold scoreboard-num ${r.won ? 'text-emerald-700' : 'text-rose-600'}">${r.final_score}</td>
+                </tr>
+            `).join('');
+        }
+
+        function filterHOF(query) {
+            const q = query.trim().toLowerCase();
+            if (!q) { renderHOFRows(tab3.hof); return; }
+            const filtered = tab3.hof.filter(r =>
+                r.team.toLowerCase().includes(q) ||
+                r.opponent.toLowerCase().includes(q) ||
+                String(r.season).includes(q)
+            );
+            renderHOFRows(filtered);
+        }
+    </script>
+</body>
+</html>
