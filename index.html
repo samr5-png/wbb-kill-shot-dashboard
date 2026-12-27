@@ -45,7 +45,7 @@
                 </svg>
                 <div>
                     <div class="font-display font-bold text-xl uppercase leading-none">The Power of the Kill Shot</div>
-                    <div class="text-[11px] text-orange-300/90 uppercase tracking-widest mt-0.5 font-semibold">2027 Big Ten Data Viz • NCAA WBB (2020–2026)</div>
+                    <div class="text-[11px] text-orange-300/90 uppercase tracking-widest mt-0.5 font-semibold">2027 Big Ten Data Viz • NCAA WBB (2020-2026)</div>
                 </div>
             </div>
             <div class="flex flex-wrap justify-center gap-1.5">
@@ -72,42 +72,42 @@
     <!-- ================================================================== -->
     <div id="tab1-content" class="max-w-7xl mx-auto space-y-8">
 
-        <!-- Editorial Home Hero / Intro -->
+        <!-- Home Hero / Intro -->
         <div class="bg-white rounded-2xl shadow-sm border border-amber-200/80 p-6 md:p-8 relative overflow-hidden">
             <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-orange-500 via-amber-500 to-slate-900"></div>
             <div class="max-w-4xl">
                 <span class="inline-block px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold uppercase tracking-wider mb-3">
-                    Measuring "Spurtability" in Women's College Basketball
+                    Measuring Scoring Runs in Women's College Basketball
                 </span>
                 <h1 class="font-display text-3xl md:text-5xl font-bold uppercase text-slate-900 mb-3">
-                    What is a Kill Shot—and Why Does It Win Games?
+                    What is a Kill Shot, and Why Does It Matter?
                 </h1>
                 <p class="text-slate-600 text-base leading-relaxed mb-4">
-                    In basketball, few moments shift momentum faster than an unanswered scoring spree. Inspired by analyst
-                    <a href="https://blog.evanmiya.com/p/the-power-of-the-10-0-run" target="_blank" class="text-orange-600 font-semibold underline hover:text-orange-800">Evan Miyakawa's "Kill Shot" framework (EvanMiya.com)</a>,
-                    a <b>Kill Shot</b> is defined as any <b>10–0 (or larger) unanswered scoring run</b>. Teams that frequently generate Kill Shots can erase deficits in minutes, while teams that prevent them protect leads and avoid upsets.
+                    In basketball, a long unanswered scoring run can flip a game in just a few minutes. Based on
+                    <a href="https://blog.evanmiya.com/p/the-power-of-the-10-0-run" target="_blank" class="text-orange-600 font-semibold underline hover:text-orange-800">Evan Miyakawa's "Kill Shot" metric (EvanMiya.com)</a>,
+                    a <b>Kill Shot</b> is any <b>10-0 (or larger) unanswered run</b>. Basically, teams that consistently go on Kill Shots can pull away quickly or erase deficits, while teams that avoid giving them up tend to protect leads and avoid upsets.
                 </p>
                 <p class="text-slate-600 text-sm leading-relaxed mb-6">
-                    This dashboard adapts Miyakawa's Men's Basketball framework to <b>NCAA Women's Basketball (2020–2026)</b> across 76,000+ team-game performances. Scrub the timeline below, toggle <b>Highlight Big Ten</b>, or search/click any school to open its live scouting report.
+                    This project applies Miyakawa's men's basketball framework to <b>NCAA Women's Basketball from 2020 to 2026</b> using over 76,000 team-game records. You can use the timeline below to see how Division 1 teams sort into four profiles, toggle <b>Highlight Big Ten</b>, or search and click any team to pull up its season numbers.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-slate-100">
                 <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
                     <div class="font-display text-sm font-bold uppercase text-emerald-800">Strong (Bottom-Right)</div>
-                    <p class="text-xs text-slate-600 mt-1">Scores lots of 10–0 runs while rarely giving them up. Home of title contenders.</p>
+                    <p class="text-xs text-slate-600 mt-1">Scores a lot of 10-0 runs while rarely giving them up. Most title contenders land here.</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-orange-50 border border-orange-200">
                     <div class="font-display text-sm font-bold uppercase text-orange-800">Streaky (Top-Right)</div>
-                    <p class="text-xs text-slate-600 mt-1">High-volatility teams that trade big runs both ways. Dangerous underdogs.</p>
+                    <p class="text-xs text-slate-600 mt-1">Teams that trade big runs both ways. They can beat good teams, but their games get volatile.</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200">
                     <div class="font-display text-sm font-bold uppercase text-slate-700">Least Streaky (Bottom-Left)</div>
-                    <p class="text-xs text-slate-600 mt-1">Low-run, methodical games. Reliable with a lead, but hard to mount quick comebacks.</p>
+                    <p class="text-xs text-slate-600 mt-1">Very few 10-0 runs in either direction. These teams play steady games, though comebacks are harder.</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
                     <div class="font-display text-sm font-bold uppercase text-rose-800">Suspect (Top-Left)</div>
-                    <p class="text-xs text-slate-600 mt-1">Prone to giving up big runs without the firepower to answer back.</p>
+                    <p class="text-xs text-slate-600 mt-1">Gives up a lot of big runs without going on many of their own.</p>
                 </div>
             </div>
         </div>
@@ -152,11 +152,10 @@
 
             <div id="quadrant-plot" class="w-full h-[540px]"></div>
 
-            <!-- So What? Takeaway Box -->
             <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-                <span class="px-2 py-0.5 rounded bg-orange-500 text-white text-[11px] font-extrabold uppercase tracking-wider shrink-0 mt-0.5">Key Takeaway</span>
+                <span class="px-2 py-0.5 rounded bg-orange-500 text-white text-[11px] font-extrabold uppercase tracking-wider shrink-0 mt-0.5">Takeaway</span>
                 <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
-                    Elite programs separate themselves horizontally <b>and</b> vertically: national champions routinely score more than <b>1.10 Kill Shots per game</b> while conceding fewer than <b>0.25</b>. Click any dot on the chart above to inspect that school's full scouting card.
+                    The best teams separate themselves on both axes. National champions regularly average more than <b>1.10 Kill Shots per game</b> while giving up fewer than <b>0.25</b>. Click any dot above to see that team's full season summary.
                 </p>
             </div>
         </div>
@@ -167,7 +166,7 @@
                 <h2 class="font-display text-3xl font-bold uppercase text-slate-900">Quadrant Leaderboards</h2>
                 <div class="flex space-x-2 mt-4 sm:mt-0 bg-slate-200 p-1 rounded-lg">
                     <button id="btn-2026" onclick="renderTables('2026')" class="px-4 py-2 bg-orange-500 text-white rounded-md shadow-sm font-bold text-sm transition-all">2026 Season</button>
-                    <button id="btn-all_time" onclick="renderTables('all_time')" class="px-4 py-2 rounded-md font-bold text-slate-600 text-sm hover:text-slate-900 transition-all">All-Time (2020–2026)</button>
+                    <button id="btn-all_time" onclick="renderTables('all_time')" class="px-4 py-2 rounded-md font-bold text-slate-600 text-sm hover:text-slate-900 transition-all">All-Time (2020-2026)</button>
                 </div>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -178,7 +177,6 @@
             </div>
         </div>
 
-        <!-- Guided Story Arc Footer CTA -->
         <div class="flex justify-end pt-2">
             <button onclick="switchTab('tab2')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-orange-500 text-white font-bold text-sm shadow-md transition-all">
                 <span>Next: Do Kill Shots Predict Winning?</span>
@@ -198,10 +196,10 @@
                 Predicting Game & Season Outcomes
             </span>
             <h2 class="font-display text-3xl md:text-4xl font-bold uppercase text-slate-900 mb-3">
-                Quarters vs. Halves: How Game Format Shapes the Kill Shot
+                Quarters vs. Halves: How Format Affects the Kill Shot
             </h2>
             <p class="text-slate-600 text-sm md:text-base leading-relaxed max-w-4xl">
-                One of the biggest structural differences between NCAA Women's and Men's Basketball is the clock: the women's game is played in <b>four 10-minute quarters</b> (with built-in quarter breaks and team fouls resetting every 10 minutes), while the men's game is played in <b>two 20-minute halves</b>. Those extra quarter breaks act as natural momentum stoppers—giving opposing coaches free timeouts to draw up a play and halt a scoring drought. Yet as the data below reveals, when a WBB team <i>does</i> break through those stoppages to post a 10–0 Kill Shot, it is an <b>even stronger predictor of victory</b> than in the men's game—outperforming Evan Miyakawa's MBB benchmarks across every single run tier.
+                One of the main structural differences between NCAA Women's and Men's Basketball is the game clock. Women's games use <b>four 10-minute quarters</b> (with built-in quarter breaks and foul resets every 10 minutes), while men's games use <b>two 20-minute halves</b>. Those extra breaks give coaches natural stoppages to draw up a play and end a scoring drought. However, the data below shows that when a women's team still manages to string together a 10-0 Kill Shot, it predicts winning at an even higher rate than in the men's game across every run threshold.
             </p>
         </div>
 
@@ -209,17 +207,17 @@
             <div class="bg-slate-900 text-white p-6 rounded-2xl border-b-4 border-orange-500 shadow-sm">
                 <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">WBB vs. MBB Benchmark</div>
                 <div class="font-display text-4xl font-bold text-orange-400 scoreboard-num mb-1" id="kpi-wbb-10"></div>
-                <p class="text-sm text-slate-300">Win rate for WBB teams scoring at least one 10–0 Kill Shot (vs. 71.0% in MBB per EvanMiya).</p>
+                <p class="text-sm text-slate-300">Win rate for WBB teams scoring at least one 10-0 Kill Shot (compared to 71.0% in MBB per EvanMiya).</p>
             </div>
             <div class="bg-slate-900 text-white p-6 rounded-2xl border-b-4 border-orange-500 shadow-sm">
                 <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Defense vs. Offense</div>
                 <div class="font-display text-4xl font-bold text-amber-400 scoreboard-num mb-1" id="kpi-coef-ratio"></div>
-                <p class="text-sm text-slate-300">Conceding a Kill Shot hurts win probability more than scoring one helps it.</p>
+                <p class="text-sm text-slate-300">Giving up a Kill Shot hurts win probability more than scoring one helps it.</p>
             </div>
             <div class="bg-slate-900 text-white p-6 rounded-2xl border-b-4 border-orange-500 shadow-sm">
                 <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Season-Long Signal</div>
                 <div class="font-display text-4xl font-bold text-emerald-400 scoreboard-num mb-1" id="kpi-r2"></div>
-                <p class="text-sm text-slate-300">Share of season-long win percentage variance explained by Kill Shot Margin/Gm alone.</p>
+                <p class="text-sm text-slate-300">Share of season win percentage variance explained by Kill Shot Margin per game alone.</p>
             </div>
         </div>
 
@@ -227,12 +225,12 @@
             <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6 flex flex-col justify-between">
                 <div>
                     <h3 class="font-display text-2xl font-bold uppercase text-slate-800">WBB vs. MBB Win Rate Benchmarks</h3>
-                    <p class="text-sm text-slate-500 mb-4">2020–2026 NCAA WBB (<span id="total-games-span"></span> team-games) vs. Men's Basketball benchmarks.</p>
+                    <p class="text-sm text-slate-500 mb-4">2020-2026 NCAA WBB (<span id="total-games-span"></span> team-games) compared to Men's Basketball benchmarks.</p>
                     <div id="wbb-mbb-chart" class="w-full h-[350px]"></div>
                 </div>
                 <div class="mt-3 pt-3 border-t border-slate-100 space-y-2">
                     <div class="p-3 rounded-lg bg-orange-50/70 border border-orange-200/70 text-xs text-slate-700">
-                        <b class="text-orange-800">So What?</b> Across all five milestones, WBB win rates beat MBB by <b>4–8 percentage points</b>—suggesting that once a team overcomes quarter stoppages to string together 10+ straight points, the talent or momentum gap is decisive.
+                        <b class="text-orange-800">Takeaway:</b> Across all five milestones, WBB win rates beat MBB by <b>4 to 8 percentage points</b>. Once a team breaks through quarter stoppages for 10+ straight points, the gap is usually pretty hard to overcome.
                     </div>
                     <p class="text-xs text-slate-500">
                         <b>MBB Source:</b> Evan Miyakawa, <i><a href="https://blog.evanmiya.com/p/the-power-of-the-10-0-run" target="_blank" class="text-orange-600 underline hover:text-orange-800">"The Power of The 10-0 Run"</a></i> (EvanMiya.com Blog, March 15, 2023).
@@ -248,9 +246,9 @@
                 <div id="win-matrix-container" class="overflow-x-auto my-auto"></div>
                 <div class="mt-4 space-y-2">
                     <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
-                        <b class="text-slate-900">So What?</b> Winning the Kill Shot battle by even <b>1–0</b> lifts win probability to over <b>81%</b>; falling behind <b>0–2</b> drops survival odds below <b>3%</b>.
+                        <b class="text-slate-900">Takeaway:</b> Winning the Kill Shot battle <b>1-0</b> pushes win probability over <b>81%</b>. Falling behind <b>0-2</b> drops a team's chances below <b>3%</b>.
                     </div>
-                    <p class="text-xs text-slate-400">Sample size (n) shown below each win percentage. Diagonal equals 50.0% by symmetry; "—" indicates no games recorded.</p>
+                    <p class="text-xs text-slate-400">Sample size (n) is shown below each win percentage. The diagonal equals 50.0% by symmetry, and "—" means no games fell in that bucket.</p>
                 </div>
             </div>
         </div>
@@ -259,7 +257,7 @@
             <div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
                 <div>
                     <h3 class="font-display text-2xl font-bold uppercase text-slate-800">Interactive Game Win Probability Simulator</h3>
-                    <p class="text-sm text-slate-500">Logistic regression trained on 2020–2026 WBB games (ROC-AUC: <span id="sim-auc" class="font-bold text-slate-700"></span> | Accuracy: <span id="sim-acc" class="font-bold text-slate-700"></span>%).</p>
+                    <p class="text-sm text-slate-500">Logistic regression trained on 2020-2026 WBB games (ROC-AUC: <span id="sim-auc" class="font-bold text-slate-700"></span> | Accuracy: <span id="sim-acc" class="font-bold text-slate-700"></span>%).</p>
                 </div>
                 <span id="sim-badge" class="mt-3 md:mt-0 inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider"></span>
             </div>
@@ -268,14 +266,14 @@
                 <div class="lg:col-span-2 space-y-5">
                     <div>
                         <div class="flex justify-between text-sm font-bold mb-1">
-                            <span>Kill Shots Scored (10–0 Runs For)</span>
+                            <span>Kill Shots Scored (10-0 Runs For)</span>
                             <span id="val-ks-for" class="text-orange-600 text-lg scoreboard-num">1</span>
                         </div>
                         <input type="range" id="sim-ks-for" min="0" max="5" step="1" value="1" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-orange-500" oninput="updateSimulator()">
                     </div>
                     <div>
                         <div class="flex justify-between text-sm font-bold mb-1">
-                            <span>Kill Shots Conceded (10–0 Runs Against)</span>
+                            <span>Kill Shots Conceded (10-0 Runs Against)</span>
                             <span id="val-ks-ag" class="text-rose-600 text-lg scoreboard-num">0</span>
                         </div>
                         <input type="range" id="sim-ks-ag" min="0" max="5" step="1" value="0" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-600" oninput="updateSimulator()">
@@ -285,12 +283,13 @@
                             <span>Longest Unanswered Scoring Run (Points)</span>
                             <span id="val-max-run" class="text-slate-700 text-lg scoreboard-num">12</span>
                         </div>
-                        <input type="range" id="sim-max-run" min="0" max="30" step="1" value="12" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-800" oninput="updateSimulator()">
+                        <input type="range" id="sim-max-run" min="10" max="35" step="1" value="12" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-800" oninput="updateSimulator()">
+                        <p id="max-run-hint" class="text-[11px] text-slate-400 mt-1">Locked to 10+ pts because at least 1 Kill Shot was scored.</p>
                     </div>
                 </div>
 
                 <div class="bg-slate-950 text-white rounded-2xl p-6 text-center flex flex-col items-center justify-center border-2 border-orange-500/80 shadow-inner">
-                    <div class="text-[11px] font-bold uppercase tracking-widest text-orange-400 mb-2">Arena Win Probability</div>
+                    <div class="text-[11px] font-bold uppercase tracking-widest text-orange-400 mb-2">Predicted Win Probability</div>
                     <div id="sim-prob" class="font-display text-6xl font-bold text-amber-400 scoreboard-num mb-3">--%</div>
                     <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden">
                         <div id="sim-bar" class="h-full bg-gradient-to-r from-orange-500 to-amber-400 transition-all duration-300" style="width: 50%"></div>
@@ -302,24 +301,23 @@
         <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6">
             <div class="mb-4">
                 <h3 class="font-display text-2xl font-bold uppercase text-slate-800">Season-Level Predictor: Kill Shot Margin vs. Win %</h3>
-                <p class="text-sm text-slate-500">All D1 team-seasons (2020–2026, min. 15 games). Formula: <span id="lin-eq" class="font-mono text-slate-700 font-semibold"></span></p>
+                <p class="text-sm text-slate-500">All D1 team-seasons (2020-2026, min. 15 games). Formula: <span id="lin-eq" class="font-mono text-slate-700 font-semibold"></span></p>
             </div>
             <div id="season-reg-chart" class="w-full h-[400px] mb-6"></div>
 
             <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-5 mb-5">
-                <div class="text-xs font-extrabold uppercase tracking-wider text-orange-800 mb-1">What This Trend Means in Practice</div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-orange-800 mb-1">What This Means Over a Full Season</div>
                 <p id="season-plain-english" class="text-sm text-slate-700 leading-relaxed"></p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="quad-win-cards"></div>
         </div>
 
-        <!-- Guided Story Arc Footer CTA -->
         <div class="flex justify-between pt-2">
             <button onclick="switchTab('tab1')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm transition-all">
                 <span>←</span><span>Back: The Kill Shot</span>
             </button>
             <button onclick="switchTab('tab3')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-orange-500 text-white font-bold text-sm shadow-md transition-all">
-                <span>Next: Explore The W-Husky (31–0+)</span><span>→</span>
+                <span>Next: Explore The W-Husky (31-0+)</span><span>→</span>
             </button>
         </div>
     </div>
@@ -328,13 +326,36 @@
     <!-- TAB 3: THE W-HUSKY (31-0+ RUNS)                                    -->
     <!-- ================================================================== -->
     <div id="tab3-content" class="max-w-7xl mx-auto hidden space-y-8">
-        <div id="whusky-hero" class="bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-md border-b-4 border-orange-500"></div>
+        <!-- Namesake Hero Banner (Locked to UConn vs. Syracuse) -->
+        <div id="whusky-hero" class="bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-md border-b-4 border-orange-500">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-extrabold uppercase tracking-widest mb-3">
+                        Defining The W-Husky • 31-0 Unanswered Run
+                    </span>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold uppercase mb-2">
+                        Modeled on EvanMiya's 30-0 "Husky" (Raised by One for WBB)
+                    </h2>
+                    <p class="text-slate-300 max-w-2xl text-sm md:text-base leading-relaxed">
+                        Evan Miyakawa coined the "Husky" for a 30-0 run after UConn Men's 30-0 stretch against Illinois. For women's basketball, the <b>W-Husky (31-0+)</b> is named after <b>UConn's 31-0 run against Syracuse</b> (March 23, 2026, Final: 98-45), which ran from <b>Q1 2:59</b> to <b>Q2 3:10</b>.
+                    </p>
+                </div>
+                <div class="flex items-center space-x-5 bg-white/10 backdrop-blur px-6 py-4 rounded-2xl border border-orange-500/40 shrink-0">
+                    <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/41.png" class="w-14 h-14 object-contain" onerror="this.style.display='none'">
+                    <div class="text-center">
+                        <div class="font-display text-4xl font-bold text-orange-400 scoreboard-num">31-0</div>
+                        <div class="text-xs uppercase tracking-wider text-slate-300 font-bold">vs Syracuse</div>
+                    </div>
+                    <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/183.png" class="w-12 h-12 object-contain opacity-80" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
 
         <!-- Featured ESPN Highlight Video -->
         <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm overflow-hidden">
             <div class="p-5 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                    <h3 class="font-display text-xl font-bold uppercase text-slate-800">Watch the Namesake W-Husky: UConn's 31–0 Run vs. Syracuse</h3>
+                    <h3 class="font-display text-xl font-bold uppercase text-slate-800">Watch the Namesake W-Husky: UConn's 31-0 Run vs. Syracuse</h3>
                     <p class="text-xs text-slate-500">Official ESPN game highlight clip</p>
                 </div>
                 <a href="https://www.espn.com/video/clip/_/id/48291299" target="_blank" rel="noopener noreferrer"
@@ -357,22 +378,22 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6 flex flex-col justify-between">
                 <div>
-                    <h3 class="font-display text-2xl font-bold uppercase text-slate-800">When Do W-Huskies Strike?</h3>
-                    <p class="text-sm text-slate-500 mb-4">Distribution of 31–0+ runs by starting quarter (2020–2026).</p>
+                    <h3 class="font-display text-2xl font-bold uppercase text-slate-800">When Do W-Huskies Happen?</h3>
+                    <p class="text-sm text-slate-500 mb-4">Distribution of 31-0+ runs by starting quarter (2020-2026).</p>
                     <div id="whusky-quarter-chart" class="w-full h-[320px]"></div>
                 </div>
                 <div class="mt-3 p-3 rounded-lg bg-orange-50/70 border border-orange-200/70 text-xs text-slate-700">
-                    <b class="text-orange-800">So What?</b> The vast majority of 31–0+ runs ignite in the <b>1st Quarter</b>—reflecting early-game mismatches before benches empty and pace slows down.
+                    <b class="text-orange-800">Takeaway:</b> Most 31-0+ runs start in the <b>1st Quarter</b>. They usually show up in early mismatches before starters sit and the pace slows down.
                 </div>
             </div>
             <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6 flex flex-col justify-between">
                 <div>
                     <h3 class="font-display text-2xl font-bold uppercase text-slate-800">W-Huskies by Season</h3>
-                    <p class="text-sm text-slate-500 mb-4">Total 31–0+ unanswered runs recorded across NCAA WBB each year.</p>
+                    <p class="text-sm text-slate-500 mb-4">Total 31-0+ unanswered runs recorded across NCAA WBB each year.</p>
                     <div id="whusky-year-chart" class="w-full h-[320px]"></div>
                 </div>
                 <div class="mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
-                    <b class="text-slate-900">So What?</b> W-Huskies have risen sharply since 2024 as offensive tempo, 3-point volume, and top-end talent concentration have accelerated across Division 1.
+                    <b class="text-slate-900">Takeaway:</b> W-Huskies have become more common since 2024 as offensive pace and three-point volume have climbed across Division 1.
                 </div>
             </div>
         </div>
@@ -381,7 +402,7 @@
             <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm overflow-hidden">
                 <div class="p-6 border-b border-slate-200 bg-slate-50">
                     <h3 class="font-display text-2xl font-bold uppercase text-slate-800">Repeat Offenders</h3>
-                    <p class="text-sm text-slate-500 mt-1">Programs with the most 31–0+ runs (2020–2026).</p>
+                    <p class="text-sm text-slate-500 mt-1">Programs with the most 31-0+ runs (2020-2026).</p>
                 </div>
                 <div id="whusky-repeats-box" class="divide-y divide-slate-100"></div>
             </div>
@@ -390,7 +411,7 @@
                 <div class="p-6 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <h3 class="font-display text-2xl font-bold uppercase text-slate-800">The W-Husky Hall of Fame</h3>
-                        <p class="text-sm text-slate-500 mt-1">Every 31–0+ unanswered run in modern WBB play-by-play history.</p>
+                        <p class="text-sm text-slate-500 mt-1">Every 31-0+ unanswered run in the 2020-2026 dataset.</p>
                     </div>
                     <input type="text" id="hof-search" placeholder="Filter team or year..." oninput="filterHOF(this.value)"
                            class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 w-full sm:w-52">
@@ -413,7 +434,6 @@
             </div>
         </div>
 
-        <!-- Guided Story Arc Footer CTA -->
         <div class="flex justify-between pt-2">
             <button onclick="switchTab('tab2')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm transition-all">
                 <span>←</span><span>Back: Predicted Success</span>
@@ -432,7 +452,7 @@
             <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-orange-500 via-amber-500 to-slate-900"></div>
             <h2 class="font-display text-3xl font-bold uppercase text-slate-900 mb-2">Data & Methodology</h2>
             <p class="text-slate-600 text-sm leading-relaxed">
-                This project was built for the <b>2027 Big Ten Academic Alliance Data Viz Championship</b>. Below is a full breakdown of our data sources, cleaning pipeline, run-extraction algorithm, and statistical models.
+                This dashboard was built for the <b>2027 Big Ten Academic Alliance Data Viz Championship</b>. Below is a breakdown of the data sources, cleaning steps, run-extraction logic, and statistical models behind the charts.
             </p>
         </div>
 
@@ -440,22 +460,22 @@
             <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6">
                 <h3 class="font-display text-xl font-bold uppercase text-slate-800 mb-3">1. Data Sources & Citations</h3>
                 <ul class="space-y-3 text-sm text-slate-600 list-disc pl-5">
-                    <li><b>NCAA WBB Play-by-Play & Team Box Scores:</b> Sourced from the official competition dataset via the <b>SportsDataverse / wehoop</b> pipeline (derived from ESPN JSON feeds).</li>
-                    <li><b>Kill Shot Framework & MBB Benchmarks:</b> Inspired by Evan Miyakawa's <a href="https://blog.evanmiya.com/p/the-power-of-the-10-0-run" target="_blank" class="text-orange-600 underline">"The Power of The 10-0 Run"</a> (EvanMiya.com, March 15, 2023).</li>
+                    <li><b>NCAA WBB Play-by-Play & Team Box Scores:</b> Provided via the competition dataset from the <b>SportsDataverse / wehoop</b> pipeline (sourced from ESPN JSON feeds).</li>
+                    <li><b>Kill Shot Framework & MBB Benchmarks:</b> Based on Evan Miyakawa's <a href="https://blog.evanmiya.com/p/the-power-of-the-10-0-run" target="_blank" class="text-orange-600 underline">"The Power of The 10-0 Run"</a> (EvanMiya.com, March 15, 2023).</li>
                     <li><b>2026 Final AP Top 10:</b> Sourced from <a href="https://www.sports-reference.com/cbb/seasons/women/2026-polls.html" target="_blank" class="text-orange-600 underline">College Basketball at Sports Reference</a>.</li>
-                    <li><b>Team Logos:</b> Dynamically loaded via ESPN's public NCAA team logo CDN using SportsDataverse team IDs.</li>
+                    <li><b>Team Logos:</b> Loaded from ESPN's public NCAA team logo CDN using SportsDataverse team IDs.</li>
                 </ul>
             </div>
 
             <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6">
-                <h3 class="font-display text-xl font-bold uppercase text-slate-800 mb-3">2. Why 2020–2026?</h3>
+                <h3 class="font-display text-xl font-bold uppercase text-slate-800 mb-3">2. Why 2020-2026?</h3>
                 <p class="text-sm text-slate-600 leading-relaxed mb-3">
-                    While the raw dataset extends back to 2006, an audit of play-by-play completeness revealed a sharp coverage threshold starting in the <b>2019–2020 season</b>:
+                    The raw dataset goes back to 2006, but play-by-play coverage is pretty incomplete before the <b>2019-2020 season</b>:
                 </p>
                 <ul class="space-y-1.5 text-sm text-slate-600 list-disc pl-5">
-                    <li><b>2017–2019:</b> Only ~1,540–1,578 games/season had granular play-by-play events logged (~515k events/yr).</li>
-                    <li><b>2020–2026:</b> Coverage expanded to <b>4,947–6,011 games/season</b> (1.65M–2.82M events/yr).</li>
-                    <li>Filtering to <b>2020–2026</b> and requiring a minimum of <b>15 games played</b> ensures unbiased season medians and accurate quadrant classifications.</li>
+                    <li><b>2017-2019:</b> Only about 1,540 to 1,578 games per season have play-by-play logs (~515k events/yr).</li>
+                    <li><b>2020-2026:</b> Coverage jumps to <b>4,947 to 6,011 games per season</b> (1.65M to 2.82M events/yr).</li>
+                    <li>Filtering to <b>2020-2026</b> and requiring at least <b>15 games played</b> keeps the season medians and quadrant splits accurate.</li>
                 </ul>
             </div>
         </div>
@@ -463,12 +483,12 @@
         <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6">
             <h3 class="font-display text-xl font-bold uppercase text-slate-800 mb-3">3. Scoreboard-Delta Run Extraction</h3>
             <p class="text-sm text-slate-600 leading-relaxed mb-3">
-                Raw play-by-play logs occasionally contain missed shots with non-zero <code>score_value</code> fields, string-sorted sequence numbers, or misattributed <code>team_id</code> values. To guarantee 100% accurate scoring runs, our pipeline uses a <b>scoreboard-delta method</b>:
+                Raw play-by-play logs sometimes include missed shots with non-zero <code>score_value</code> fields, string-sorted sequence numbers, or misattributed <code>team_id</code> values. To avoid counting those errors as runs, this pipeline tracks actual scoreboard changes:
             </p>
             <ol class="space-y-2 text-sm text-slate-600 list-decimal pl-5">
-                <li>Sort every game's events chronologically by <code>period_number</code>, cumulative <code>home_score + away_score</code>, and numeric play sequence.</li>
-                <li>Compute exact row-to-row increments in <code>home_score</code> and <code>away_score</code>, keeping only valid basketball scoring increments (1–4 points where exactly one team's score increases).</li>
-                <li>Group consecutive scoring plays by the same team into unanswered runs and classify milestones: <b>Kill Shot (10–0+)</b>, <b>Avalanche (20–0+)</b>, <b>Husky (30–0+)</b>, and <b>W-Husky (31–0+)</b>.</li>
+                <li>Sort each game's events chronologically by <code>period_number</code>, cumulative <code>home_score + away_score</code>, and numeric play sequence.</li>
+                <li>Calculate row-to-row changes in <code>home_score</code> and <code>away_score</code>, keeping only valid scoring plays (1 to 4 points where exactly one team's score goes up).</li>
+                <li>Group consecutive scoring plays by the same team into unanswered runs and flag milestones: <b>Kill Shot (10-0+)</b>, <b>Avalanche (20-0+)</b>, <b>Husky (30-0+)</b>, and <b>W-Husky (31-0+)</b>.</li>
             </ol>
         </div>
 
@@ -476,7 +496,7 @@
             <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6">
                 <h3 class="font-display text-xl font-bold uppercase text-slate-800 mb-3">4. Quadrant Definitions</h3>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                    Each team-season is classified relative to its <b>specific season's D1 median</b> for Kill Shots Scored per game and Kill Shots Conceded per game (dashed lines on the scatterplot):
+                    Every team-season is placed relative to that <b>specific season's D1 median</b> for Kill Shots Scored per game and Kill Shots Conceded per game (the dashed lines on the scatterplot):
                 </p>
                 <ul class="space-y-1.5 text-sm text-slate-600 list-disc pl-5 mt-2">
                     <li><b>Strong:</b> Above-median For, Below-median Conceded.</li>
@@ -489,13 +509,12 @@
             <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-6">
                 <h3 class="font-display text-xl font-bold uppercase text-slate-800 mb-3">5. Predictive Models</h3>
                 <ul class="space-y-2.5 text-sm text-slate-600 list-disc pl-5">
-                    <li><b>In-Game Win Probability (Logistic Regression):</b> Fit via <code>scikit-learn</code> on all 2020–2026 team-games using three features: <code>kill_shots_for</code>, <code>kill_shots_against</code>, and <code>max_run_for</code>.</li>
-                    <li><b>Season-Long Predictor (Linear Regression):</b> Ordinary least squares regression predicting overall season Win % from season-long Kill Shot Margin per game (<code>Kill Shots For/Gm − Kill Shots Conceded/Gm</code>).</li>
+                    <li><b>In-Game Win Probability (Logistic Regression):</b> Fit with <code>scikit-learn</code> on all 2020-2026 team-games using three inputs: <code>kill_shots_for</code>, <code>kill_shots_against</code>, and <code>max_run_for</code>.</li>
+                    <li><b>Season-Long Predictor (Linear Regression):</b> Ordinary least squares regression predicting season Win % from Kill Shot Margin per game (<code>Kill Shots For/Gm - Kill Shots Conceded/Gm</code>).</li>
                 </ul>
             </div>
         </div>
 
-        <!-- Guided Story Arc Footer CTA -->
         <div class="flex justify-start pt-2">
             <button onclick="switchTab('tab1')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-orange-500 text-white font-bold text-sm shadow-md transition-all">
                 <span>←</span><span>Return to The Kill Shot</span>
@@ -629,7 +648,7 @@
             card.innerHTML = `
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div class="flex items-center space-x-4">
-                        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${teamObj.team_id}.png" class="w-12 h-12 object-contain bg-white/10 p-1.5 rounded-xl" onerror="this.style.display='none'">
+                        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${teamObj.team_id}.png" class="w-12 h-12 object-contain bg-white/10 p-1.5 rounded-xl shrink-0" onerror="this.style.display='none'">
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="font-display text-2xl font-bold uppercase tracking-wide">${year} ${teamObj.short_name}</span>
@@ -736,7 +755,7 @@
                     y: highlights.map(d => d.kill_shots_against_per_game),
                     ids: highlights.map(d => d.team_id),
                     text: highlights.map(d => "<b>" + d.short_name + "</b>"),
-                    hovertext: highlights.map(d => d.label + " — " + d.hl_role),
+                    hovertext: highlights.map(d => d.label + " (" + d.hl_role + ")"),
                     customdata: highlights.map(d => d.win_pct),
                     mode: 'markers+text', type: 'scatter', name: 'Quadrant Leaders',
                     textposition: highlights.map(d => rolePos[d.hl_role] || 'top right'),
@@ -757,7 +776,7 @@
                     x: searchedTeams.map(d => d.kill_shots_for_per_game),
                     y: searchedTeams.map(d => d.kill_shots_against_per_game),
                     ids: searchedTeams.map(d => d.team_id),
-                    text: searchedTeams.map(d => "<b>★ " + d.short_name + "</b>"),
+                    text: searchedTeams.map(d => "<b>" + d.short_name + "</b>"),
                     hovertext: searchedTeams.map(d => d.label + " (" + d.quadrant + ")"),
                     customdata: searchedTeams.map(d => d.win_pct),
                     mode: 'markers+text', type: 'scatter', name: 'Searched Team',
@@ -828,9 +847,11 @@
 
                 return `
                 <tr class="border-b border-slate-100 hover:bg-amber-50/40 transition-colors">
-                    <td class="py-3 px-4 font-semibold text-slate-800 flex items-center space-x-3">
-                        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${row.team_id}.png" class="w-6 h-6 object-contain" onerror="this.style.display='none'">
-                        <span>${row.label}</span>
+                    <td class="py-3 pl-4 pr-6 font-semibold text-slate-800 min-w-[185px]">
+                        <div class="flex items-center space-x-3">
+                            <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${row.team_id}.png" class="w-6 h-6 object-contain shrink-0" onerror="this.style.display='none'">
+                            <span class="whitespace-nowrap">${row.label}</span>
+                        </div>
                     </td>
                     <td class="py-3 px-4 text-center font-medium table-heat-orange scoreboard-num" style="--tw-bg-opacity: ${forOp}">${row.kill_shots_for_per_game.toFixed(2)}</td>
                     <td class="py-3 px-4 text-center font-medium table-heat-orange scoreboard-num" style="--tw-bg-opacity: ${agOp}">${row.kill_shots_against_per_game.toFixed(2)}</td>
@@ -850,7 +871,7 @@
                     <table class="w-full text-left text-sm whitespace-nowrap">
                         <thead class="bg-slate-100 text-slate-600 font-semibold text-xs uppercase tracking-wider">
                             <tr>
-                                <th class="py-3 px-4">Team</th>
+                                <th class="py-3 pl-4 pr-6 min-w-[185px]">Team</th>
                                 <th class="py-3 px-4 text-center">Kill Shots/Gm</th>
                                 <th class="py-3 px-4 text-center">Conceded/Gm</th>
                                 <th class="py-3 px-4 text-center">Margin</th>
@@ -869,10 +890,10 @@
             document.getElementById('btn-all_time').className = mode === 'all_time' ? 'px-4 py-2 bg-orange-500 text-white rounded-md shadow-sm font-bold text-sm transition-all' : 'px-4 py-2 rounded-md font-bold text-slate-600 text-sm hover:text-slate-900 transition-all';
             const d = tablesData[mode];
             const isAllTime = mode === 'all_time';
-            document.getElementById('box-strong').innerHTML = createHTMLTable("The Kill Shot: Strong Teams", isAllTime ? "National Champions (2020–2026) showcasing elite differential." : "Final 2026 AP Top 10 showcasing elite differential.", d.strong);
-            document.getElementById('box-streaky').innerHTML = createHTMLTable("The Kill Shot: Streaky Teams", "These teams have lots of runs for and against.", d.streaky);
-            document.getElementById('box-least').innerHTML = createHTMLTable("The Kill Shot: Least Streaky Teams", "Very few runs in games with these teams.", d.least_streaky);
-            document.getElementById('box-suspect').innerHTML = createHTMLTable("The Kill Shot: Suspect Teams", "These teams give up lots of runs and don't go on many.", d.suspect);
+            document.getElementById('box-strong').innerHTML = createHTMLTable("The Kill Shot: Strong Teams", isAllTime ? "National Champions (2020-2026) with strong Kill Shot margins." : "Final 2026 AP Top 10 teams and their Kill Shot margins.", d.strong);
+            document.getElementById('box-streaky').innerHTML = createHTMLTable("The Kill Shot: Streaky Teams", "Teams with a lot of 10-0 runs for and against.", d.streaky);
+            document.getElementById('box-least').innerHTML = createHTMLTable("The Kill Shot: Least Streaky Teams", "Very few 10-0 runs in games with these teams.", d.least_streaky);
+            document.getElementById('box-suspect').innerHTML = createHTMLTable("The Kill Shot: Suspect Teams", "Teams that give up a lot of runs and do not go on many.", d.suspect);
         }
         renderTables('2026');
 
@@ -890,7 +911,7 @@
             document.getElementById('lin-eq').innerText = `Win % = ${tab2.seasonModel.slope.toFixed(3)} × (KS Margin/Gm) + ${tab2.seasonModel.intercept.toFixed(3)}`;
 
             const traceWBB = {
-                x: tab2.benchmarks.labels, y: tab2.benchmarks.wbb, name: 'NCAA WBB (2020–2026)',
+                x: tab2.benchmarks.labels, y: tab2.benchmarks.wbb, name: 'NCAA WBB (2020-2026)',
                 type: 'bar', text: tab2.benchmarks.wbb.map(v => v.toFixed(1) + '%'),
                 textposition: 'outside', marker: { color: '#f97316' }
             };
@@ -901,15 +922,9 @@
             };
             Plotly.newPlot('wbb-mbb-chart', [traceWBB, traceMBB], {
                 barmode: 'group',
-                yaxis: { title: 'Win Probability (%)', range: [0, 114], gridcolor: '#e2e8f0' },
+                yaxis: { title: 'Win Probability (%)', range: [0, 110], gridcolor: '#e2e8f0' },
                 xaxis: { tickangle: -15 },
                 legend: { orientation: 'h', y: 1.13, x: 0.5, xanchor: 'center' },
-                annotations: [{
-                    x: '20-0 Avalanche', y: tab2.benchmarks.wbb[4] + 2,
-                    text: '<b>WBB beats MBB in every tier</b>',
-                    showarrow: true, arrowhead: 2, ax: -70, ay: -25,
-                    font: { size: 11, color: '#c2410c' }, arrowcolor: '#ea580c'
-                }],
                 margin: { t: 40, b: 60, l: 50, r: 20 },
                 font: { family: 'Inter, system-ui, sans-serif' }
             }, { responsive: true, displayModeBar: false });
@@ -972,7 +987,7 @@
             const extraWinPct = (tab2.seasonModel.slope * 0.5 * 100).toFixed(1);
             const extraWins30 = (tab2.seasonModel.slope * 0.5 * 30).toFixed(1);
             document.getElementById('season-plain-english').innerHTML =
-                `Every <b>+0.50 improvement</b> in Kill Shot Margin per game (e.g., going from 0.0 to +0.50) corresponds to a <b>+${extraWinPct}% jump in season win percentage</b>—roughly <b>+${extraWins30} extra wins</b> over a standard 30-game season. Here is how each quadrant from The Kill Shot tab translates into actual season records:`;
+                `Every <b>+0.50 increase</b> in Kill Shot Margin per game (for example, moving from 0.0 to +0.50) lines up with a <b>+${extraWinPct}% jump in season win percentage</b>, which works out to about <b>+${extraWins30} extra wins</b> in a 30-game season. Below is how each quadrant from the first tab translates into actual season records.`;
 
             const quadMeta = [
                 { key: 'Strong', desc: 'High runs for, low conceded', color: 'text-emerald-800 bg-emerald-50 border-emerald-200' },
@@ -996,7 +1011,23 @@
         function updateSimulator() {
             const ksFor = parseInt(document.getElementById('sim-ks-for').value);
             const ksAg  = parseInt(document.getElementById('sim-ks-ag').value);
-            const maxR  = parseInt(document.getElementById('sim-max-run').value);
+            const maxRunInput = document.getElementById('sim-max-run');
+            const hint = document.getElementById('max-run-hint');
+
+            // Enforce logical consistency between Kill Shots Scored and Longest Run
+            if (ksFor === 0) {
+                maxRunInput.min = 0;
+                maxRunInput.max = 9;
+                if (parseInt(maxRunInput.value) > 9) maxRunInput.value = 8;
+                hint.innerText = 'Capped at 0-9 pts because 0 Kill Shots (10-0 runs) were scored.';
+            } else {
+                maxRunInput.min = 10;
+                maxRunInput.max = 35;
+                if (parseInt(maxRunInput.value) < 10) maxRunInput.value = 10;
+                hint.innerText = 'Locked to 10+ pts because at least 1 Kill Shot was scored.';
+            }
+
+            const maxR = parseInt(maxRunInput.value);
 
             document.getElementById('val-ks-for').innerText = ksFor;
             document.getElementById('val-ks-ag').innerText = ksAg;
@@ -1026,34 +1057,6 @@
         // TAB 3 LOGIC (THE W-HUSKY)
         // ======================================================================
         function renderTab3() {
-            const ns = tab3.namesake;
-            if (ns) {
-                document.getElementById('whusky-hero').innerHTML = `
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                    <div>
-                        <span class="inline-block px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-extrabold uppercase tracking-widest mb-3">
-                            Defining The W-Husky • 31–0 Unanswered Run
-                        </span>
-                        <h2 class="font-display text-3xl md:text-4xl font-bold uppercase mb-2">
-                            Modeled on EvanMiya's 30–0 "Husky"—Raised by One for Women's Hoops
-                        </h2>
-                        <p class="text-slate-300 max-w-2xl text-sm md:text-base">
-                            Just as UConn Men's 30–0 run against Illinois inspired the "Husky," the <b>W-Husky (31–0+)</b> honors
-                            <b>${ns.team}'s ${ns.run_points}–0 avalanche against ${ns.opponent}</b> (${ns.date}, Final: ${ns.final_score}),
-                            spanning from <b>Q${ns.start_period} ${ns.start_clock}</b> to <b>Q${ns.end_period} ${ns.end_clock}</b>.
-                        </p>
-                    </div>
-                    <div class="flex items-center space-x-5 bg-white/10 backdrop-blur px-6 py-4 rounded-2xl border border-orange-500/40 shrink-0">
-                        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${ns.team_id}.png" class="w-14 h-14 object-contain" onerror="this.style.display='none'">
-                        <div class="text-center">
-                            <div class="font-display text-4xl font-bold text-orange-400 scoreboard-num">${ns.run_points}-0</div>
-                            <div class="text-xs uppercase tracking-wider text-slate-300 font-bold">vs ${ns.opponent}</div>
-                        </div>
-                        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${ns.opp_id}.png" class="w-12 h-12 object-contain opacity-80" onerror="this.style.display='none'">
-                    </div>
-                </div>`;
-            }
-
             const tierColors = [
                 'border-amber-200 bg-white',
                 'border-orange-200 bg-orange-50/50',
@@ -1077,12 +1080,6 @@
             }], {
                 yaxis: { title: 'Number of W-Huskies', range: [0, qMax * 1.2], gridcolor: '#e2e8f0' },
                 xaxis: { title: 'Starting Quarter' },
-                annotations: [{
-                    x: 'Q1', y: tab3.quarters.counts[0],
-                    text: '<b>Opening-tip blowouts dominate</b>',
-                    showarrow: true, arrowhead: 2, ax: 85, ay: -20,
-                    font: { size: 11, color: '#c2410c' }, arrowcolor: '#ea580c'
-                }],
                 margin: { t: 25, b: 45, l: 50, r: 20 },
                 font: { family: 'Inter, system-ui, sans-serif' }
             }, { responsive: true, displayModeBar: false });
@@ -1103,7 +1100,7 @@
                 <div class="flex items-center justify-between px-6 py-3.5 hover:bg-amber-50/40">
                     <div class="flex items-center space-x-3">
                         <span class="text-xs font-bold text-slate-400 w-5">#${i + 1}</span>
-                        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${r.team_id}.png" class="w-6 h-6 object-contain" onerror="this.style.display='none'">
+                        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${r.team_id}.png" class="w-6 h-6 object-contain shrink-0" onerror="this.style.display='none'">
                         <span class="font-bold text-slate-800 text-sm">${r.team}</span>
                     </div>
                     <div class="text-right">
@@ -1122,14 +1119,14 @@
                     <td class="py-3 px-4 font-semibold text-slate-600 scoreboard-num">${r.season}</td>
                     <td class="py-3 px-4 font-bold text-slate-900">
                         <div class="flex items-center space-x-2">
-                            <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${r.team_id}.png" class="w-5 h-5 object-contain" onerror="this.style.display='none'">
+                            <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${r.team_id}.png" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">
                             <span>${r.team}</span>
                             ${r.is_namesake ? '<span class="ml-1 px-2 py-0.5 text-[10px] font-extrabold uppercase bg-orange-600 text-white rounded-full">Namesake</span>' : ''}
                         </div>
                     </td>
                     <td class="py-3 px-4 text-slate-600">
                         <div class="flex items-center space-x-2">
-                            <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${r.opp_id}.png" class="w-5 h-5 object-contain" onerror="this.style.display='none'">
+                            <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${r.opp_id}.png" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">
                             <span>${r.opponent}</span>
                         </div>
                     </td>
