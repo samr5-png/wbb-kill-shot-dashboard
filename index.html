@@ -260,8 +260,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div class="bg-white rounded-2xl border border-amber-200/80 shadow-sm p-5 md:p-6 flex flex-col justify-between">
                 <div>
-                    <h3 class="font-display text-2xl font-bold uppercase text-slate-800">The WBB vs. MBB Win Rate Gap</h3>
-                    <p class="text-sm text-slate-500 mb-4">Connected gap chart: 2020-2026 NCAA WBB (<span id="total-games-span"></span> team-games) vs. MBB benchmarks.</p>
+                    <h3 class="font-display text-2xl font-bold uppercase text-slate-800">WBB vs. MBB Win Rate Benchmarks</h3>
+                    <p class="text-sm text-slate-500 mb-4">2020-2026 NCAA WBB (<span id="total-games-span"></span> team-games) compared to Men's Basketball benchmarks.</p>
                     <div id="wbb-mbb-chart" class="w-full h-[350px]"></div>
                 </div>
                 <div class="mt-3 pt-3 border-t border-slate-100 space-y-2">
@@ -1083,7 +1083,7 @@
         renderTables('2026');
 
         // ======================================================================
-        // TAB 2 LOGIC (DUMBBELL GAP CHART + BOUNDED SIGMOID CURVE)
+        // TAB 2 LOGIC (GROUPED BAR BENCHMARKS + BOUNDED SIGMOID CURVE)
         // ======================================================================
         function renderTab2() {
             const sm = tab2.seasonModel;
@@ -1104,66 +1104,22 @@
             const b1Sign = b1 >= 0 ? '+' : '-';
             document.getElementById('sig-eq').innerText = `Win % = 1 / (1 + e^-(${b0Sign}${Math.abs(b0).toFixed(2)} ${b1Sign} ${Math.abs(b1).toFixed(2)} × Margin))`;
 
-            const bLabels = [...tab2.benchmarks.labels];
-            const bWbb = [...tab2.benchmarks.wbb];
-            const bMbb = [...tab2.benchmarks.mbb];
-
-            const lineX = [], lineY = [];
-            const gapAnnotations = [];
-            bLabels.forEach((lbl, idx) => {
-                lineX.push(bMbb[idx], bWbb[idx], null);
-                lineY.push(lbl, lbl, null);
-                const diff = (bWbb[idx] - bMbb[idx]).toFixed(1);
-                gapAnnotations.push({
-                    x: (bMbb[idx] + bWbb[idx]) / 2,
-                    y: lbl,
-                    yshift: 16,
-                    text: `<b>+${diff} pts</b>`,
-                    showarrow: false,
-                    font: { size: 11, color: '#c2410c' }
-                });
-            });
-
-            Plotly.newPlot('wbb-mbb-chart', [
-                {
-                    x: lineX, y: lineY, mode: 'lines', type: 'scatter',
-                    showlegend: false, hoverinfo: 'skip',
-                    line: { color: '#fdba74', width: 5 }
-                },
-                {
-                    x: bMbb, y: bLabels, name: 'NCAA MBB (EvanMiya)',
-                    mode: 'markers+text', type: 'scatter',
-                    text: bMbb.map(v => v.toFixed(1) + '%'),
-                    textposition: 'middle left',
-                    textfont: { color: '#0f172a', size: 11, family: 'Inter, sans-serif' },
-                    marker: { size: 13, color: '#0f172a', line: { width: 2, color: '#ffffff' } },
-                    hovertemplate: '<b>%{y}</b><br>NCAA MBB: <b>%{x:.1f}%</b><extra></extra>'
-                },
-                {
-                    x: bWbb, y: bLabels, name: 'NCAA WBB (2020-2026)',
-                    mode: 'markers+text', type: 'scatter',
-                    text: bWbb.map(v => '<b>' + v.toFixed(1) + '%</b>'),
-                    textposition: 'middle right',
-                    textfont: { color: '#ea580c', size: 11, family: 'Inter, sans-serif' },
-                    marker: { size: 14, color: '#f97316', line: { width: 2, color: '#ffffff' } },
-                    hovertemplate: '<b>%{y}</b><br>NCAA WBB: <b>%{x:.1f}%</b><extra></extra>'
-                }
-            ], {
-                xaxis: {
-                    title: '<b>Win Probability (%)</b>',
-                    range: [50, 108],
-                    ticksuffix: '%',
-                    gridcolor: '#e2e8f0',
-                    zeroline: false
-                },
-                yaxis: { autorange: 'reversed', gridcolor: '#f1f5f9' },
-                shapes: [{
-                    type: 'line', x0: 50, x1: 50, y0: -0.5, y1: 4.5,
-                    line: { color: '#94a3b8', dash: 'dot', width: 1.5 }
-                }],
-                annotations: gapAnnotations,
+            const traceWBB = {
+                x: tab2.benchmarks.labels, y: tab2.benchmarks.wbb, name: 'NCAA WBB (2020-2026)',
+                type: 'bar', text: tab2.benchmarks.wbb.map(v => v.toFixed(1) + '%'),
+                textposition: 'outside', marker: { color: '#f97316' }
+            };
+            const traceMBB = {
+                x: tab2.benchmarks.labels, y: tab2.benchmarks.mbb, name: 'NCAA MBB (EvanMiya)',
+                type: 'bar', text: tab2.benchmarks.mbb.map(v => v.toFixed(1) + '%'),
+                textposition: 'outside', marker: { color: '#0f172a' }
+            };
+            Plotly.newPlot('wbb-mbb-chart', [traceWBB, traceMBB], {
+                barmode: 'group',
+                yaxis: { title: 'Win Probability (%)', range: [0, 110], gridcolor: '#e2e8f0' },
+                xaxis: { tickangle: -15 },
                 legend: { orientation: 'h', y: 1.13, x: 0.5, xanchor: 'center' },
-                margin: { t: 40, b: 50, l: 135, r: 20 },
+                margin: { t: 40, b: 60, l: 50, r: 20 },
                 font: { family: 'Inter, system-ui, sans-serif' }
             }, { responsive: true, displayModeBar: false });
 
@@ -1356,7 +1312,6 @@
             const runSlice = slice.filter(p => p.inRun);
             const last = slice[slice.length - 1];
 
-            // Update live scoreboard strip
             document.getElementById('replay-clock').innerText = last.clock;
             document.getElementById('replay-uconn').innerText = last.uconn;
             document.getElementById('replay-syr').innerText = last.syr;
