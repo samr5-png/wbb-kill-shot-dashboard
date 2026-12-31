@@ -84,42 +84,80 @@
     <!-- ================================================================== -->
     <div id="tab1-content" class="max-w-7xl mx-auto space-y-6 md:space-y-8">
 
-        <!-- Tight Editorial Masthead Intro (gets the chart above the fold) -->
-        <header class="border-b-2 border-slate-900 pb-5">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
-                <div class="lg:col-span-8">
+        <!-- Split Editorial Hero with Auto-Playing 31-0 Flatline Hook -->
+        <header class="border-b-2 border-slate-900 pb-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Left: Headline & Plain-Spoken Intro -->
+                <div class="lg:col-span-7">
                     <div class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-orange-700 mb-1.5">
                         2027 Big Ten Data Viz Championship • 76,000+ Team-Game Performances
                     </div>
-                    <h1 class="font-display text-3xl md:text-5xl font-bold uppercase text-slate-950 leading-[1.05]">
+                    <h1 class="font-display text-3xl md:text-5xl font-bold uppercase text-slate-950 leading-[1.04]">
                         What is a Kill Shot, and Why Does It Matter?
                     </h1>
-                    <p class="text-slate-700 text-sm md:text-base leading-relaxed mt-3 max-w-3xl">
-                        Based on <a href="https://blog.evanmiya.com/p/the-power-of-the-10-0-run" target="_blank" class="text-orange-700 font-semibold underline hover:text-orange-900">Evan Miyakawa's "Kill Shot" metric (EvanMiya.com)</a>, a <b>Kill Shot</b> is any <b>10-0 (or larger) unanswered run</b>. Basically, teams that regularly go on Kill Shots can pull away quickly or erase deficits, while teams that avoid giving them up tend to hold onto leads and avoid upsets.
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed mt-3">
+                        In basketball, a long unanswered scoring run can decide a game in a few minutes. Based on <a href="https://blog.evanmiya.com/p/the-power-of-the-10-0-run" target="_blank" class="text-orange-700 font-semibold underline hover:text-orange-900">Evan Miyakawa's "Kill Shot" metric (EvanMiya.com)</a>, a <b>Kill Shot</b> is any <b>10-0 (or larger) unanswered run</b>. Basically, teams that regularly go on Kill Shots can pull away quickly or erase deficits, while teams that avoid giving them up tend to hold onto leads and avoid upsets.
                     </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 pt-4 border-t border-stone-300 text-xs">
+                        <div>
+                            <div class="font-display font-bold uppercase text-emerald-800">Strong (Top-Right)</div>
+                            <div class="text-slate-600 leading-snug">High runs for, few given up.</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold uppercase text-orange-700">Streaky (Bottom-Right)</div>
+                            <div class="text-slate-600 leading-snug">Trades big runs both ways.</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold uppercase text-slate-700">Least Streaky (Top-Left)</div>
+                            <div class="text-slate-600 leading-snug">Few 10-0 runs either way.</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold uppercase text-rose-700">Suspect (Bottom-Left)</div>
+                            <div class="text-slate-600 leading-snug">Gives up runs without answering.</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="lg:col-span-4 grid grid-cols-2 gap-2.5 text-xs border-t lg:border-t-0 lg:border-l border-stone-300 pt-3 lg:pt-0 lg:pl-5">
-                    <div>
-                        <div class="font-display font-bold uppercase text-emerald-800">Strong (Top-Right)</div>
-                        <div class="text-slate-600 leading-snug">Scores big runs, rarely gives them up.</div>
+
+                <!-- Right: Live Auto-Playing Mini Flatline Preview Widget -->
+                <div class="lg:col-span-5 bg-slate-950 text-white p-4 border-t-4 border-orange-600 shadow-md">
+                    <div class="flex items-center justify-between mb-2">
+                        <div>
+                            <div class="text-[10px] font-extrabold uppercase tracking-widest text-orange-400">
+                                What an Unanswered Run Looks Like
+                            </div>
+                            <div class="font-display text-lg font-bold uppercase leading-tight">
+                                UConn 31-0 vs. Syracuse (NCAA Tourney Record)
+                            </div>
+                        </div>
+                        <button id="hero-anim-btn" onclick="toggleHeroAnim()" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-[10px] font-bold uppercase tracking-wider text-slate-200 shrink-0">
+                            ⏸ Pause
+                        </button>
                     </div>
-                    <div>
-                        <div class="font-display font-bold uppercase text-orange-700">Streaky (Bottom-Right)</div>
-                        <div class="text-slate-600 leading-snug">Trades big runs both ways.</div>
+
+                    <!-- Live Ticking Mini Scoreboard -->
+                    <div class="flex items-center justify-between bg-slate-900 px-3 py-1.5 mb-2 border border-slate-800 text-xs">
+                        <span id="hero-clock" class="font-display text-sm font-bold text-amber-400 scoreboard-num w-16">Q1 10:00</span>
+                        <div class="flex items-center gap-3">
+                            <span><span class="text-blue-400 font-bold">UConn</span> <b id="hero-uconn" class="font-display text-base scoreboard-num">0</b></span>
+                            <span><span class="text-orange-400 font-bold">Syr</span> <b id="hero-syr" class="font-display text-base scoreboard-num">0</b></span>
+                        </div>
+                        <span id="hero-run" class="px-2 py-0.5 bg-orange-600/20 text-orange-300 font-display text-xs font-bold scoreboard-num">0-0</span>
                     </div>
-                    <div>
-                        <div class="font-display font-bold uppercase text-slate-700">Least Streaky (Top-Left)</div>
-                        <div class="text-slate-600 leading-snug">Few 10-0 runs in either direction.</div>
-                    </div>
-                    <div>
-                        <div class="font-display font-bold uppercase text-rose-700">Suspect (Bottom-Left)</div>
-                        <div class="text-slate-600 leading-snug">Gives up runs without answering.</div>
+
+                    <!-- Live Animated SVG -->
+                    <div id="hero-flatline-svg" class="w-full h-[132px]"></div>
+
+                    <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-800 text-[11px]">
+                        <span class="text-slate-400">Syracuse flatlined at 8 pts for 9:49.</span>
+                        <button onclick="switchTab('tab3')" class="text-orange-400 hover:text-orange-300 font-bold uppercase tracking-wider">
+                            See all 12 Flatlines →
+                        </button>
                     </div>
                 </div>
             </div>
         </header>
 
-        <!-- Primary Interactive Quadrant Visualization -->
+        <!-- Primary Interactive Quadrant Visualization (Logo-Rich on Load) -->
         <section class="broadsheet-panel p-4 md:p-6">
             <!-- Season Scrubber + Play Bar -->
             <div class="flex flex-col md:flex-row items-center justify-between bg-slate-950 text-white px-4 py-3.5 mb-4 gap-3">
@@ -154,18 +192,18 @@
                     </button>
 
                     <div class="relative flex items-center w-full sm:w-auto">
-                        <input type="text" id="team-search-input" list="season-teams-list" placeholder="Search or click any team for its 2020-26 trail..." oninput="onTeamSearch(this.value)"
-                               class="px-3 py-1.5 text-xs font-semibold border border-stone-400 bg-white focus:outline-none focus:border-orange-600 w-full sm:w-72">
+                        <input type="text" id="team-search-input" list="season-teams-list" placeholder="Find a team (e.g., Iowa, UCLA)..." oninput="onTeamSearch(this.value)"
+                               class="px-3 py-1.5 text-xs font-semibold border border-stone-400 bg-white focus:outline-none focus:border-orange-600 w-full sm:w-64">
                         <datalist id="season-teams-list"></datalist>
                         <button id="clear-search-btn" onclick="clearTeamSearch()" class="hidden ml-1.5 px-2.5 py-1.5 text-xs font-bold text-slate-600 hover:text-slate-950 bg-stone-200 shrink-0">✕</button>
                     </div>
                 </div>
-                <div class="text-[11px] text-slate-600 font-medium">
-                    Click any dot or logo to trace that program's 2020-2026 trajectory across the quadrants.
+                <div id="quad-legend-hint" class="text-[11px] text-slate-600 font-medium">
+                    Logos show top contenders & quadrant leaders (or all 18 Big Ten schools when toggled). Click any team to scout.
                 </div>
             </div>
 
-            <!-- Dynamic Team Scouting & Trajectory Card -->
+            <!-- Dynamic Team Scouting Card (single season, clean) -->
             <div id="scouting-card" class="hidden mb-4 p-4 bg-slate-950 text-white border-l-4 border-orange-500"></div>
 
             <div id="quadrant-plot" class="w-full h-[430px] md:h-[560px]"></div>
@@ -173,20 +211,25 @@
             <div class="mt-4 pt-3.5 border-t border-stone-200 flex flex-col sm:flex-row sm:items-start gap-2 text-xs md:text-sm text-slate-600 leading-relaxed">
                 <span class="font-display font-bold uppercase tracking-wider text-orange-700 shrink-0">Key Takeaway:</span>
                 <p>
-                    The best teams separate themselves into the top-right corner. National champions regularly average more than <b>1.10 Kill Shots per game</b> while giving up fewer than <b>0.25</b>. Use <b>Per 100 Poss</b> to control for game pace, or click any team to see how its Kill Shot profile shifted from 2020 to 2026.
+                    The best teams separate themselves into the top-right corner. National champions regularly average more than <b>1.10 Kill Shots per game</b> while giving up fewer than <b>0.25</b>. Use <b>Per 100 Poss</b> to control for game pace, or click any team on the chart to view its full season numbers.
                 </p>
             </div>
         </section>
 
-        <!-- Quadrant Leaderboards -->
-        <section>
-            <div class="flex flex-col sm:flex-row justify-between items-baseline border-b-2 border-slate-900 pb-3 mb-6">
-                <h2 class="font-display text-3xl font-bold uppercase text-slate-950">Quadrant Leaderboards</h2>
+        <!-- 5 Leaderboard Tables: 1 Full-Width Contenders Spotlight + 4 True Quadrant Tables -->
+        <section class="space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between items-baseline border-b-2 border-slate-900 pb-3">
+                <h2 class="font-display text-3xl font-bold uppercase text-slate-950">Kill Shot Leaderboards</h2>
                 <div class="flex space-x-1 mt-3 sm:mt-0 bg-stone-200 p-0.5 border border-stone-300">
                     <button id="btn-2026" onclick="renderTables('2026')" class="px-4 py-1.5 bg-slate-950 text-white font-bold text-xs uppercase tracking-wider transition-all">2026 Season</button>
                     <button id="btn-all_time" onclick="renderTables('all_time')" class="px-4 py-1.5 font-bold text-slate-600 text-xs uppercase tracking-wider hover:text-slate-950 transition-all">All-Time (2020-2026)</button>
                 </div>
             </div>
+
+            <!-- Table 1 (Full Width): AP Top 10 / National Champions Spotlight -->
+            <div id="box-spotlight"></div>
+
+            <!-- Tables 2-5 (2x2 Grid): True Quadrant Leaders -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div id="box-strong"></div>
                 <div id="box-streaky"></div>
@@ -366,7 +409,7 @@
             </div>
         </header>
 
-        <!-- Visual Centerpiece 1: Animated Two-Line Score Replay (Driven by Wall of Flatlines) -->
+        <!-- Visual Centerpiece 1: Animated Two-Line Score Replay -->
         <section id="replay-section" class="broadsheet-panel p-5 md:p-6">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
                 <div>
@@ -456,7 +499,6 @@
                 </div>
             </div>
 
-            <!-- Hover detail strip for the custom SVG ribbon -->
             <div id="ribbon-hover-info" class="text-xs font-semibold text-slate-600 bg-stone-100 border border-stone-300 px-3.5 py-2 mb-3">
                 Hover over any streak below to inspect the exact matchup, run size, and game clock span.
             </div>
@@ -467,7 +509,6 @@
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="rarity-pyramid"></div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Featured ESPN Highlight Video -->
             <div class="broadsheet-panel overflow-hidden flex flex-col">
                 <div class="p-4 border-b border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
                     <div>
@@ -489,7 +530,6 @@
                 </div>
             </div>
 
-            <!-- Yearly Chart -->
             <div class="broadsheet-panel p-5 flex flex-col justify-between">
                 <div>
                     <h3 class="font-display text-2xl font-bold uppercase text-slate-950">W-Huskies by Season</h3>
@@ -646,7 +686,7 @@
         </div>
     </footer>
 
-    <!-- EXTERNAL DATA PAYLOAD (cache-busted for Cell 5 Wall of Flatlines) -->
+    <!-- EXTERNAL DATA PAYLOAD -->
     <script src="data.js?v=3"></script>
 
     <script>
@@ -655,6 +695,133 @@
             maxX, maxY, maxX100, maxY100,
             defaultYearIdx, tablesData, tab2, tab3
         } = window.DASHBOARD_DATA;
+
+        // ======================================================================
+        // TAB 1 HERO: AUTO-PLAYING MINI FLATLINE HOOK (UCONN 31-0 FIRST HALF)
+        // ======================================================================
+        const heroPlays = [
+            { t: 0.00,  clock: 'Q1 10:00', u: 0,  o: 0,  run: 0,  inRun: false },
+            { t: 0.68,  clock: 'Q1 9:19',  u: 2,  o: 0,  run: 0,  inRun: false },
+            { t: 1.13,  clock: 'Q1 8:52',  u: 4,  o: 0,  run: 0,  inRun: false },
+            { t: 1.93,  clock: 'Q1 8:04',  u: 4,  o: 2,  run: 0,  inRun: false },
+            { t: 2.72,  clock: 'Q1 7:17',  u: 9,  o: 2,  run: 0,  inRun: false },
+            { t: 3.62,  clock: 'Q1 6:23',  u: 11, o: 4,  run: 0,  inRun: false },
+            { t: 4.10,  clock: 'Q1 5:54',  u: 14, o: 6,  run: 0,  inRun: false },
+            { t: 5.37,  clock: 'Q1 4:38',  u: 18, o: 6,  run: 0,  inRun: false },
+            { t: 6.17,  clock: 'Q1 3:50',  u: 22, o: 6,  run: 0,  inRun: false },
+            { t: 6.70,  clock: 'Q1 3:18',  u: 22, o: 8,  run: 0,  inRun: true },
+            { t: 7.02,  clock: 'Q1 2:59',  u: 24, o: 8,  run: 2,  inRun: true },
+            { t: 7.62,  clock: 'Q1 2:23',  u: 26, o: 8,  run: 4,  inRun: true },
+            { t: 8.15,  clock: 'Q1 1:51',  u: 28, o: 8,  run: 6,  inRun: true },
+            { t: 9.00,  clock: 'Q1 1:00',  u: 31, o: 8,  run: 9,  inRun: true },
+            { t: 9.70,  clock: 'Q1 0:18',  u: 33, o: 8,  run: 11, inRun: true },
+            { t: 11.28, clock: 'Q2 8:43',  u: 36, o: 8,  run: 14, inRun: true },
+            { t: 11.80, clock: 'Q2 8:12',  u: 38, o: 8,  run: 16, inRun: true },
+            { t: 13.23, clock: 'Q2 6:46',  u: 40, o: 8,  run: 18, inRun: true },
+            { t: 14.25, clock: 'Q2 5:45',  u: 42, o: 8,  run: 20, inRun: true },
+            { t: 14.82, clock: 'Q2 5:11',  u: 45, o: 8,  run: 23, inRun: true },
+            { t: 16.02, clock: 'Q2 3:59',  u: 47, o: 8,  run: 25, inRun: true },
+            { t: 16.52, clock: 'Q2 3:29',  u: 50, o: 8,  run: 28, inRun: true },
+            { t: 16.83, clock: 'Q2 3:10',  u: 53, o: 8,  run: 31, inRun: true },
+            { t: 17.13, clock: 'Q2 2:52',  u: 53, o: 10, run: 0,  inRun: false },
+            { t: 19.08, clock: 'Q2 0:55',  u: 63, o: 12, run: 0,  inRun: false },
+            { t: 20.00, clock: 'Halftime', u: 65, o: 12, run: 0,  inRun: false }
+        ];
+
+        let heroAnimTimer = null;
+        let heroAnimRunning = true;
+        let heroIdx = 0;
+
+        function drawHeroFlatline(idx) {
+            const slice = heroPlays.slice(0, idx + 1);
+            const runSlice = slice.filter(p => p.inRun);
+            const last = slice[slice.length - 1];
+
+            document.getElementById('hero-clock').innerText = last.clock;
+            document.getElementById('hero-uconn').innerText = last.u;
+            document.getElementById('hero-syr').innerText = last.o;
+            const runEl = document.getElementById('hero-run');
+            if (last.run > 0) {
+                runEl.innerText = `${last.run}-0 RUN`;
+                runEl.className = 'px-2 py-0.5 bg-orange-600 text-white font-display text-xs font-bold scoreboard-num';
+            } else {
+                runEl.innerText = idx === heroPlays.length - 1 ? 'PEAK: 31-0' : 'LIVE';
+                runEl.className = 'px-2 py-0.5 bg-orange-600/20 text-orange-300 font-display text-xs font-bold scoreboard-num';
+            }
+
+            const W = 400, H = 132, padL = 10, padR = 10, padT = 12, padB = 18;
+            const sx = t => padL + (t / 20) * (W - padL - padR);
+            const sy = v => H - padB - (v / 70) * (H - padT - padB);
+
+            function stepPath(pts, key) {
+                let d = '';
+                pts.forEach((p, i) => {
+                    const x = sx(p.t).toFixed(1), y = sy(p[key]).toFixed(1);
+                    if (i === 0) d += `M${x},${y}`;
+                    else {
+                        const prevY = sy(pts[i - 1][key]).toFixed(1);
+                        d += ` L${x},${prevY} L${x},${y}`;
+                    }
+                });
+                return d;
+            }
+
+            const rx0 = sx(6.70).toFixed(1);
+            const rx1 = sx(Math.min(last.t, 16.83)).toFixed(1);
+            const rw = Math.max(0, rx1 - rx0).toFixed(1);
+
+            let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-full bg-slate-900/90 border border-slate-800">`;
+            if (last.t >= 6.70) {
+                svg += `<rect x="${rx0}" y="0" width="${rw}" height="${H - padB}" fill="rgba(59,130,246,0.16)" />`;
+            }
+            svg += `<line x1="${sx(10).toFixed(1)}" y1="0" x2="${sx(10).toFixed(1)}" y2="${H - padB}" stroke="#475569" stroke-dasharray="3,3" stroke-width="1"/>`;
+            svg += `<text x="${sx(10).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="9" fill="#94a3b8" font-family="Inter, sans-serif">Q1 / Q2</text>`;
+            svg += `<text x="${padL}" y="${H - 4}" text-anchor="start" font-size="9" fill="#64748b" font-family="Inter, sans-serif">Tip</text>`;
+            svg += `<text x="${W - padR}" y="${H - 4}" text-anchor="end" font-size="9" fill="#64748b" font-family="Inter, sans-serif">Halftime</text>`;
+
+            // Syracuse flatline + UConn climbing line
+            svg += `<path d="${stepPath(slice, 'o')}" fill="none" stroke="#f97316" stroke-width="2.5" />`;
+            svg += `<path d="${stepPath(slice, 'u')}" fill="none" stroke="#94a3b8" stroke-width="2" />`;
+            if (runSlice.length > 1) {
+                svg += `<path d="${stepPath(runSlice, 'u')}" fill="none" stroke="#3b82f6" stroke-width="3.2" />`;
+            }
+            // Live dots at the front of each line
+            svg += `<circle cx="${sx(last.t).toFixed(1)}" cy="${sy(last.u).toFixed(1)}" r="3.5" fill="#60a5fa" />`;
+            svg += `<circle cx="${sx(last.t).toFixed(1)}" cy="${sy(last.o).toFixed(1)}" r="3.5" fill="#fb923c" />`;
+
+            if (last.t >= 14.5) {
+                svg += `<text x="${sx(11.8).toFixed(1)}" y="${(sy(8) - 8).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fb923c" font-family="Inter, sans-serif">FLATLINE AT 8 PTS</text>`;
+            }
+            svg += `</svg>`;
+            document.getElementById('hero-flatline-svg').innerHTML = svg;
+        }
+
+        function stepHeroAnim() {
+            if (!heroAnimRunning) return;
+            drawHeroFlatline(heroIdx);
+            if (heroIdx < heroPlays.length - 1) {
+                const delay = heroPlays[heroIdx].inRun ? 210 : 120;
+                heroIdx += 1;
+                heroAnimTimer = setTimeout(stepHeroAnim, delay);
+            } else {
+                heroIdx = 0;
+                heroAnimTimer = setTimeout(stepHeroAnim, 2600);
+            }
+        }
+
+        function toggleHeroAnim() {
+            heroAnimRunning = !heroAnimRunning;
+            const btn = document.getElementById('hero-anim-btn');
+            if (heroAnimRunning) {
+                btn.innerText = '⏸ Pause';
+                stepHeroAnim();
+            } else {
+                btn.innerText = '▶ Play';
+                if (heroAnimTimer) clearTimeout(heroAnimTimer);
+                drawHeroFlatline(heroPlays.length - 1);
+            }
+        }
+        stepHeroAnim();
 
         // ======================================================================
         // TAB SWITCHING
@@ -695,16 +862,17 @@
         }
 
         // ======================================================================
-        // TAB 1 LOGIC (PROGRAM TRAJECTORY TRAILS + LOGOS + PER-100 TOGGLE)
+        // TAB 1 LOGIC: LOGO-RICH QUADRANT + PER-100 TOGGLE + 5 CLEAN TABLES
         // ======================================================================
         let currentIndex = defaultYearIdx;
         let highlightBigTen = false;
         let searchQuery = '';
         let metricMode = 'per_game';
         let currentTableMode = '2026';
-        let showTrajectory = true;
         let plotClickBound = false;
         let timelineTimer = null;
+
+        const apTop10Ids2026 = new Set((tablesData['2026'].strong || []).map(t => String(t.team_id)));
 
         const slider = document.getElementById('yearSlider');
         slider.min = 0;
@@ -743,11 +911,6 @@
                     stopTimelinePlay();
                 }
             }, 1400);
-        }
-
-        function toggleTrajectory() {
-            showTrajectory = !showTrajectory;
-            renderChart(currentIndex);
         }
 
         function getFor(d) { return metricMode === 'per_100' && d.ks_for_per_100 !== undefined ? d.ks_for_per_100 : d.kill_shots_for_per_game; }
@@ -808,16 +971,7 @@
             renderChart(currentIndex);
         }
 
-        function getTeamHistory(teamId) {
-            const hist = [];
-            availableYears.forEach(yr => {
-                const match = seasonalData[yr].teams.find(t => String(t.team_id) === String(teamId));
-                if (match) hist.push({ year: yr, data: match });
-            });
-            return hist;
-        }
-
-        function renderScoutingCard(teamObj, year, histLen) {
+        function renderScoutingCard(teamObj, year) {
             const card = document.getElementById('scouting-card');
             if (!teamObj) {
                 card.classList.add('hidden');
@@ -853,11 +1007,7 @@
                             </p>
                         </div>
                     </div>
-                    <div class="flex flex-wrap items-center gap-3 shrink-0">
-                        ${histLen > 1 ? `
-                        <button onclick="toggleTrajectory()" class="px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider border ${showTrajectory ? 'bg-orange-600 border-orange-500 text-white' : 'border-slate-600 text-slate-300 hover:text-white'} transition-all">
-                            2020-26 Trail: ${showTrajectory ? 'ON' : 'OFF'}
-                        </button>` : ''}
+                    <div class="flex items-center gap-3 shrink-0">
                         <div class="text-center px-3 py-1 bg-white/5 border border-white/10">
                             <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Margin</div>
                             <div class="font-display text-xl font-bold text-amber-400 scoreboard-num">${marginSign}${mVal.toFixed(2)}</div>
@@ -891,11 +1041,9 @@
             const searchedTeams = searchQuery
                 ? (exactMatch ? [exactMatch] : allTeams.filter(d => d.short_name.toLowerCase().includes(searchQuery)))
                 : [];
-            const searchedIds = new Set(searchedTeams.map(d => d.team_id));
-            const singleSelected = searchedTeams.length === 1 ? searchedTeams[0] : null;
-            const teamHistory = singleSelected ? getTeamHistory(singleSelected.team_id) : [];
+            const searchedIds = new Set(searchedTeams.map(d => String(d.team_id)));
 
-            renderScoutingCard(singleSelected, year, teamHistory.length);
+            renderScoutingCard(searchedTeams.length === 1 ? searchedTeams[0] : null, year);
 
             const traces = [];
             const logoImages = [];
@@ -914,8 +1062,8 @@
             }
 
             if (highlightBigTen) {
-                const nonB1G = allTeams.filter(d => !d.is_big_ten && !searchedIds.has(d.team_id));
-                const b1gTeams = allTeams.filter(d => d.is_big_ten && !searchedIds.has(d.team_id));
+                const nonB1G = allTeams.filter(d => !d.is_big_ten && !searchedIds.has(String(d.team_id)));
+                const b1gTeams = allTeams.filter(d => d.is_big_ten && !searchedIds.has(String(d.team_id)));
 
                 traces.push({
                     x: nonB1G.map(getFor), y: nonB1G.map(getAg),
@@ -924,13 +1072,11 @@
                     customdata: nonB1G.map(d => [d.win_pct, getMar(d)]),
                     mode: 'markers', type: 'scatter', name: 'Other D1 Teams',
                     hoverlabel: { bgcolor: '#0f172a', font: { color: 'white' } },
-                    marker: { size: 7, color: '#cbd5e1', opacity: singleSelected ? 0.18 : 0.35, line: { width: 0.5, color: '#ffffff' } },
+                    marker: { size: 7, color: '#cbd5e1', opacity: 0.35, line: { width: 0.5, color: '#ffffff' } },
                     hovertemplate: hoverTemp
                 });
 
-                if (!singleSelected || !showTrajectory) {
-                    b1gTeams.forEach(t => pushLogo(t, 0.052));
-                }
+                b1gTeams.forEach(t => pushLogo(t, 0.052));
                 traces.push({
                     x: b1gTeams.map(getFor), y: b1gTeams.map(getAg),
                     ids: b1gTeams.map(d => d.team_id),
@@ -938,17 +1084,34 @@
                     customdata: b1gTeams.map(d => [d.win_pct, getMar(d)]),
                     mode: 'markers', type: 'scatter', name: 'Big Ten',
                     hoverlabel: { bgcolor: '#0369a1', font: { color: 'white' } },
-                    marker: {
-                        size: singleSelected && showTrajectory ? 10 : 22,
-                        color: singleSelected && showTrajectory ? '#0284c7' : 'rgba(255,255,255,0.85)',
-                        opacity: singleSelected && showTrajectory ? 0.35 : 1.0,
-                        line: { width: 2, color: '#0284c7' }
-                    },
+                    marker: { size: 22, color: 'rgba(255,255,255,0.85)', line: { width: 2, color: '#0284c7' } },
                     hovertemplate: hoverTemp
                 });
             } else {
-                const mainPack = allTeams.filter(d => !getIsHl(d) && !searchedIds.has(d.team_id));
-                const highlights = allTeams.filter(d => getIsHl(d) && !searchedIds.has(d.team_id));
+                // Logo-rich default view: Top contenders (2026 AP Top 10 or Top 8 Strong) + 4 Quadrant Extremes
+                const highlights = allTeams.filter(d => getIsHl(d) && !searchedIds.has(String(d.team_id)));
+                const hlIds = new Set(highlights.map(d => String(d.team_id)));
+
+                let contenders = [];
+                if (year === 2026 && apTop10Ids2026.size > 0) {
+                    contenders = allTeams.filter(d =>
+                        apTop10Ids2026.has(String(d.team_id)) &&
+                        !hlIds.has(String(d.team_id)) &&
+                        !searchedIds.has(String(d.team_id))
+                    );
+                } else {
+                    contenders = [...allTeams]
+                        .filter(d => getQuad(d) === 'Strong' && !hlIds.has(String(d.team_id)) && !searchedIds.has(String(d.team_id)))
+                        .sort((a, b) => getMar(b) - getMar(a))
+                        .slice(0, 8);
+                }
+                const contenderIds = new Set(contenders.map(d => String(d.team_id)));
+
+                const mainPack = allTeams.filter(d =>
+                    !hlIds.has(String(d.team_id)) &&
+                    !contenderIds.has(String(d.team_id)) &&
+                    !searchedIds.has(String(d.team_id))
+                );
 
                 traces.push({
                     x: mainPack.map(getFor), y: mainPack.map(getAg),
@@ -957,10 +1120,26 @@
                     customdata: mainPack.map(d => [d.win_pct, getMar(d)]),
                     mode: 'markers', type: 'scatter', name: 'D1 Teams',
                     hoverlabel: { bgcolor: '#0f172a', font: { color: 'white' } },
-                    marker: { size: 8, color: '#fb923c', opacity: searchQuery ? 0.16 : 0.42, line: { width: 1, color: '#ffffff' } },
+                    marker: { size: 7.5, color: '#fb923c', opacity: searchQuery ? 0.18 : 0.34, line: { width: 0.8, color: '#ffffff' } },
                     hovertemplate: hoverTemp
                 });
 
+                // Top Contenders / AP Top 10 logos
+                if (contenders.length > 0) {
+                    contenders.forEach(t => pushLogo(t, 0.048));
+                    traces.push({
+                        x: contenders.map(getFor), y: contenders.map(getAg),
+                        ids: contenders.map(d => d.team_id),
+                        hovertext: contenders.map(d => d.label + (year === 2026 ? " (AP Top 10)" : " (Top Strong)")),
+                        customdata: contenders.map(d => [d.win_pct, getMar(d)]),
+                        mode: 'markers', type: 'scatter', name: 'Top Contenders',
+                        hoverlabel: { bgcolor: '#0f172a', font: { color: '#ffffff' } },
+                        marker: { size: 21, color: 'rgba(255,255,255,0.88)', line: { width: 1.5, color: '#94a3b8' } },
+                        hovertemplate: hoverTemp
+                    });
+                }
+
+                // 4 Quadrant Extreme logos
                 const roleColors = {
                     'Best Margin (Strong)': '#059669',
                     'Most Streaky': '#ea580c',
@@ -974,49 +1153,22 @@
                     'Worst Margin (Suspect)': 'top right'
                 };
 
-                if (!singleSelected || !showTrajectory) {
-                    highlights.forEach(t => pushLogo(t, 0.064));
-                    traces.push({
-                        x: highlights.map(getFor), y: highlights.map(getAg),
-                        ids: highlights.map(d => d.team_id),
-                        text: highlights.map(d => "<b>" + d.short_name + "</b>"),
-                        hovertext: highlights.map(d => d.label + " (" + getHlRole(d) + ")"),
-                        customdata: highlights.map(d => [d.win_pct, getMar(d)]),
-                        mode: 'markers+text', type: 'scatter', name: 'Quadrant Leaders',
-                        textposition: highlights.map(d => rolePos[getHlRole(d)] || 'top right'),
-                        textfont: { color: '#0f172a', size: 12 },
-                        hoverlabel: { bgcolor: '#0f172a', font: { color: '#ffffff' } },
-                        marker: {
-                            size: 28,
-                            color: 'rgba(255,255,255,0.92)',
-                            line: { width: 2.5, color: highlights.map(d => roleColors[getHlRole(d)] || '#1e3a8a') }
-                        },
-                        hovertemplate: hoverTemp
-                    });
-                }
-            }
-
-            // Connected Program Trajectory Trail (2020-2026) when a team is selected
-            if (singleSelected && showTrajectory && teamHistory.length > 1) {
+                highlights.forEach(t => pushLogo(t, 0.062));
                 traces.push({
-                    x: teamHistory.map(h => getFor(h.data)),
-                    y: teamHistory.map(h => getAg(h.data)),
-                    ids: teamHistory.map(h => h.data.team_id),
-                    text: teamHistory.map(h => "'" + String(h.year).slice(-2)),
-                    hovertext: teamHistory.map(h => h.data.label + " (" + getQuad(h.data) + ")"),
-                    customdata: teamHistory.map(h => [h.data.win_pct, getMar(h.data)]),
-                    mode: 'lines+markers+text',
-                    type: 'scatter',
-                    name: `${singleSelected.short_name} Trail`,
-                    line: { color: '#0f172a', width: 3 },
+                    x: highlights.map(getFor), y: highlights.map(getAg),
+                    ids: highlights.map(d => d.team_id),
+                    text: highlights.map(d => "<b>" + d.short_name + "</b>"),
+                    hovertext: highlights.map(d => d.label + " (" + getHlRole(d) + ")"),
+                    customdata: highlights.map(d => [d.win_pct, getMar(d)]),
+                    mode: 'markers+text', type: 'scatter', name: 'Quadrant Leaders',
+                    textposition: highlights.map(d => rolePos[getHlRole(d)] || 'top right'),
+                    textfont: { color: '#0f172a', size: 12 },
+                    hoverlabel: { bgcolor: '#0f172a', font: { color: '#ffffff' } },
                     marker: {
-                        size: teamHistory.map(h => h.year === year ? 12 : 9),
-                        color: teamHistory.map(h => h.year === year ? '#ea580c' : '#ffffff'),
-                        line: { width: 2.5, color: '#0f172a' }
+                        size: 27,
+                        color: 'rgba(255,255,255,0.95)',
+                        line: { width: 2.5, color: highlights.map(d => roleColors[getHlRole(d)] || '#1e3a8a') }
                     },
-                    textposition: 'top right',
-                    textfont: { color: '#0f172a', size: 11, family: 'Inter, sans-serif' },
-                    hoverlabel: { bgcolor: '#0f172a', font: { color: '#fbbf24' } },
                     hovertemplate: hoverTemp
                 });
             }
@@ -1026,7 +1178,7 @@
                 traces.push({
                     x: searchedTeams.map(getFor), y: searchedTeams.map(getAg),
                     ids: searchedTeams.map(d => d.team_id),
-                    text: searchedTeams.map(d => "<b>" + d.short_name + " (" + year + ")</b>"),
+                    text: searchedTeams.map(d => "<b>" + d.short_name + "</b>"),
                     hovertext: searchedTeams.map(d => d.label + " (" + getQuad(d) + ")"),
                     customdata: searchedTeams.map(d => [d.win_pct, getMar(d)]),
                     mode: 'markers+text', type: 'scatter', name: 'Selected Team',
@@ -1074,6 +1226,9 @@
         }
         renderChart(currentIndex);
 
+        // ======================================================================
+        // 5 TABLES: 1 AP TOP 10 / CHAMPIONS SPOTLIGHT + 4 TRUE QUADRANT TABLES
+        // ======================================================================
         function getHeatOpacity(val, min, max, invert=false) {
             if (max === min) return 0;
             let ratio = (val - min) / (max - min);
@@ -1081,7 +1236,23 @@
             return Math.min(Math.max(ratio * 0.78, 0), 0.78).toFixed(2);
         }
 
-        function createHTMLTable(title, description, dataArray) {
+        function getTrueStrongTop10(mode) {
+            let pool = [];
+            if (mode === '2026') {
+                const yrData = seasonalData[2026] || seasonalData[availableYears[availableYears.length - 1]];
+                pool = (yrData ? yrData.teams : []).map(t => ({ ...t, label: t.short_name }));
+            } else {
+                availableYears.forEach(yr => {
+                    seasonalData[yr].teams.forEach(t => pool.push(t));
+                });
+            }
+            return pool
+                .filter(t => getQuad(t) === 'Strong')
+                .sort((a, b) => getMar(b) - getMar(a))
+                .slice(0, 10);
+        }
+
+        function createHTMLTable(title, description, dataArray, accentBorder='border-t-slate-900') {
             if(!dataArray || dataArray.length === 0) return `<div class="broadsheet-panel p-6"><h3 class="font-bold text-lg mb-1">${title}</h3><p class="text-sm text-slate-500">No data available.</p></div>`;
             const is100 = metricMode === 'per_100' && dataArray[0].ks_for_per_100 !== undefined;
             const fVals = dataArray.map(getFor);
@@ -1092,7 +1263,7 @@
             const agMin  = Math.min(...aVals), agMax  = Math.max(...aVals);
             const marMin = Math.min(...mVals), marMax = Math.max(...mVals);
 
-            let rowsHTML = dataArray.map(row => {
+            let rowsHTML = dataArray.map((row, idx) => {
                 const fv = getFor(row), av = getAg(row), mv = getMar(row);
                 let forOp = getHeatOpacity(fv, forMin, forMax);
                 let agOp = getHeatOpacity(av, agMin, agMax, true);
@@ -1104,13 +1275,14 @@
                 <tr class="border-b border-stone-100 hover:bg-stone-50 transition-colors">
                     <td class="py-2.5 pl-4 pr-6 font-semibold text-slate-900 min-w-[185px]">
                         <div class="flex items-center space-x-2.5">
+                            <span class="text-[11px] font-bold text-slate-400 w-4 scoreboard-num">${idx + 1}</span>
                             <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${row.team_id}.png" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">
                             <span class="whitespace-nowrap">${row.label}</span>
                         </div>
                     </td>
                     <td class="py-2.5 px-3 text-center font-medium table-heat-orange scoreboard-num" style="--tw-bg-opacity: ${forOp}">${fv.toFixed(2)}</td>
                     <td class="py-2.5 px-3 text-center font-medium table-heat-orange scoreboard-num" style="--tw-bg-opacity: ${agOp}">${av.toFixed(2)}</td>
-                    <td class="py-2.5 px-3 text-center font-bold ${marClass} scoreboard-num" style="--tw-bg-opacity: ${marOpAbs}">${mv.toFixed(2)}</td>
+                    <td class="py-2.5 px-3 text-center font-bold ${marClass} scoreboard-num" style="--tw-bg-opacity: ${marOpAbs}">${mv >= 0 ? '+' : ''}${mv.toFixed(2)}</td>
                     <td class="py-2.5 px-3 text-center text-slate-500 scoreboard-num">${Math.round(row.total_kill_shots_for)}</td>
                     <td class="py-2.5 px-3 text-center text-slate-500 scoreboard-num">${Math.round(row.total_kill_shots_against)}</td>
                 </tr>`;
@@ -1118,7 +1290,7 @@
 
             const colSuffix = is100 ? '/100' : '/Gm';
             return `
-            <div class="broadsheet-panel overflow-hidden flex flex-col h-full">
+            <div class="bg-white border border-stone-300 border-t-[3px] ${accentBorder} overflow-hidden flex flex-col h-full">
                 <div class="p-4 md:p-5 border-b border-stone-200 bg-stone-50">
                     <h3 class="font-display text-2xl font-bold uppercase text-slate-950">${title}</h3>
                     <p class="text-xs text-slate-500 mt-0.5">${description}</p>
@@ -1145,12 +1317,41 @@
             currentTableMode = mode;
             document.getElementById('btn-2026').className = mode === '2026' ? 'px-4 py-1.5 bg-slate-950 text-white font-bold text-xs uppercase tracking-wider transition-all' : 'px-4 py-1.5 font-bold text-slate-600 text-xs uppercase tracking-wider hover:text-slate-950 transition-all';
             document.getElementById('btn-all_time').className = mode === 'all_time' ? 'px-4 py-1.5 bg-slate-950 text-white font-bold text-xs uppercase tracking-wider transition-all' : 'px-4 py-1.5 font-bold text-slate-600 text-xs uppercase tracking-wider hover:text-slate-950 transition-all';
+
             const d = tablesData[mode];
             const isAllTime = mode === 'all_time';
-            document.getElementById('box-strong').innerHTML = createHTMLTable("The Kill Shot: Strong Teams", isAllTime ? "National Champions (2020-2026) and their Kill Shot margins." : "Final 2026 AP Top 10 teams and their Kill Shot margins.", d.strong);
-            document.getElementById('box-streaky').innerHTML = createHTMLTable("The Kill Shot: Streaky Teams", "Teams that both score and give up a lot of 10-0 runs.", d.streaky);
-            document.getElementById('box-least').innerHTML = createHTMLTable("The Kill Shot: Least Streaky Teams", "Teams whose games have very few 10-0 runs in either direction.", d.least_streaky);
-            document.getElementById('box-suspect').innerHTML = createHTMLTable("The Kill Shot: Suspect Teams", "Teams that give up a lot of runs and do not go on many.", d.suspect);
+            const trueStrong = getTrueStrongTop10(mode);
+
+            document.getElementById('box-spotlight').innerHTML = createHTMLTable(
+                isAllTime ? "National Champions Spotlight (2021-2026)" : "2026 Final AP Top 10 Spotlight",
+                isAllTime ? "How recent NCAA Champions stacked up in Kill Shot margin." : "How the nation's highest-ranked teams performed in Kill Shot metrics.",
+                d.strong,
+                'border-t-orange-600'
+            );
+            document.getElementById('box-strong').innerHTML = createHTMLTable(
+                "Strong Quadrant: Best Kill Shot Margin",
+                "Top 10 teams in the Strong quadrant ranked strictly by Kill Shot margin.",
+                trueStrong,
+                'border-t-emerald-700'
+            );
+            document.getElementById('box-streaky').innerHTML = createHTMLTable(
+                "Streaky Quadrant: Most Volatile",
+                "Teams that both score and give up a lot of 10-0 runs.",
+                d.streaky,
+                'border-t-orange-600'
+            );
+            document.getElementById('box-least').innerHTML = createHTMLTable(
+                "Least Streaky Quadrant: Steadiest Games",
+                "Teams whose games have very few 10-0 runs in either direction.",
+                d.least_streaky,
+                'border-t-slate-600'
+            );
+            document.getElementById('box-suspect').innerHTML = createHTMLTable(
+                "Suspect Quadrant: Worst Kill Shot Margin",
+                "Teams that give up a lot of runs and do not go on many.",
+                d.suspect,
+                'border-t-rose-700'
+            );
         }
         renderTables('2026');
 
@@ -1336,14 +1537,7 @@
             run_start_t: 6.70, run_end_t: 16.83,
             run_start_clock: "Q1 2:59", run_end_clock: "Q2 3:10",
             opp_flat_score: 8, drought: "10:08",
-            plays: [
-                { t: 0.00, clock: 'Q1 10:00', u: 0, o: 0, runPts: 0, inRun: false, note: 'Opening Tip' },
-                { t: 6.70, clock: 'Q1 3:18', u: 22, o: 8, runPts: 0, inRun: true, note: 'Last Syracuse score before drought' },
-                { t: 9.70, clock: 'Q1 0:18', u: 33, o: 8, runPts: 11, inRun: true, note: '11-0 Kill Shot' },
-                { t: 14.25, clock: 'Q2 5:45', u: 42, o: 8, runPts: 20, inRun: true, note: '20-0 Avalanche' },
-                { t: 16.83, clock: 'Q2 3:10', u: 53, o: 8, runPts: 31, inRun: true, note: '31-0 W-Husky Peak' },
-                { t: 20.00, clock: 'Halftime', u: 65, o: 12, runPts: 0, inRun: false, note: 'Halftime: 65-12' }
-            ]
+            plays: heroPlays.map(p => ({ t: p.t, clock: p.clock, u: p.u, o: p.o, runPts: p.run, inRun: p.inRun, note: '' }))
         }];
 
         let flatlineGames = [];
@@ -1564,7 +1758,6 @@
             `).join('');
         }
 
-        // Custom SVG 40-Minute Game Clock Momentum Ribbon
         function parseClockToMin(period, clkStr) {
             const p = Math.max(1, Math.min(4, parseInt(period) || 1));
             const parts = String(clkStr || '5:00').trim().split(':');
@@ -1592,7 +1785,6 @@
 
             let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[640px] bg-stone-50 border border-stone-200">`;
 
-            // Quarter background alternating bands + counts
             [0, 1, 2, 3].forEach(i => {
                 const x0 = sx(i * 10);
                 const w = sx((i + 1) * 10) - x0;
@@ -1601,7 +1793,6 @@
                 svg += `<text x="${x0 + w / 2}" y="34" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b">${qCounts[i]} runs started</text>`;
             });
 
-            // Quarter break vertical lines
             [10, 20, 30].forEach(t => {
                 const x = sx(t);
                 const isHalf = t === 20;
@@ -1609,14 +1800,13 @@
             });
             svg += `<line x1="${padL}" y1="${headerH}" x2="${W - padR}" y2="${headerH}" stroke="#cbd5e1" stroke-width="1" />`;
 
-            // Individual W-Husky streaks
             runs.forEach((r, idx) => {
                 const y = headerH + 8 + idx * (rowH + gap);
                 const x0 = sx(r.startT);
                 const w = Math.max(6, sx(r.endT) - x0);
                 const fill = r.is_namesake ? '#2563eb' : (r.crossedBreak ? '#ea580c' : '#1e293b');
                 const opacity = r.is_namesake ? '1' : (r.crossedBreak ? '0.88' : '0.68');
-                const info = `${r.season} ${r.team} vs. ${r.opponent} — ${r.run_points}-0 run (Q${r.start_period} ${r.start_clock} to Q${r.end_period} ${r.end_clock}, Final: ${r.final_score})${r.is_namesake ? ' [NCAA Tournament Record]' : ''}`.replace(/'/g, "\\'");
+                const info = `${r.season} ${r.team} vs. ${r.opponent}: ${r.run_points}-0 run (Q${r.start_period} ${r.start_clock} to Q${r.end_period} ${r.end_clock}, Final: ${r.final_score})${r.is_namesake ? ' [NCAA Tournament Record]' : ''}`.replace(/'/g, "\\'");
 
                 svg += `<rect x="${x0.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${rowH}" fill="${fill}" opacity="${opacity}" rx="1.5" style="cursor:pointer" onmouseenter="document.getElementById('ribbon-hover-info').innerHTML='<b>${info}</b>'" />`;
             });
