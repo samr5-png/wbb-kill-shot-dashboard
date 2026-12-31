@@ -87,7 +87,7 @@
         <!-- Split Editorial Hero with Auto-Playing 31-0 Flatline Hook -->
         <header class="border-b-2 border-slate-900 pb-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <!-- Left: Headline & Plain-Spoken Intro -->
+                <!-- Left: Headline & Clear Explanation -->
                 <div class="lg:col-span-7">
                     <div class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-orange-700 mb-1.5">
                         2027 Big Ten Data Viz Championship • 76,000+ Team-Game Performances
@@ -96,24 +96,27 @@
                         What is a Kill Shot, and Why Does It Matter?
                     </h1>
                     <p class="text-slate-700 text-sm md:text-base leading-relaxed mt-3">
-                        In basketball, a long unanswered scoring run can decide a game in a few minutes. Based on <a href="https://blog.evanmiya.com/p/the-power-of-the-10-0-run" target="_blank" class="text-orange-700 font-semibold underline hover:text-orange-900">Evan Miyakawa's "Kill Shot" metric (EvanMiya.com)</a>, a <b>Kill Shot</b> is any <b>10-0 (or larger) unanswered run</b>. Basically, teams that regularly go on Kill Shots can pull away quickly or erase deficits, while teams that avoid giving them up tend to hold onto leads and avoid upsets.
+                        A long unanswered scoring run can decide a basketball game in just a few minutes. Following <a href="https://blog.evanmiya.com/p/the-power-of-the-10-0-run" target="_blank" class="text-orange-700 font-semibold underline hover:text-orange-900">Evan Miyakawa's "Kill Shot" framework (EvanMiya.com)</a>, a <b>Kill Shot</b> is any <b>10-0 (or larger) unanswered run</b>. Basically, teams that regularly score Kill Shots can pull away quickly or erase a deficit. At the same time, teams that avoid giving them up tend to hold onto leads and avoid upsets.
+                    </p>
+                    <p class="text-slate-600 text-xs md:text-sm leading-relaxed mt-2.5">
+                        This project applies Miyakawa's men's basketball metric to <b>NCAA Women's Basketball from 2020 to 2026</b>. Every Division 1 team is sorted into one of four quadrants based on how often it scores Kill Shots and how often it gives them up compared to that season's median.
                     </p>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 pt-4 border-t border-stone-300 text-xs">
                         <div>
                             <div class="font-display font-bold uppercase text-emerald-800">Strong (Top-Right)</div>
-                            <div class="text-slate-600 leading-snug">High runs for, few given up.</div>
+                            <div class="text-slate-600 leading-snug">Scores a lot of 10-0 runs and rarely gives them up.</div>
                         </div>
                         <div>
                             <div class="font-display font-bold uppercase text-orange-700">Streaky (Bottom-Right)</div>
-                            <div class="text-slate-600 leading-snug">Trades big runs both ways.</div>
+                            <div class="text-slate-600 leading-snug">Scores a lot of runs, but gives up a lot too.</div>
                         </div>
                         <div>
                             <div class="font-display font-bold uppercase text-slate-700">Least Streaky (Top-Left)</div>
-                            <div class="text-slate-600 leading-snug">Few 10-0 runs either way.</div>
+                            <div class="text-slate-600 leading-snug">Very few 10-0 runs happen in either direction.</div>
                         </div>
                         <div>
                             <div class="font-display font-bold uppercase text-rose-700">Suspect (Bottom-Left)</div>
-                            <div class="text-slate-600 leading-snug">Gives up runs without answering.</div>
+                            <div class="text-slate-600 leading-snug">Gives up big runs without going on many of its own.</div>
                         </div>
                     </div>
                 </div>
@@ -148,7 +151,7 @@
                     <div id="hero-flatline-svg" class="w-full h-[132px]"></div>
 
                     <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-800 text-[11px]">
-                        <span class="text-slate-400">Syracuse flatlined at 8 pts for 9:49.</span>
+                        <span class="text-slate-400">Syracuse stayed stuck at 8 points for 9:49.</span>
                         <button onclick="switchTab('tab3')" class="text-orange-400 hover:text-orange-300 font-bold uppercase tracking-wider">
                             See all 12 Flatlines →
                         </button>
@@ -157,8 +160,15 @@
             </div>
         </header>
 
-        <!-- Primary Interactive Quadrant Visualization (Logo-Rich on Load) -->
+        <!-- Primary Interactive Quadrant Visualization (4 Quadrant Leader Logos) -->
         <section class="broadsheet-panel p-4 md:p-6">
+            <div class="mb-3">
+                <h2 class="font-display text-2xl font-bold uppercase text-slate-950">Division 1 Kill Shot Profiles by Season</h2>
+                <p class="text-xs md:text-sm text-slate-600 mt-0.5">
+                    Moving right means a team scores more 10-0 runs. Moving up means a team gives up fewer of them. The dashed lines mark the Division 1 median for that specific season, and the four team logos show the biggest outlier in each quadrant.
+                </p>
+            </div>
+
             <!-- Season Scrubber + Play Bar -->
             <div class="flex flex-col md:flex-row items-center justify-between bg-slate-950 text-white px-4 py-3.5 mb-4 gap-3">
                 <div class="flex items-center space-x-3">
@@ -199,11 +209,11 @@
                     </div>
                 </div>
                 <div id="quad-legend-hint" class="text-[11px] text-slate-600 font-medium">
-                    Logos show top contenders & quadrant leaders (or all 18 Big Ten schools when toggled). Click any team to scout.
+                    Logos mark the 4 quadrant extremes (or all 18 Big Ten schools when toggled). Click any dot to see that team's numbers.
                 </div>
             </div>
 
-            <!-- Dynamic Team Scouting Card (single season, clean) -->
+            <!-- Dynamic Team Scouting Card -->
             <div id="scouting-card" class="hidden mb-4 p-4 bg-slate-950 text-white border-l-4 border-orange-500"></div>
 
             <div id="quadrant-plot" class="w-full h-[430px] md:h-[560px]"></div>
@@ -211,7 +221,7 @@
             <div class="mt-4 pt-3.5 border-t border-stone-200 flex flex-col sm:flex-row sm:items-start gap-2 text-xs md:text-sm text-slate-600 leading-relaxed">
                 <span class="font-display font-bold uppercase tracking-wider text-orange-700 shrink-0">Key Takeaway:</span>
                 <p>
-                    The best teams separate themselves into the top-right corner. National champions regularly average more than <b>1.10 Kill Shots per game</b> while giving up fewer than <b>0.25</b>. Use <b>Per 100 Poss</b> to control for game pace, or click any team on the chart to view its full season numbers.
+                    The best teams separate themselves into the top-right corner. National champions regularly average more than <b>1.10 Kill Shots per game</b> while giving up fewer than <b>0.25</b>. Because faster teams naturally get more chances to go on runs, you can switch to <b>Per 100 Poss</b> above to put fast and slow teams on the same scale.
                 </p>
             </div>
         </section>
@@ -219,8 +229,13 @@
         <!-- 5 Leaderboard Tables: 1 Full-Width Contenders Spotlight + 4 True Quadrant Tables -->
         <section class="space-y-6">
             <div class="flex flex-col sm:flex-row justify-between items-baseline border-b-2 border-slate-900 pb-3">
-                <h2 class="font-display text-3xl font-bold uppercase text-slate-950">Kill Shot Leaderboards</h2>
-                <div class="flex space-x-1 mt-3 sm:mt-0 bg-stone-200 p-0.5 border border-stone-300">
+                <div>
+                    <h2 class="font-display text-3xl font-bold uppercase text-slate-950">Kill Shot Leaderboards</h2>
+                    <p class="text-xs md:text-sm text-slate-600 mt-0.5">
+                        The top table tracks how the nation's highest-ranked teams (or recent National Champions) perform in Kill Shot metrics. The four tables below it show the actual leaders in each quadrant based strictly on Kill Shot numbers.
+                    </p>
+                </div>
+                <div class="flex space-x-1 mt-3 sm:mt-0 bg-stone-200 p-0.5 border border-stone-300 shrink-0">
                     <button id="btn-2026" onclick="renderTables('2026')" class="px-4 py-1.5 bg-slate-950 text-white font-bold text-xs uppercase tracking-wider transition-all">2026 Season</button>
                     <button id="btn-all_time" onclick="renderTables('all_time')" class="px-4 py-1.5 font-bold text-slate-600 text-xs uppercase tracking-wider hover:text-slate-950 transition-all">All-Time (2020-2026)</button>
                 </div>
@@ -259,7 +274,7 @@
                 Quarters vs. Halves: How Format Affects the Kill Shot
             </h2>
             <p class="text-slate-700 text-sm md:text-base leading-relaxed mt-3 max-w-4xl">
-                One of the main structural differences between NCAA Women's and Men's Basketball is the game clock. Women's games use <b>four 10-minute quarters</b> (with built-in quarter breaks and foul resets every 10 minutes), while men's games use <b>two 20-minute halves</b>. Those extra breaks give coaches natural stoppages to draw up a play and end a scoring drought. However, the data below shows that when a women's team still manages to put together a 10-0 Kill Shot, it predicts winning at an even higher rate than in the men's game across every run threshold.
+                One of the biggest structural differences between NCAA Women's and Men's Basketball is the game clock. Women's games use <b>four 10-minute quarters</b> (with built-in quarter breaks and foul resets every 10 minutes), while men's games use <b>two 20-minute halves</b>. Those extra breaks give coaches natural stoppages to draw up a play and end a scoring drought. However, the data below shows that when a women's team still manages to put together a 10-0 Kill Shot, it predicts winning at an even higher rate than in the men's game across every run tier.
             </p>
         </header>
 
@@ -272,12 +287,12 @@
             <div class="bg-slate-950 text-white p-5 border-t-4 border-orange-600">
                 <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-1">Defense vs. Offense</div>
                 <div class="font-display text-4xl font-bold text-amber-400 scoreboard-num mb-1" id="kpi-coef-ratio"></div>
-                <p class="text-xs md:text-sm text-slate-300">Giving up a Kill Shot hurts win probability more than scoring one helps it.</p>
+                <p class="text-xs md:text-sm text-slate-300">Giving up a Kill Shot hurts a team's win probability more than scoring one helps it.</p>
             </div>
             <div class="bg-slate-950 text-white p-5 border-t-4 border-orange-600">
                 <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-1">Season-Long Signal</div>
                 <div class="font-display text-4xl font-bold text-emerald-400 scoreboard-num mb-1" id="kpi-r2"></div>
-                <p class="text-xs md:text-sm text-slate-300">Share of season win percentage variance explained by the bounded logistic model of Kill Shot Margin.</p>
+                <p class="text-xs md:text-sm text-slate-300">Share of season win percentage variance explained by Kill Shot Margin alone.</p>
             </div>
         </div>
 
@@ -285,11 +300,11 @@
             <div class="broadsheet-panel p-5 md:p-6 flex flex-col justify-between">
                 <div>
                     <h3 class="font-display text-2xl font-bold uppercase text-slate-950">WBB vs. MBB Win Rate Benchmarks</h3>
-                    <p class="text-xs md:text-sm text-slate-500 mb-4">2020-2026 NCAA WBB (<span id="total-games-span"></span> team-games) compared to Men's Basketball benchmarks.</p>
+                    <p class="text-xs md:text-sm text-slate-500 mb-4">2020-2026 NCAA WBB (<span id="total-games-span"></span> team-games) compared directly to published Men's Basketball benchmarks.</p>
                     <div id="wbb-mbb-chart" class="w-full h-[350px]"></div>
                 </div>
                 <div class="mt-3 pt-3 border-t border-stone-200 space-y-2 text-xs text-slate-600">
-                    <p><b class="text-orange-700 uppercase font-display tracking-wide">Takeaway:</b> Across all five milestones, WBB win rates beat MBB by <b>5.0 to 7.2 percentage points</b>. Once a team gets past quarter stoppages to score 10+ straight points, the gap is usually pretty hard to overcome.</p>
+                    <p><b class="text-orange-700 uppercase font-display tracking-wide">Takeaway:</b> Across all five milestones, WBB win rates beat MBB by <b>5.0 to 7.2 percentage points</b>. In other words, once a women's team gets past quarter stoppages to score 10+ straight points, the gap tends to be pretty hard to overcome.</p>
                     <p class="text-slate-500">
                         <b>MBB Source:</b> Evan Miyakawa, <i><a href="https://blog.evanmiya.com/p/the-power-of-the-10-0-run" target="_blank" class="text-orange-700 underline hover:text-orange-900">"The Power of The 10-0 Run"</a></i> (EvanMiya.com Blog, March 15, 2023).
                     </p>
@@ -299,11 +314,11 @@
             <div class="broadsheet-panel p-5 md:p-6 flex flex-col justify-between">
                 <div>
                     <h3 class="font-display text-2xl font-bold uppercase text-slate-950">In-Game Win Probability Matrix</h3>
-                    <p class="text-xs md:text-sm text-slate-500 mb-4">Historical WBB win % by Kill Shots Scored (columns) vs. Conceded (rows).</p>
+                    <p class="text-xs md:text-sm text-slate-500 mb-4">Historical WBB win percentage based on how many Kill Shots a team scores (columns) versus how many it gives up (rows).</p>
                 </div>
                 <div id="win-matrix-container" class="overflow-x-auto my-auto"></div>
                 <div class="mt-4 pt-3 border-t border-stone-200 space-y-1.5 text-xs text-slate-600">
-                    <p><b class="text-slate-900 uppercase font-display tracking-wide">Takeaway:</b> Winning the Kill Shot battle <b>1-0</b> pushes win probability over <b>81%</b>. Falling behind <b>0-2</b> drops a team's chances below <b>3%</b>.</p>
+                    <p><b class="text-slate-900 uppercase font-display tracking-wide">Takeaway:</b> Winning the Kill Shot battle <b>1-0</b> pushes win probability over <b>81%</b>. On the other hand, falling behind <b>0-2</b> drops a team's chances below <b>3%</b>.</p>
                     <p class="text-slate-400">Sample size (n) is shown below each win percentage. The diagonal equals 50.0% by symmetry, and "-" means no games fell in that bucket.</p>
                 </div>
             </div>
@@ -313,7 +328,7 @@
             <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 border-b border-stone-200 pb-4">
                 <div>
                     <h3 class="font-display text-2xl font-bold uppercase text-slate-950">Interactive Game Win Probability Simulator</h3>
-                    <p class="text-xs md:text-sm text-slate-500">Logistic regression trained on 2020-2026 WBB games (ROC-AUC: <span id="sim-auc" class="font-bold text-slate-700"></span> | Accuracy: <span id="sim-acc" class="font-bold text-slate-700"></span>%).</p>
+                    <p class="text-xs md:text-sm text-slate-500">Move the sliders to estimate a team's win probability using a logistic regression fit on 2020-2026 WBB games (ROC-AUC: <span id="sim-auc" class="font-bold text-slate-700"></span> | Accuracy: <span id="sim-acc" class="font-bold text-slate-700"></span>%).</p>
                 </div>
                 <span id="sim-badge" class="mt-3 md:mt-0 inline-block px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider"></span>
             </div>
@@ -357,7 +372,7 @@
         <div class="broadsheet-panel p-5 md:p-6">
             <div class="mb-4">
                 <h3 class="font-display text-2xl font-bold uppercase text-slate-950">Season-Level Predictor: Kill Shot Margin vs. Win %</h3>
-                <p class="text-xs md:text-sm text-slate-500">All D1 team-seasons (2020-2026, min. 15 games). Bounded logistic curve: <span id="sig-eq" class="font-mono text-slate-700 font-semibold"></span></p>
+                <p class="text-xs md:text-sm text-slate-500">Every dot is one Division 1 team-season (2020-2026, minimum 15 games). Bounded logistic curve: <span id="sig-eq" class="font-mono text-slate-700 font-semibold"></span></p>
             </div>
             <div id="season-reg-chart" class="w-full h-[360px] md:h-[400px] mb-6"></div>
 
@@ -394,7 +409,7 @@
                         Why 31-0? The Largest Run in NCAA Women's Tournament History
                     </h2>
                     <p class="text-slate-300 max-w-2xl text-sm md:text-base leading-relaxed">
-                        Evan Miyakawa named a 30-0 run a "Husky" after UConn Men's 30-0 stretch against Illinois in the 2024 Elite Eight, which set the record for the largest scoring run in NCAA Men's Tournament history. For women's basketball, the <b>W-Husky (31-0+)</b> uses the exact same benchmark. It is named after <b>UConn's 31-0 run against Syracuse</b> in the 2026 NCAA Tournament Second Round (March 23, 2026, Final: 98-45), which is the largest unanswered scoring run in NCAA Women's Tournament history.
+                        Evan Miyakawa named a 30-0 run a "Husky" after UConn Men's 30-0 stretch against Illinois in the 2024 Elite Eight, which set the record for the largest scoring run in NCAA Men's Tournament history. For women's basketball, the <b>W-Husky (31-0+)</b> uses the exact same benchmark. Specifically, it is named after <b>UConn's 31-0 run against Syracuse</b> in the 2026 NCAA Tournament Second Round (March 23, 2026, Final: 98-45), which is the largest unanswered scoring run in NCAA Women's Tournament history.
                     </p>
                 </div>
                 <div class="flex items-center space-x-5 bg-white/5 px-6 py-4 border border-orange-500/40 shrink-0">
@@ -420,7 +435,7 @@
                         Anatomy of the 31-0 W-Husky: UConn vs. Syracuse
                     </h3>
                     <p id="replay-subtitle" class="text-xs md:text-sm text-slate-500 mt-0.5">
-                        Both teams' cumulative scores across regulation. Click any game in the Wall of Flatlines below to load it here.
+                        Both teams' cumulative scores across regulation. Click any game in the Wall of Flatlines below to load it into this replay.
                     </p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -468,7 +483,7 @@
                         The Wall of Flatlines: 12 Historic W-Huskies Side by Side
                     </h3>
                     <p class="text-xs md:text-sm text-slate-500 mt-0.5">
-                        Each mini-chart shows a full 40-minute game. The blue line is the team on the run; the orange line is the opponent flatlining during the shaded drought.
+                        Each mini-chart plots a full 40-minute game. The blue line tracks the team going on the run, while the orange line shows the opponent flatlining during the shaded scoring drought.
                     </p>
                 </div>
                 <div class="flex items-center gap-4 text-[11px] font-bold text-slate-600 shrink-0">
@@ -487,10 +502,10 @@
                         Custom Game-Clock Timeline
                     </div>
                     <h3 class="font-display text-2xl md:text-3xl font-bold uppercase text-slate-950">
-                        When Do W-Huskies Strike Across the 40-Minute Clock?
+                        When Do W-Huskies Happen Across the 40-Minute Clock?
                     </h3>
                     <p class="text-xs md:text-sm text-slate-500 mt-0.5">
-                        Every horizontal bar is one W-Husky (31-0+ run) from 2020-2026 placed at its exact start and end time. Orange streaks punched straight through a quarter break.
+                        Each horizontal bar represents one W-Husky (31-0+ run) from 2020-2026 placed at its exact start and end time. Orange bars are runs that carried straight through a quarter break, while dark bars stayed inside a single quarter.
                     </p>
                 </div>
                 <div class="flex items-center gap-4 text-[11px] font-bold text-slate-600 shrink-0">
@@ -500,7 +515,7 @@
             </div>
 
             <div id="ribbon-hover-info" class="text-xs font-semibold text-slate-600 bg-stone-100 border border-stone-300 px-3.5 py-2 mb-3">
-                Hover over any streak below to inspect the exact matchup, run size, and game clock span.
+                Hover over any bar below to inspect the exact matchup, run size, and game clock span.
             </div>
             <div id="game-clock-ribbon" class="w-full overflow-x-auto"></div>
         </section>
@@ -537,7 +552,7 @@
                     <div id="whusky-year-chart" class="w-full h-[270px]"></div>
                 </div>
                 <p class="mt-2 pt-2 border-t border-stone-200 text-xs text-slate-600">
-                    <b class="text-slate-900 uppercase font-display tracking-wide">Takeaway:</b> W-Huskies have become more common since 2024, likely because offensive pace and three-point volume have climbed across Division 1.
+                    <b class="text-slate-900 uppercase font-display tracking-wide">Takeaway:</b> W-Huskies have become more common since 2024, probably because offensive pace and three-point volume have climbed across Division 1.
                 </p>
             </div>
         </div>
@@ -636,7 +651,7 @@
                 <li>Group consecutive scoring plays by the same team into unanswered runs and flag milestones: <b>Kill Shot (10-0+)</b>, <b>Avalanche (20-0+)</b>, <b>Husky (30-0+)</b>, and <b>W-Husky (31-0+)</b>.</li>
             </ol>
             <p class="text-sm text-slate-600 leading-relaxed">
-                <b>Pace Adjustment (Per 100 Possessions):</b> Faster teams get more chances per game to score or give up 10-0 runs. On Tab 1, you can switch to <b>Per 100 Possessions</b>, which estimates each team's possessions using the standard Dean Oliver formula: <code>Possessions = FGA - ORB + TO + 0.44 × FTA</code>. In other words, it puts fast-paced and slow-paced teams on the same scale.
+                <b>Pace Adjustment (Per 100 Possessions):</b> Faster teams get more chances per game to score or give up 10-0 runs. On Tab 1, you can switch to <b>Per 100 Possessions</b>, which estimates each team's possessions using the standard Dean Oliver formula: <code>Possessions = FGA - ORB + TO + 0.44 × FTA</code>. Basically, this puts fast-paced and slow-paced teams on the same scale.
             </p>
         </div>
 
@@ -779,13 +794,11 @@
             svg += `<text x="${padL}" y="${H - 4}" text-anchor="start" font-size="9" fill="#64748b" font-family="Inter, sans-serif">Tip</text>`;
             svg += `<text x="${W - padR}" y="${H - 4}" text-anchor="end" font-size="9" fill="#64748b" font-family="Inter, sans-serif">Halftime</text>`;
 
-            // Syracuse flatline + UConn climbing line
             svg += `<path d="${stepPath(slice, 'o')}" fill="none" stroke="#f97316" stroke-width="2.5" />`;
             svg += `<path d="${stepPath(slice, 'u')}" fill="none" stroke="#94a3b8" stroke-width="2" />`;
             if (runSlice.length > 1) {
                 svg += `<path d="${stepPath(runSlice, 'u')}" fill="none" stroke="#3b82f6" stroke-width="3.2" />`;
             }
-            // Live dots at the front of each line
             svg += `<circle cx="${sx(last.t).toFixed(1)}" cy="${sy(last.u).toFixed(1)}" r="3.5" fill="#60a5fa" />`;
             svg += `<circle cx="${sx(last.t).toFixed(1)}" cy="${sy(last.o).toFixed(1)}" r="3.5" fill="#fb923c" />`;
 
@@ -862,7 +875,7 @@
         }
 
         // ======================================================================
-        // TAB 1 LOGIC: LOGO-RICH QUADRANT + PER-100 TOGGLE + 5 CLEAN TABLES
+        // TAB 1 LOGIC: 4 QUADRANT LEADER LOGOS + PER-100 TOGGLE + 5 CLEAN TABLES
         // ======================================================================
         let currentIndex = defaultYearIdx;
         let highlightBigTen = false;
@@ -871,8 +884,6 @@
         let currentTableMode = '2026';
         let plotClickBound = false;
         let timelineTimer = null;
-
-        const apTop10Ids2026 = new Set((tablesData['2026'].strong || []).map(t => String(t.team_id)));
 
         const slider = document.getElementById('yearSlider');
         slider.min = 0;
@@ -1088,30 +1099,9 @@
                     hovertemplate: hoverTemp
                 });
             } else {
-                // Logo-rich default view: Top contenders (2026 AP Top 10 or Top 8 Strong) + 4 Quadrant Extremes
+                // Clean default view: ONLY the 4 Quadrant Extremes get logos
+                const mainPack = allTeams.filter(d => !getIsHl(d) && !searchedIds.has(String(d.team_id)));
                 const highlights = allTeams.filter(d => getIsHl(d) && !searchedIds.has(String(d.team_id)));
-                const hlIds = new Set(highlights.map(d => String(d.team_id)));
-
-                let contenders = [];
-                if (year === 2026 && apTop10Ids2026.size > 0) {
-                    contenders = allTeams.filter(d =>
-                        apTop10Ids2026.has(String(d.team_id)) &&
-                        !hlIds.has(String(d.team_id)) &&
-                        !searchedIds.has(String(d.team_id))
-                    );
-                } else {
-                    contenders = [...allTeams]
-                        .filter(d => getQuad(d) === 'Strong' && !hlIds.has(String(d.team_id)) && !searchedIds.has(String(d.team_id)))
-                        .sort((a, b) => getMar(b) - getMar(a))
-                        .slice(0, 8);
-                }
-                const contenderIds = new Set(contenders.map(d => String(d.team_id)));
-
-                const mainPack = allTeams.filter(d =>
-                    !hlIds.has(String(d.team_id)) &&
-                    !contenderIds.has(String(d.team_id)) &&
-                    !searchedIds.has(String(d.team_id))
-                );
 
                 traces.push({
                     x: mainPack.map(getFor), y: mainPack.map(getAg),
@@ -1120,26 +1110,10 @@
                     customdata: mainPack.map(d => [d.win_pct, getMar(d)]),
                     mode: 'markers', type: 'scatter', name: 'D1 Teams',
                     hoverlabel: { bgcolor: '#0f172a', font: { color: 'white' } },
-                    marker: { size: 7.5, color: '#fb923c', opacity: searchQuery ? 0.18 : 0.34, line: { width: 0.8, color: '#ffffff' } },
+                    marker: { size: 8, color: '#fb923c', opacity: searchQuery ? 0.20 : 0.42, line: { width: 0.9, color: '#ffffff' } },
                     hovertemplate: hoverTemp
                 });
 
-                // Top Contenders / AP Top 10 logos
-                if (contenders.length > 0) {
-                    contenders.forEach(t => pushLogo(t, 0.048));
-                    traces.push({
-                        x: contenders.map(getFor), y: contenders.map(getAg),
-                        ids: contenders.map(d => d.team_id),
-                        hovertext: contenders.map(d => d.label + (year === 2026 ? " (AP Top 10)" : " (Top Strong)")),
-                        customdata: contenders.map(d => [d.win_pct, getMar(d)]),
-                        mode: 'markers', type: 'scatter', name: 'Top Contenders',
-                        hoverlabel: { bgcolor: '#0f172a', font: { color: '#ffffff' } },
-                        marker: { size: 21, color: 'rgba(255,255,255,0.88)', line: { width: 1.5, color: '#94a3b8' } },
-                        hovertemplate: hoverTemp
-                    });
-                }
-
-                // 4 Quadrant Extreme logos
                 const roleColors = {
                     'Best Margin (Strong)': '#059669',
                     'Most Streaky': '#ea580c',
@@ -1252,7 +1226,7 @@
                 .slice(0, 10);
         }
 
-        function createHTMLTable(title, description, dataArray, accentBorder='border-t-slate-900') {
+        function createHTMLTable(title, description, dataArray, accentBorder='border-t-slate-900', showYearColumn=false) {
             if(!dataArray || dataArray.length === 0) return `<div class="broadsheet-panel p-6"><h3 class="font-bold text-lg mb-1">${title}</h3><p class="text-sm text-slate-500">No data available.</p></div>`;
             const is100 = metricMode === 'per_100' && dataArray[0].ks_for_per_100 !== undefined;
             const fVals = dataArray.map(getFor);
@@ -1271,13 +1245,26 @@
                 let marClass = mv >= 0 ? 'table-heat-orange' : 'table-heat-blue';
                 let marOpAbs = mv < 0 ? getHeatOpacity(mv, marMin, 0, true) : marOp;
 
+                // For All-Time National Champions, show the championship year instead of 1,2,3,4,5
+                let leftLabel = String(idx + 1);
+                let displayTeam = row.label;
+                if (showYearColumn) {
+                    const match = String(row.label).match(/^(\d{4})\s+(.*)$/);
+                    if (match) {
+                        leftLabel = match[1];
+                        displayTeam = match[2];
+                    } else {
+                        leftLabel = '';
+                    }
+                }
+
                 return `
                 <tr class="border-b border-stone-100 hover:bg-stone-50 transition-colors">
                     <td class="py-2.5 pl-4 pr-6 font-semibold text-slate-900 min-w-[185px]">
                         <div class="flex items-center space-x-2.5">
-                            <span class="text-[11px] font-bold text-slate-400 w-4 scoreboard-num">${idx + 1}</span>
+                            <span class="${showYearColumn ? 'text-xs font-extrabold text-orange-700 w-10' : 'text-[11px] font-bold text-slate-400 w-4'} scoreboard-num shrink-0">${leftLabel}</span>
                             <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/${row.team_id}.png" class="w-5 h-5 object-contain shrink-0" onerror="this.style.display='none'">
-                            <span class="whitespace-nowrap">${row.label}</span>
+                            <span class="whitespace-nowrap">${displayTeam}</span>
                         </div>
                     </td>
                     <td class="py-2.5 px-3 text-center font-medium table-heat-orange scoreboard-num" style="--tw-bg-opacity: ${forOp}">${fv.toFixed(2)}</td>
@@ -1299,7 +1286,7 @@
                     <table class="w-full text-left text-sm whitespace-nowrap">
                         <thead class="bg-stone-100 text-slate-600 font-semibold text-[11px] uppercase tracking-wider border-b border-stone-300">
                             <tr>
-                                <th class="py-2.5 pl-4 pr-6 min-w-[185px]">Team</th>
+                                <th class="py-2.5 pl-4 pr-6 min-w-[185px]">${showYearColumn ? 'Year & Champion' : 'Team'}</th>
                                 <th class="py-2.5 px-3 text-center">KS${colSuffix}</th>
                                 <th class="py-2.5 px-3 text-center">Conc${colSuffix}</th>
                                 <th class="py-2.5 px-3 text-center">Margin</th>
@@ -1324,33 +1311,38 @@
 
             document.getElementById('box-spotlight').innerHTML = createHTMLTable(
                 isAllTime ? "National Champions Spotlight (2021-2026)" : "2026 Final AP Top 10 Spotlight",
-                isAllTime ? "How recent NCAA Champions stacked up in Kill Shot margin." : "How the nation's highest-ranked teams performed in Kill Shot metrics.",
+                isAllTime ? "How recent NCAA Champions stacked up in Kill Shot margin, listed by season." : "How the nation's highest-ranked teams performed in Kill Shot metrics.",
                 d.strong,
-                'border-t-orange-600'
+                'border-t-orange-600',
+                isAllTime
             );
             document.getElementById('box-strong').innerHTML = createHTMLTable(
                 "Strong Quadrant: Best Kill Shot Margin",
                 "Top 10 teams in the Strong quadrant ranked strictly by Kill Shot margin.",
                 trueStrong,
-                'border-t-emerald-700'
+                'border-t-emerald-700',
+                false
             );
             document.getElementById('box-streaky').innerHTML = createHTMLTable(
                 "Streaky Quadrant: Most Volatile",
                 "Teams that both score and give up a lot of 10-0 runs.",
                 d.streaky,
-                'border-t-orange-600'
+                'border-t-orange-600',
+                false
             );
             document.getElementById('box-least').innerHTML = createHTMLTable(
                 "Least Streaky Quadrant: Steadiest Games",
                 "Teams whose games have very few 10-0 runs in either direction.",
                 d.least_streaky,
-                'border-t-slate-600'
+                'border-t-slate-600',
+                false
             );
             document.getElementById('box-suspect').innerHTML = createHTMLTable(
                 "Suspect Quadrant: Worst Kill Shot Margin",
                 "Teams that give up a lot of runs and do not go on many.",
                 d.suspect,
-                'border-t-rose-700'
+                'border-t-rose-700',
+                false
             );
         }
         renderTables('2026');
